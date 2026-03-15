@@ -1,0 +1,1502 @@
+frame_number,timestamp_seconds,event_type,vehicle_count,congestion,stopped_vehicle,average_vehicle_confidence,severity,urgency,priority_score,recommended_action
+1,0.04,normal_traffic,2,False,False,0.716,low,low,20,No immediate action needed
+2,0.08,normal_traffic,1,False,False,0.733,low,low,20,No immediate action needed
+3,0.12,normal_traffic,1,False,False,0.753,low,low,20,No immediate action needed
+4,0.16,normal_traffic,1,False,False,0.775,low,low,20,No immediate action needed
+5,0.2,normal_traffic,1,False,False,0.876,low,low,20,No immediate action needed
+6,0.24,normal_traffic,2,False,False,0.634,low,low,20,No immediate action needed
+7,0.28,normal_traffic,1,False,False,0.867,low,low,20,No immediate action needed
+8,0.32,normal_traffic,2,False,False,0.662,low,low,20,No immediate action needed
+9,0.36,normal_traffic,2,False,False,0.608,low,low,20,No immediate action needed
+10,0.4,normal_traffic,2,False,False,0.773,low,low,20,No immediate action needed
+11,0.44,normal_traffic,2,False,False,0.745,low,low,20,No immediate action needed
+12,0.48,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+13,0.52,normal_traffic,3,False,False,0.759,low,low,20,No immediate action needed
+14,0.56,normal_traffic,3,False,False,0.757,low,low,20,No immediate action needed
+15,0.6,normal_traffic,3,False,False,0.711,low,low,20,No immediate action needed
+16,0.64,normal_traffic,2,False,False,0.873,low,low,20,No immediate action needed
+17,0.68,normal_traffic,3,False,False,0.778,low,low,20,No immediate action needed
+18,0.72,normal_traffic,2,False,False,0.894,low,low,20,No immediate action needed
+19,0.76,normal_traffic,3,False,False,0.863,low,low,20,No immediate action needed
+20,0.8,normal_traffic,3,False,False,0.877,low,low,20,No immediate action needed
+21,0.84,normal_traffic,3,False,False,0.869,low,low,20,No immediate action needed
+22,0.88,normal_traffic,4,False,False,0.779,low,low,20,No immediate action needed
+23,0.92,normal_traffic,3,False,False,0.826,low,low,20,No immediate action needed
+24,0.96,normal_traffic,2,False,False,0.879,low,low,20,No immediate action needed
+25,1.0,normal_traffic,3,False,False,0.789,low,low,20,No immediate action needed
+26,1.04,normal_traffic,3,False,False,0.776,low,low,20,No immediate action needed
+27,1.08,normal_traffic,3,False,False,0.803,low,low,20,No immediate action needed
+28,1.12,normal_traffic,4,False,False,0.713,low,low,20,No immediate action needed
+29,1.16,normal_traffic,3,False,False,0.707,low,low,20,No immediate action needed
+30,1.2,normal_traffic,3,False,False,0.778,low,low,20,No immediate action needed
+31,1.24,normal_traffic,3,False,False,0.799,low,low,20,No immediate action needed
+32,1.28,normal_traffic,3,False,False,0.876,low,low,20,No immediate action needed
+33,1.32,normal_traffic,3,False,False,0.844,low,low,20,No immediate action needed
+34,1.36,normal_traffic,3,False,False,0.82,low,low,20,No immediate action needed
+35,1.4,normal_traffic,3,False,False,0.86,low,low,20,No immediate action needed
+36,1.44,normal_traffic,3,False,False,0.874,low,low,20,No immediate action needed
+37,1.48,normal_traffic,3,False,False,0.896,low,low,20,No immediate action needed
+38,1.52,normal_traffic,4,False,False,0.733,low,low,20,No immediate action needed
+39,1.56,normal_traffic,4,False,False,0.797,low,low,20,No immediate action needed
+40,1.6,congestion,5,True,False,0.684,medium,medium,60,Monitor traffic and consider signal adjustment
+41,1.64,congestion,5,True,False,0.718,medium,medium,60,Monitor traffic and consider signal adjustment
+42,1.68,congestion,5,True,False,0.693,medium,medium,60,Monitor traffic and consider signal adjustment
+43,1.72,congestion,5,True,False,0.564,medium,medium,60,Monitor traffic and consider signal adjustment
+44,1.76,normal_traffic,4,False,False,0.532,low,low,20,No immediate action needed
+45,1.8,normal_traffic,3,False,False,0.652,low,low,20,No immediate action needed
+46,1.84,normal_traffic,3,False,False,0.658,low,low,20,No immediate action needed
+47,1.88,normal_traffic,2,False,False,0.821,low,low,20,No immediate action needed
+48,1.92,normal_traffic,3,False,False,0.611,low,low,20,No immediate action needed
+49,1.96,normal_traffic,3,False,False,0.653,low,low,20,No immediate action needed
+50,2.0,normal_traffic,2,False,False,0.717,low,low,20,No immediate action needed
+51,2.04,normal_traffic,3,False,False,0.664,low,low,20,No immediate action needed
+52,2.08,normal_traffic,4,False,False,0.595,low,low,20,No immediate action needed
+53,2.12,normal_traffic,3,False,False,0.635,low,low,20,No immediate action needed
+54,2.16,normal_traffic,3,False,False,0.56,low,low,20,No immediate action needed
+55,2.2,normal_traffic,3,False,False,0.536,low,low,20,No immediate action needed
+56,2.24,normal_traffic,1,False,False,0.826,low,low,20,No immediate action needed
+57,2.28,normal_traffic,2,False,False,0.575,low,low,20,No immediate action needed
+58,2.32,normal_traffic,4,False,False,0.435,low,low,20,No immediate action needed
+59,2.36,normal_traffic,3,False,False,0.581,low,low,20,No immediate action needed
+60,2.4,normal_traffic,2,False,False,0.642,low,low,20,No immediate action needed
+61,2.44,normal_traffic,2,False,False,0.72,low,low,20,No immediate action needed
+62,2.48,normal_traffic,3,False,False,0.583,low,low,20,No immediate action needed
+63,2.52,normal_traffic,4,False,False,0.524,low,low,20,No immediate action needed
+64,2.56,normal_traffic,2,False,False,0.731,low,low,20,No immediate action needed
+65,2.6,normal_traffic,2,False,False,0.589,low,low,20,No immediate action needed
+66,2.64,normal_traffic,2,False,False,0.64,low,low,20,No immediate action needed
+67,2.68,normal_traffic,2,False,False,0.611,low,low,20,No immediate action needed
+68,2.72,normal_traffic,2,False,False,0.613,low,low,20,No immediate action needed
+69,2.76,normal_traffic,2,False,False,0.649,low,low,20,No immediate action needed
+70,2.8,normal_traffic,2,False,False,0.668,low,low,20,No immediate action needed
+71,2.84,normal_traffic,3,False,False,0.507,low,low,20,No immediate action needed
+72,2.88,normal_traffic,3,False,False,0.606,low,low,20,No immediate action needed
+73,2.92,normal_traffic,3,False,False,0.571,low,low,20,No immediate action needed
+74,2.96,normal_traffic,4,False,False,0.642,low,low,20,No immediate action needed
+75,3.0,normal_traffic,3,False,False,0.68,low,low,20,No immediate action needed
+76,3.04,normal_traffic,4,False,False,0.554,low,low,20,No immediate action needed
+77,3.08,normal_traffic,4,False,False,0.502,low,low,20,No immediate action needed
+78,3.12,normal_traffic,4,False,False,0.557,low,low,20,No immediate action needed
+79,3.16,normal_traffic,4,False,False,0.523,low,low,20,No immediate action needed
+80,3.2,normal_traffic,4,False,False,0.563,low,low,20,No immediate action needed
+81,3.24,normal_traffic,4,False,False,0.637,low,low,20,No immediate action needed
+82,3.28,normal_traffic,4,False,False,0.676,low,low,20,No immediate action needed
+83,3.32,normal_traffic,4,False,False,0.575,low,low,20,No immediate action needed
+84,3.36,normal_traffic,3,False,False,0.619,low,low,20,No immediate action needed
+85,3.4,normal_traffic,2,False,False,0.699,low,low,20,No immediate action needed
+86,3.44,normal_traffic,3,False,False,0.634,low,low,20,No immediate action needed
+87,3.48,normal_traffic,2,False,False,0.735,low,low,20,No immediate action needed
+88,3.52,normal_traffic,3,False,False,0.617,low,low,20,No immediate action needed
+89,3.56,normal_traffic,3,False,False,0.767,low,low,20,No immediate action needed
+90,3.6,normal_traffic,4,False,False,0.541,low,low,20,No immediate action needed
+91,3.64,normal_traffic,4,False,False,0.44,low,low,20,No immediate action needed
+92,3.68,normal_traffic,2,False,False,0.617,low,low,20,No immediate action needed
+93,3.72,normal_traffic,1,False,False,0.823,low,low,20,No immediate action needed
+94,3.76,normal_traffic,4,False,False,0.492,low,low,20,No immediate action needed
+95,3.8,normal_traffic,4,False,False,0.556,low,low,20,No immediate action needed
+96,3.84,normal_traffic,4,False,False,0.581,low,low,20,No immediate action needed
+97,3.88,normal_traffic,3,False,False,0.638,low,low,20,No immediate action needed
+98,3.92,normal_traffic,3,False,False,0.578,low,low,20,No immediate action needed
+99,3.96,normal_traffic,2,False,False,0.521,low,low,20,No immediate action needed
+100,4.0,normal_traffic,3,False,False,0.479,low,low,20,No immediate action needed
+101,4.04,normal_traffic,3,False,False,0.531,low,low,20,No immediate action needed
+102,4.08,normal_traffic,3,False,False,0.634,low,low,20,No immediate action needed
+103,4.12,normal_traffic,4,False,False,0.491,low,low,20,No immediate action needed
+104,4.16,normal_traffic,3,False,False,0.595,low,low,20,No immediate action needed
+105,4.2,normal_traffic,3,False,False,0.592,low,low,20,No immediate action needed
+106,4.24,normal_traffic,4,False,False,0.597,low,low,20,No immediate action needed
+107,4.28,normal_traffic,4,False,False,0.553,low,low,20,No immediate action needed
+108,4.32,normal_traffic,3,False,False,0.638,low,low,20,No immediate action needed
+109,4.36,normal_traffic,4,False,False,0.618,low,low,20,No immediate action needed
+110,4.4,congestion,5,True,False,0.602,medium,medium,60,Monitor traffic and consider signal adjustment
+111,4.44,normal_traffic,4,False,False,0.55,low,low,20,No immediate action needed
+112,4.48,normal_traffic,4,False,False,0.527,low,low,20,No immediate action needed
+113,4.52,normal_traffic,3,False,False,0.634,low,low,20,No immediate action needed
+114,4.56,normal_traffic,3,False,False,0.585,low,low,20,No immediate action needed
+115,4.6,normal_traffic,4,False,False,0.51,low,low,20,No immediate action needed
+116,4.64,normal_traffic,4,False,False,0.473,low,low,20,No immediate action needed
+117,4.68,congestion,5,True,False,0.452,medium,medium,60,Monitor traffic and consider signal adjustment
+118,4.72,normal_traffic,3,False,False,0.586,low,low,20,No immediate action needed
+119,4.76,normal_traffic,3,False,False,0.553,low,low,20,No immediate action needed
+120,4.8,normal_traffic,4,False,False,0.52,low,low,20,No immediate action needed
+121,4.84,normal_traffic,2,False,False,0.631,low,low,20,No immediate action needed
+122,4.88,normal_traffic,2,False,False,0.643,low,low,20,No immediate action needed
+123,4.92,normal_traffic,2,False,False,0.702,low,low,20,No immediate action needed
+124,4.96,normal_traffic,3,False,False,0.573,low,low,20,No immediate action needed
+125,5.0,normal_traffic,2,False,False,0.726,low,low,20,No immediate action needed
+126,5.04,normal_traffic,2,False,False,0.722,low,low,20,No immediate action needed
+127,5.08,normal_traffic,2,False,False,0.645,low,low,20,No immediate action needed
+128,5.12,normal_traffic,2,False,False,0.607,low,low,20,No immediate action needed
+129,5.16,normal_traffic,3,False,False,0.589,low,low,20,No immediate action needed
+130,5.2,normal_traffic,2,False,False,0.59,low,low,20,No immediate action needed
+131,5.24,normal_traffic,2,False,False,0.624,low,low,20,No immediate action needed
+132,5.28,normal_traffic,2,False,False,0.641,low,low,20,No immediate action needed
+133,5.32,normal_traffic,3,False,False,0.624,low,low,20,No immediate action needed
+134,5.36,normal_traffic,2,False,False,0.854,low,low,20,No immediate action needed
+135,5.4,normal_traffic,2,False,False,0.803,low,low,20,No immediate action needed
+136,5.44,normal_traffic,2,False,False,0.852,low,low,20,No immediate action needed
+137,5.48,normal_traffic,2,False,False,0.87,low,low,20,No immediate action needed
+138,5.52,normal_traffic,2,False,False,0.872,low,low,20,No immediate action needed
+139,5.56,normal_traffic,2,False,False,0.882,low,low,20,No immediate action needed
+140,5.6,normal_traffic,3,False,False,0.668,low,low,20,No immediate action needed
+141,5.64,normal_traffic,2,False,False,0.884,low,low,20,No immediate action needed
+142,5.68,normal_traffic,2,False,False,0.907,low,low,20,No immediate action needed
+143,5.72,normal_traffic,3,False,False,0.723,low,low,20,No immediate action needed
+144,5.76,normal_traffic,2,False,False,0.897,low,low,20,No immediate action needed
+145,5.8,normal_traffic,2,False,False,0.909,low,low,20,No immediate action needed
+146,5.84,normal_traffic,3,False,False,0.864,low,low,20,No immediate action needed
+147,5.88,normal_traffic,3,False,False,0.729,low,low,20,No immediate action needed
+148,5.92,normal_traffic,2,False,False,0.919,low,low,20,No immediate action needed
+149,5.96,normal_traffic,2,False,False,0.914,low,low,20,No immediate action needed
+150,6.0,normal_traffic,2,False,False,0.915,low,low,20,No immediate action needed
+151,6.04,normal_traffic,2,False,False,0.9,low,low,20,No immediate action needed
+152,6.08,normal_traffic,2,False,False,0.894,low,low,20,No immediate action needed
+153,6.12,normal_traffic,2,False,False,0.895,low,low,20,No immediate action needed
+154,6.16,normal_traffic,2,False,False,0.905,low,low,20,No immediate action needed
+155,6.2,normal_traffic,3,False,False,0.684,low,low,20,No immediate action needed
+156,6.24,normal_traffic,3,False,False,0.679,low,low,20,No immediate action needed
+157,6.28,normal_traffic,3,False,False,0.631,low,low,20,No immediate action needed
+158,6.32,normal_traffic,3,False,False,0.618,low,low,20,No immediate action needed
+159,6.36,normal_traffic,2,False,False,0.613,low,low,20,No immediate action needed
+160,6.4,normal_traffic,2,False,False,0.669,low,low,20,No immediate action needed
+161,6.44,normal_traffic,2,False,False,0.695,low,low,20,No immediate action needed
+162,6.48,normal_traffic,4,False,False,0.557,low,low,20,No immediate action needed
+163,6.52,normal_traffic,4,False,False,0.596,low,low,20,No immediate action needed
+164,6.56,normal_traffic,2,False,False,0.717,low,low,20,No immediate action needed
+165,6.6,normal_traffic,3,False,False,0.717,low,low,20,No immediate action needed
+166,6.64,normal_traffic,2,False,False,0.838,low,low,20,No immediate action needed
+167,6.68,normal_traffic,2,False,False,0.809,low,low,20,No immediate action needed
+168,6.72,normal_traffic,3,False,False,0.829,low,low,20,No immediate action needed
+169,6.76,normal_traffic,3,False,False,0.793,low,low,20,No immediate action needed
+170,6.8,normal_traffic,4,False,False,0.687,low,low,20,No immediate action needed
+171,6.84,normal_traffic,4,False,False,0.759,low,low,20,No immediate action needed
+172,6.88,normal_traffic,4,False,False,0.781,low,low,20,No immediate action needed
+173,6.92,normal_traffic,3,False,False,0.778,low,low,20,No immediate action needed
+174,6.96,normal_traffic,3,False,False,0.677,low,low,20,No immediate action needed
+175,7.0,normal_traffic,3,False,False,0.704,low,low,20,No immediate action needed
+176,7.04,normal_traffic,2,False,False,0.624,low,low,20,No immediate action needed
+177,7.08,normal_traffic,2,False,False,0.683,low,low,20,No immediate action needed
+178,7.12,normal_traffic,4,False,False,0.609,low,low,20,No immediate action needed
+179,7.16,normal_traffic,3,False,False,0.681,low,low,20,No immediate action needed
+180,7.2,congestion,5,True,False,0.56,medium,medium,60,Monitor traffic and consider signal adjustment
+181,7.24,normal_traffic,3,False,False,0.674,low,low,20,No immediate action needed
+182,7.28,normal_traffic,3,False,False,0.634,low,low,20,No immediate action needed
+183,7.32,congestion,5,True,False,0.585,medium,medium,60,Monitor traffic and consider signal adjustment
+184,7.36,normal_traffic,3,False,False,0.734,low,low,20,No immediate action needed
+185,7.4,normal_traffic,4,False,False,0.572,low,low,20,No immediate action needed
+186,7.44,normal_traffic,4,False,False,0.618,low,low,20,No immediate action needed
+187,7.48,normal_traffic,4,False,False,0.6,low,low,20,No immediate action needed
+188,7.52,normal_traffic,4,False,False,0.66,low,low,20,No immediate action needed
+189,7.56,normal_traffic,4,False,False,0.732,low,low,20,No immediate action needed
+190,7.6,normal_traffic,4,False,False,0.751,low,low,20,No immediate action needed
+191,7.64,normal_traffic,3,False,False,0.796,low,low,20,No immediate action needed
+192,7.68,normal_traffic,4,False,False,0.693,low,low,20,No immediate action needed
+193,7.72,normal_traffic,4,False,False,0.69,low,low,20,No immediate action needed
+194,7.76,normal_traffic,4,False,False,0.586,low,low,20,No immediate action needed
+195,7.8,normal_traffic,4,False,False,0.6,low,low,20,No immediate action needed
+196,7.84,normal_traffic,3,False,False,0.683,low,low,20,No immediate action needed
+197,7.88,normal_traffic,2,False,False,0.846,low,low,20,No immediate action needed
+198,7.92,normal_traffic,2,False,False,0.855,low,low,20,No immediate action needed
+199,7.96,normal_traffic,3,False,False,0.667,low,low,20,No immediate action needed
+200,8.0,normal_traffic,3,False,False,0.715,low,low,20,No immediate action needed
+201,8.04,normal_traffic,3,False,False,0.676,low,low,20,No immediate action needed
+202,8.08,normal_traffic,3,False,False,0.668,low,low,20,No immediate action needed
+203,8.12,normal_traffic,2,False,False,0.873,low,low,20,No immediate action needed
+204,8.16,normal_traffic,2,False,False,0.874,low,low,20,No immediate action needed
+205,8.2,normal_traffic,2,False,False,0.87,low,low,20,No immediate action needed
+206,8.24,normal_traffic,3,False,False,0.737,low,low,20,No immediate action needed
+207,8.28,normal_traffic,3,False,False,0.653,low,low,20,No immediate action needed
+208,8.32,normal_traffic,3,False,False,0.615,low,low,20,No immediate action needed
+209,8.36,normal_traffic,3,False,False,0.627,low,low,20,No immediate action needed
+210,8.4,normal_traffic,3,False,False,0.581,low,low,20,No immediate action needed
+211,8.44,normal_traffic,2,False,False,0.806,low,low,20,No immediate action needed
+212,8.48,normal_traffic,3,False,False,0.576,low,low,20,No immediate action needed
+213,8.52,normal_traffic,3,False,False,0.612,low,low,20,No immediate action needed
+214,8.56,normal_traffic,4,False,False,0.588,low,low,20,No immediate action needed
+215,8.6,normal_traffic,3,False,False,0.71,low,low,20,No immediate action needed
+216,8.64,normal_traffic,3,False,False,0.651,low,low,20,No immediate action needed
+217,8.68,normal_traffic,3,False,False,0.745,low,low,20,No immediate action needed
+218,8.72,normal_traffic,4,False,False,0.644,low,low,20,No immediate action needed
+219,8.76,normal_traffic,3,False,False,0.708,low,low,20,No immediate action needed
+220,8.8,normal_traffic,3,False,False,0.662,low,low,20,No immediate action needed
+221,8.84,normal_traffic,3,False,False,0.659,low,low,20,No immediate action needed
+222,8.88,normal_traffic,3,False,False,0.703,low,low,20,No immediate action needed
+223,8.92,normal_traffic,3,False,False,0.517,low,low,20,No immediate action needed
+224,8.96,normal_traffic,4,False,False,0.5,low,low,20,No immediate action needed
+225,9.0,normal_traffic,3,False,False,0.64,low,low,20,No immediate action needed
+226,9.04,normal_traffic,4,False,False,0.71,low,low,20,No immediate action needed
+227,9.08,normal_traffic,4,False,False,0.647,low,low,20,No immediate action needed
+228,9.12,congestion,5,True,False,0.64,medium,medium,60,Monitor traffic and consider signal adjustment
+229,9.16,normal_traffic,4,False,False,0.691,low,low,20,No immediate action needed
+230,9.2,normal_traffic,4,False,False,0.559,low,low,20,No immediate action needed
+231,9.24,normal_traffic,4,False,False,0.469,low,low,20,No immediate action needed
+232,9.28,normal_traffic,4,False,False,0.503,low,low,20,No immediate action needed
+233,9.32,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+234,9.36,normal_traffic,4,False,False,0.594,low,low,20,No immediate action needed
+235,9.4,normal_traffic,4,False,False,0.518,low,low,20,No immediate action needed
+236,9.44,congestion,5,True,False,0.618,medium,medium,60,Monitor traffic and consider signal adjustment
+237,9.48,normal_traffic,4,False,False,0.546,low,low,20,No immediate action needed
+238,9.52,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+239,9.56,congestion,5,True,False,0.599,medium,medium,60,Monitor traffic and consider signal adjustment
+240,9.6,normal_traffic,4,False,False,0.58,low,low,20,No immediate action needed
+241,9.64,congestion,6,True,False,0.476,medium,medium,60,Monitor traffic and consider signal adjustment
+242,9.68,congestion,5,True,False,0.581,medium,medium,60,Monitor traffic and consider signal adjustment
+243,9.72,normal_traffic,4,False,False,0.685,low,low,20,No immediate action needed
+244,9.76,congestion,5,True,False,0.555,medium,medium,60,Monitor traffic and consider signal adjustment
+245,9.8,normal_traffic,3,False,False,0.645,low,low,20,No immediate action needed
+246,9.84,congestion,5,True,False,0.593,medium,medium,60,Monitor traffic and consider signal adjustment
+247,9.88,normal_traffic,3,False,False,0.792,low,low,20,No immediate action needed
+248,9.92,normal_traffic,3,False,False,0.744,low,low,20,No immediate action needed
+249,9.96,normal_traffic,3,False,False,0.721,low,low,20,No immediate action needed
+250,10.0,normal_traffic,4,False,False,0.72,low,low,20,No immediate action needed
+251,10.04,normal_traffic,4,False,False,0.752,low,low,20,No immediate action needed
+252,10.08,normal_traffic,4,False,False,0.732,low,low,20,No immediate action needed
+253,10.12,normal_traffic,4,False,False,0.702,low,low,20,No immediate action needed
+254,10.16,normal_traffic,4,False,False,0.743,low,low,20,No immediate action needed
+255,10.2,normal_traffic,4,False,False,0.695,low,low,20,No immediate action needed
+256,10.24,normal_traffic,3,False,False,0.741,low,low,20,No immediate action needed
+257,10.28,normal_traffic,3,False,False,0.67,low,low,20,No immediate action needed
+258,10.32,normal_traffic,2,False,False,0.825,low,low,20,No immediate action needed
+259,10.36,normal_traffic,2,False,False,0.754,low,low,20,No immediate action needed
+260,10.4,normal_traffic,2,False,False,0.771,low,low,20,No immediate action needed
+261,10.44,normal_traffic,2,False,False,0.628,low,low,20,No immediate action needed
+262,10.48,normal_traffic,1,False,False,0.844,low,low,20,No immediate action needed
+263,10.52,normal_traffic,1,False,False,0.872,low,low,20,No immediate action needed
+264,10.56,normal_traffic,1,False,False,0.661,low,low,20,No immediate action needed
+265,10.6,normal_traffic,1,False,False,0.681,low,low,20,No immediate action needed
+266,10.64,normal_traffic,1,False,False,0.767,low,low,20,No immediate action needed
+267,10.68,normal_traffic,2,False,False,0.599,low,low,20,No immediate action needed
+268,10.72,normal_traffic,2,False,False,0.552,low,low,20,No immediate action needed
+269,10.76,normal_traffic,2,False,False,0.566,low,low,20,No immediate action needed
+270,10.8,normal_traffic,2,False,False,0.608,low,low,20,No immediate action needed
+271,10.84,normal_traffic,2,False,False,0.579,low,low,20,No immediate action needed
+272,10.88,normal_traffic,2,False,False,0.571,low,low,20,No immediate action needed
+273,10.92,normal_traffic,2,False,False,0.448,low,low,20,No immediate action needed
+274,10.96,normal_traffic,1,False,False,0.54,low,low,20,No immediate action needed
+275,11.0,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+276,11.04,normal_traffic,2,False,False,0.45,low,low,20,No immediate action needed
+277,11.08,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+278,11.12,normal_traffic,1,False,False,0.449,low,low,20,No immediate action needed
+279,11.16,normal_traffic,1,False,False,0.565,low,low,20,No immediate action needed
+280,11.2,normal_traffic,1,False,False,0.71,low,low,20,No immediate action needed
+281,11.24,normal_traffic,1,False,False,0.763,low,low,20,No immediate action needed
+282,11.28,normal_traffic,1,False,False,0.805,low,low,20,No immediate action needed
+283,11.32,normal_traffic,1,False,False,0.826,low,low,20,No immediate action needed
+284,11.36,normal_traffic,1,False,False,0.821,low,low,20,No immediate action needed
+285,11.4,normal_traffic,1,False,False,0.765,low,low,20,No immediate action needed
+286,11.44,normal_traffic,1,False,False,0.759,low,low,20,No immediate action needed
+287,11.48,normal_traffic,1,False,False,0.664,low,low,20,No immediate action needed
+288,11.52,normal_traffic,1,False,False,0.781,low,low,20,No immediate action needed
+289,11.56,normal_traffic,1,False,False,0.782,low,low,20,No immediate action needed
+290,11.6,normal_traffic,1,False,False,0.727,low,low,20,No immediate action needed
+291,11.64,normal_traffic,1,False,False,0.717,low,low,20,No immediate action needed
+292,11.68,normal_traffic,1,False,False,0.695,low,low,20,No immediate action needed
+293,11.72,normal_traffic,1,False,False,0.762,low,low,20,No immediate action needed
+294,11.76,normal_traffic,1,False,False,0.746,low,low,20,No immediate action needed
+295,11.8,normal_traffic,1,False,False,0.718,low,low,20,No immediate action needed
+296,11.84,normal_traffic,1,False,False,0.617,low,low,20,No immediate action needed
+297,11.88,normal_traffic,1,False,False,0.59,low,low,20,No immediate action needed
+298,11.92,normal_traffic,1,False,False,0.546,low,low,20,No immediate action needed
+299,11.96,normal_traffic,1,False,False,0.644,low,low,20,No immediate action needed
+300,12.0,normal_traffic,1,False,False,0.644,low,low,20,No immediate action needed
+301,12.04,normal_traffic,1,False,False,0.544,low,low,20,No immediate action needed
+302,12.08,normal_traffic,1,False,False,0.637,low,low,20,No immediate action needed
+303,12.12,normal_traffic,1,False,False,0.65,low,low,20,No immediate action needed
+304,12.16,normal_traffic,1,False,False,0.727,low,low,20,No immediate action needed
+305,12.2,normal_traffic,1,False,False,0.776,low,low,20,No immediate action needed
+306,12.24,normal_traffic,1,False,False,0.784,low,low,20,No immediate action needed
+307,12.28,normal_traffic,1,False,False,0.688,low,low,20,No immediate action needed
+308,12.32,normal_traffic,1,False,False,0.692,low,low,20,No immediate action needed
+309,12.36,normal_traffic,1,False,False,0.536,low,low,20,No immediate action needed
+310,12.4,normal_traffic,1,False,False,0.396,low,low,20,No immediate action needed
+311,12.44,normal_traffic,1,False,False,0.36,low,low,20,No immediate action needed
+312,12.48,normal_traffic,1,False,False,0.357,low,low,20,No immediate action needed
+313,12.52,normal_traffic,1,False,False,0.439,low,low,20,No immediate action needed
+314,12.56,normal_traffic,1,False,False,0.43,low,low,20,No immediate action needed
+315,12.6,normal_traffic,1,False,False,0.415,low,low,20,No immediate action needed
+316,12.64,normal_traffic,1,False,False,0.436,low,low,20,No immediate action needed
+317,12.68,normal_traffic,1,False,False,0.424,low,low,20,No immediate action needed
+318,12.72,normal_traffic,1,False,False,0.339,low,low,20,No immediate action needed
+319,12.76,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+320,12.8,normal_traffic,1,False,False,0.447,low,low,20,No immediate action needed
+321,12.84,normal_traffic,1,False,False,0.895,low,low,20,No immediate action needed
+322,12.88,normal_traffic,1,False,False,0.874,low,low,20,No immediate action needed
+323,12.92,normal_traffic,1,False,False,0.887,low,low,20,No immediate action needed
+324,12.96,normal_traffic,1,False,False,0.89,low,low,20,No immediate action needed
+325,13.0,normal_traffic,1,False,False,0.92,low,low,20,No immediate action needed
+326,13.04,normal_traffic,1,False,False,0.898,low,low,20,No immediate action needed
+327,13.08,normal_traffic,1,False,False,0.872,low,low,20,No immediate action needed
+328,13.12,normal_traffic,1,False,False,0.861,low,low,20,No immediate action needed
+329,13.16,normal_traffic,1,False,False,0.882,low,low,20,No immediate action needed
+330,13.2,normal_traffic,1,False,False,0.883,low,low,20,No immediate action needed
+331,13.24,normal_traffic,1,False,False,0.903,low,low,20,No immediate action needed
+332,13.28,normal_traffic,1,False,False,0.914,low,low,20,No immediate action needed
+333,13.32,normal_traffic,1,False,False,0.91,low,low,20,No immediate action needed
+334,13.36,normal_traffic,1,False,False,0.91,low,low,20,No immediate action needed
+335,13.4,normal_traffic,1,False,False,0.904,low,low,20,No immediate action needed
+336,13.44,normal_traffic,2,False,False,0.622,low,low,20,No immediate action needed
+337,13.48,normal_traffic,2,False,False,0.696,low,low,20,No immediate action needed
+338,13.52,normal_traffic,2,False,False,0.708,low,low,20,No immediate action needed
+339,13.56,normal_traffic,2,False,False,0.832,low,low,20,No immediate action needed
+340,13.6,normal_traffic,2,False,False,0.88,low,low,20,No immediate action needed
+341,13.64,normal_traffic,2,False,False,0.889,low,low,20,No immediate action needed
+342,13.68,normal_traffic,2,False,False,0.844,low,low,20,No immediate action needed
+343,13.72,normal_traffic,2,False,False,0.871,low,low,20,No immediate action needed
+344,13.76,normal_traffic,2,False,False,0.895,low,low,20,No immediate action needed
+345,13.8,normal_traffic,3,False,False,0.685,low,low,20,No immediate action needed
+346,13.84,normal_traffic,3,False,False,0.707,low,low,20,No immediate action needed
+347,13.88,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+348,13.92,normal_traffic,2,False,False,0.875,low,low,20,No immediate action needed
+349,13.96,normal_traffic,2,False,False,0.891,low,low,20,No immediate action needed
+350,14.0,normal_traffic,2,False,False,0.88,low,low,20,No immediate action needed
+351,14.04,normal_traffic,2,False,False,0.883,low,low,20,No immediate action needed
+352,14.08,normal_traffic,2,False,False,0.902,low,low,20,No immediate action needed
+353,14.12,normal_traffic,3,False,False,0.731,low,low,20,No immediate action needed
+354,14.16,normal_traffic,3,False,False,0.703,low,low,20,No immediate action needed
+355,14.2,normal_traffic,3,False,False,0.768,low,low,20,No immediate action needed
+356,14.24,normal_traffic,3,False,False,0.753,low,low,20,No immediate action needed
+357,14.28,normal_traffic,3,False,False,0.741,low,low,20,No immediate action needed
+358,14.32,normal_traffic,2,False,False,0.72,low,low,20,No immediate action needed
+359,14.36,normal_traffic,2,False,False,0.703,low,low,20,No immediate action needed
+360,14.4,normal_traffic,2,False,False,0.628,low,low,20,No immediate action needed
+361,14.44,normal_traffic,2,False,False,0.647,low,low,20,No immediate action needed
+362,14.48,normal_traffic,2,False,False,0.63,low,low,20,No immediate action needed
+363,14.52,normal_traffic,2,False,False,0.657,low,low,20,No immediate action needed
+364,14.56,normal_traffic,2,False,False,0.658,low,low,20,No immediate action needed
+365,14.6,normal_traffic,2,False,False,0.69,low,low,20,No immediate action needed
+366,14.64,normal_traffic,2,False,False,0.668,low,low,20,No immediate action needed
+367,14.68,normal_traffic,2,False,False,0.624,low,low,20,No immediate action needed
+368,14.72,normal_traffic,2,False,False,0.633,low,low,20,No immediate action needed
+369,14.76,normal_traffic,2,False,False,0.577,low,low,20,No immediate action needed
+370,14.8,normal_traffic,2,False,False,0.61,low,low,20,No immediate action needed
+371,14.84,normal_traffic,2,False,False,0.552,low,low,20,No immediate action needed
+372,14.88,normal_traffic,1,False,False,0.843,low,low,20,No immediate action needed
+373,14.92,normal_traffic,1,False,False,0.868,low,low,20,No immediate action needed
+374,14.96,normal_traffic,1,False,False,0.849,low,low,20,No immediate action needed
+375,15.0,normal_traffic,2,False,False,0.57,low,low,20,No immediate action needed
+376,15.04,normal_traffic,2,False,False,0.747,low,low,20,No immediate action needed
+377,15.08,normal_traffic,2,False,False,0.703,low,low,20,No immediate action needed
+378,15.12,normal_traffic,2,False,False,0.755,low,low,20,No immediate action needed
+379,15.16,normal_traffic,2,False,False,0.786,low,low,20,No immediate action needed
+380,15.2,normal_traffic,3,False,False,0.73,low,low,20,No immediate action needed
+381,15.24,normal_traffic,3,False,False,0.786,low,low,20,No immediate action needed
+382,15.28,normal_traffic,3,False,False,0.668,low,low,20,No immediate action needed
+383,15.32,normal_traffic,2,False,False,0.752,low,low,20,No immediate action needed
+384,15.36,normal_traffic,2,False,False,0.798,low,low,20,No immediate action needed
+385,15.4,normal_traffic,2,False,False,0.794,low,low,20,No immediate action needed
+386,15.44,normal_traffic,2,False,False,0.738,low,low,20,No immediate action needed
+387,15.48,normal_traffic,2,False,False,0.787,low,low,20,No immediate action needed
+388,15.52,normal_traffic,2,False,False,0.562,low,low,20,No immediate action needed
+389,15.56,normal_traffic,1,False,False,0.841,low,low,20,No immediate action needed
+390,15.6,normal_traffic,2,False,False,0.568,low,low,20,No immediate action needed
+391,15.64,normal_traffic,1,False,False,0.846,low,low,20,No immediate action needed
+392,15.68,normal_traffic,1,False,False,0.863,low,low,20,No immediate action needed
+393,15.72,normal_traffic,1,False,False,0.887,low,low,20,No immediate action needed
+394,15.76,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+395,15.8,normal_traffic,1,False,False,0.904,low,low,20,No immediate action needed
+396,15.84,normal_traffic,2,False,False,0.638,low,low,20,No immediate action needed
+397,15.88,normal_traffic,2,False,False,0.635,low,low,20,No immediate action needed
+398,15.92,normal_traffic,1,False,False,0.925,low,low,20,No immediate action needed
+399,15.96,normal_traffic,1,False,False,0.921,low,low,20,No immediate action needed
+400,16.0,normal_traffic,1,False,False,0.9,low,low,20,No immediate action needed
+401,16.04,normal_traffic,2,False,False,0.621,low,low,20,No immediate action needed
+402,16.08,normal_traffic,2,False,False,0.677,low,low,20,No immediate action needed
+403,16.12,normal_traffic,2,False,False,0.601,low,low,20,No immediate action needed
+404,16.16,normal_traffic,1,False,False,0.912,low,low,20,No immediate action needed
+405,16.2,normal_traffic,1,False,False,0.908,low,low,20,No immediate action needed
+406,16.24,normal_traffic,1,False,False,0.915,low,low,20,No immediate action needed
+407,16.28,normal_traffic,3,False,False,0.505,low,low,20,No immediate action needed
+408,16.32,normal_traffic,3,False,False,0.586,low,low,20,No immediate action needed
+409,16.36,normal_traffic,3,False,False,0.577,low,low,20,No immediate action needed
+410,16.4,normal_traffic,3,False,False,0.567,low,low,20,No immediate action needed
+411,16.44,normal_traffic,3,False,False,0.549,low,low,20,No immediate action needed
+412,16.48,normal_traffic,3,False,False,0.578,low,low,20,No immediate action needed
+413,16.52,normal_traffic,2,False,False,0.656,low,low,20,No immediate action needed
+414,16.56,normal_traffic,3,False,False,0.551,low,low,20,No immediate action needed
+415,16.6,normal_traffic,3,False,False,0.513,low,low,20,No immediate action needed
+416,16.64,normal_traffic,2,False,False,0.677,low,low,20,No immediate action needed
+417,16.68,normal_traffic,1,False,False,0.906,low,low,20,No immediate action needed
+418,16.72,normal_traffic,2,False,False,0.622,low,low,20,No immediate action needed
+419,16.76,normal_traffic,1,False,False,0.892,low,low,20,No immediate action needed
+420,16.8,normal_traffic,3,False,False,0.52,low,low,20,No immediate action needed
+421,16.84,normal_traffic,2,False,False,0.648,low,low,20,No immediate action needed
+422,16.88,normal_traffic,2,False,False,0.819,low,low,20,No immediate action needed
+423,16.92,normal_traffic,2,False,False,0.84,low,low,20,No immediate action needed
+424,16.96,normal_traffic,2,False,False,0.794,low,low,20,No immediate action needed
+425,17.0,normal_traffic,2,False,False,0.764,low,low,20,No immediate action needed
+426,17.04,normal_traffic,3,False,False,0.675,low,low,20,No immediate action needed
+427,17.08,normal_traffic,3,False,False,0.776,low,low,20,No immediate action needed
+428,17.12,normal_traffic,3,False,False,0.772,low,low,20,No immediate action needed
+429,17.16,normal_traffic,3,False,False,0.631,low,low,20,No immediate action needed
+430,17.2,normal_traffic,2,False,False,0.591,low,low,20,No immediate action needed
+431,17.24,normal_traffic,3,False,False,0.573,low,low,20,No immediate action needed
+432,17.28,normal_traffic,2,False,False,0.602,low,low,20,No immediate action needed
+433,17.32,normal_traffic,3,False,False,0.533,low,low,20,No immediate action needed
+434,17.36,normal_traffic,3,False,False,0.503,low,low,20,No immediate action needed
+435,17.4,normal_traffic,3,False,False,0.571,low,low,20,No immediate action needed
+436,17.44,normal_traffic,3,False,False,0.624,low,low,20,No immediate action needed
+437,17.48,normal_traffic,2,False,False,0.65,low,low,20,No immediate action needed
+438,17.52,normal_traffic,2,False,False,0.721,low,low,20,No immediate action needed
+439,17.56,normal_traffic,2,False,False,0.767,low,low,20,No immediate action needed
+440,17.6,normal_traffic,2,False,False,0.812,low,low,20,No immediate action needed
+441,17.64,normal_traffic,2,False,False,0.832,low,low,20,No immediate action needed
+442,17.68,normal_traffic,2,False,False,0.846,low,low,20,No immediate action needed
+443,17.72,normal_traffic,2,False,False,0.846,low,low,20,No immediate action needed
+444,17.76,normal_traffic,2,False,False,0.861,low,low,20,No immediate action needed
+445,17.8,normal_traffic,2,False,False,0.883,low,low,20,No immediate action needed
+446,17.84,normal_traffic,2,False,False,0.882,low,low,20,No immediate action needed
+447,17.88,normal_traffic,2,False,False,0.877,low,low,20,No immediate action needed
+448,17.92,normal_traffic,2,False,False,0.884,low,low,20,No immediate action needed
+449,17.96,normal_traffic,2,False,False,0.878,low,low,20,No immediate action needed
+450,18.0,normal_traffic,2,False,False,0.879,low,low,20,No immediate action needed
+451,18.04,normal_traffic,2,False,False,0.872,low,low,20,No immediate action needed
+452,18.08,normal_traffic,2,False,False,0.878,low,low,20,No immediate action needed
+453,18.12,normal_traffic,2,False,False,0.88,low,low,20,No immediate action needed
+454,18.16,normal_traffic,2,False,False,0.855,low,low,20,No immediate action needed
+455,18.2,normal_traffic,3,False,False,0.685,low,low,20,No immediate action needed
+456,18.24,normal_traffic,3,False,False,0.64,low,low,20,No immediate action needed
+457,18.28,normal_traffic,3,False,False,0.612,low,low,20,No immediate action needed
+458,18.32,normal_traffic,2,False,False,0.651,low,low,20,No immediate action needed
+459,18.36,normal_traffic,2,False,False,0.724,low,low,20,No immediate action needed
+460,18.4,normal_traffic,3,False,False,0.602,low,low,20,No immediate action needed
+461,18.44,normal_traffic,2,False,False,0.663,low,low,20,No immediate action needed
+462,18.48,normal_traffic,3,False,False,0.664,low,low,20,No immediate action needed
+463,18.52,normal_traffic,3,False,False,0.655,low,low,20,No immediate action needed
+464,18.56,normal_traffic,2,False,False,0.851,low,low,20,No immediate action needed
+465,18.6,normal_traffic,2,False,False,0.632,low,low,20,No immediate action needed
+466,18.64,normal_traffic,2,False,False,0.692,low,low,20,No immediate action needed
+467,18.68,normal_traffic,3,False,False,0.661,low,low,20,No immediate action needed
+468,18.72,normal_traffic,3,False,False,0.575,low,low,20,No immediate action needed
+469,18.76,normal_traffic,3,False,False,0.614,low,low,20,No immediate action needed
+470,18.8,normal_traffic,2,False,False,0.74,low,low,20,No immediate action needed
+471,18.84,normal_traffic,2,False,False,0.709,low,low,20,No immediate action needed
+472,18.88,normal_traffic,2,False,False,0.579,low,low,20,No immediate action needed
+473,18.92,normal_traffic,1,False,False,0.667,low,low,20,No immediate action needed
+474,18.96,normal_traffic,1,False,False,0.809,low,low,20,No immediate action needed
+475,19.0,normal_traffic,3,False,False,0.447,low,low,20,No immediate action needed
+476,19.04,normal_traffic,2,False,False,0.596,low,low,20,No immediate action needed
+477,19.08,normal_traffic,3,False,False,0.654,low,low,20,No immediate action needed
+478,19.12,normal_traffic,3,False,False,0.723,low,low,20,No immediate action needed
+479,19.16,normal_traffic,3,False,False,0.623,low,low,20,No immediate action needed
+480,19.2,normal_traffic,2,False,False,0.827,low,low,20,No immediate action needed
+481,19.24,normal_traffic,3,False,False,0.608,low,low,20,No immediate action needed
+482,19.28,normal_traffic,3,False,False,0.674,low,low,20,No immediate action needed
+483,19.32,normal_traffic,2,False,False,0.856,low,low,20,No immediate action needed
+484,19.36,normal_traffic,2,False,False,0.875,low,low,20,No immediate action needed
+485,19.4,normal_traffic,2,False,False,0.843,low,low,20,No immediate action needed
+486,19.44,normal_traffic,2,False,False,0.863,low,low,20,No immediate action needed
+487,19.48,normal_traffic,2,False,False,0.871,low,low,20,No immediate action needed
+488,19.52,normal_traffic,2,False,False,0.9,low,low,20,No immediate action needed
+489,19.56,normal_traffic,3,False,False,0.698,low,low,20,No immediate action needed
+490,19.6,normal_traffic,2,False,False,0.922,low,low,20,No immediate action needed
+491,19.64,normal_traffic,2,False,False,0.907,low,low,20,No immediate action needed
+492,19.68,normal_traffic,2,False,False,0.919,low,low,20,No immediate action needed
+493,19.72,normal_traffic,2,False,False,0.915,low,low,20,No immediate action needed
+494,19.76,normal_traffic,3,False,False,0.872,low,low,20,No immediate action needed
+495,19.8,normal_traffic,4,False,False,0.7,low,low,20,No immediate action needed
+496,19.84,congestion,5,True,False,0.569,medium,medium,60,Monitor traffic and consider signal adjustment
+497,19.88,normal_traffic,4,False,False,0.645,low,low,20,No immediate action needed
+498,19.92,congestion,6,True,False,0.641,medium,medium,60,Monitor traffic and consider signal adjustment
+499,19.96,congestion,5,True,False,0.619,medium,medium,60,Monitor traffic and consider signal adjustment
+500,20.0,congestion,6,True,False,0.667,medium,medium,60,Monitor traffic and consider signal adjustment
+501,20.04,congestion,6,True,False,0.658,medium,medium,60,Monitor traffic and consider signal adjustment
+502,20.08,congestion,5,True,False,0.622,medium,medium,60,Monitor traffic and consider signal adjustment
+503,20.12,normal_traffic,4,False,False,0.619,low,low,20,No immediate action needed
+504,20.16,normal_traffic,3,False,False,0.742,low,low,20,No immediate action needed
+505,20.2,normal_traffic,3,False,False,0.781,low,low,20,No immediate action needed
+506,20.24,normal_traffic,3,False,False,0.697,low,low,20,No immediate action needed
+507,20.28,normal_traffic,3,False,False,0.79,low,low,20,No immediate action needed
+508,20.32,congestion,5,True,False,0.565,medium,medium,60,Monitor traffic and consider signal adjustment
+509,20.36,normal_traffic,4,False,False,0.613,low,low,20,No immediate action needed
+510,20.4,normal_traffic,4,False,False,0.578,low,low,20,No immediate action needed
+511,20.44,congestion,5,True,False,0.502,medium,medium,60,Monitor traffic and consider signal adjustment
+512,20.48,normal_traffic,3,False,False,0.55,low,low,20,No immediate action needed
+513,20.52,normal_traffic,2,False,False,0.606,low,low,20,No immediate action needed
+514,20.56,normal_traffic,3,False,False,0.41,low,low,20,No immediate action needed
+515,20.6,normal_traffic,2,False,False,0.654,low,low,20,No immediate action needed
+516,20.64,normal_traffic,1,False,False,0.822,low,low,20,No immediate action needed
+517,20.68,normal_traffic,1,False,False,0.839,low,low,20,No immediate action needed
+518,20.72,normal_traffic,1,False,False,0.789,low,low,20,No immediate action needed
+519,20.76,normal_traffic,1,False,False,0.778,low,low,20,No immediate action needed
+520,20.8,normal_traffic,1,False,False,0.845,low,low,20,No immediate action needed
+521,20.84,normal_traffic,1,False,False,0.741,low,low,20,No immediate action needed
+522,20.88,normal_traffic,2,False,False,0.516,low,low,20,No immediate action needed
+523,20.92,normal_traffic,3,False,False,0.514,low,low,20,No immediate action needed
+524,20.96,normal_traffic,1,False,False,0.327,low,low,20,No immediate action needed
+525,21.0,normal_traffic,2,False,False,0.593,low,low,20,No immediate action needed
+526,21.04,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+527,21.08,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+528,21.12,normal_traffic,1,False,False,0.315,low,low,20,No immediate action needed
+529,21.16,normal_traffic,1,False,False,0.66,low,low,20,No immediate action needed
+530,21.2,normal_traffic,3,False,False,0.514,low,low,20,No immediate action needed
+531,21.24,normal_traffic,3,False,False,0.559,low,low,20,No immediate action needed
+532,21.28,normal_traffic,2,False,False,0.7,low,low,20,No immediate action needed
+533,21.32,normal_traffic,2,False,False,0.715,low,low,20,No immediate action needed
+534,21.36,normal_traffic,2,False,False,0.7,low,low,20,No immediate action needed
+535,21.4,normal_traffic,2,False,False,0.768,low,low,20,No immediate action needed
+536,21.44,normal_traffic,2,False,False,0.721,low,low,20,No immediate action needed
+537,21.48,normal_traffic,2,False,False,0.712,low,low,20,No immediate action needed
+538,21.52,normal_traffic,2,False,False,0.719,low,low,20,No immediate action needed
+539,21.56,normal_traffic,3,False,False,0.553,low,low,20,No immediate action needed
+540,21.6,normal_traffic,2,False,False,0.79,low,low,20,No immediate action needed
+541,21.64,normal_traffic,3,False,False,0.814,low,low,20,No immediate action needed
+542,21.68,normal_traffic,3,False,False,0.787,low,low,20,No immediate action needed
+543,21.72,normal_traffic,3,False,False,0.781,low,low,20,No immediate action needed
+544,21.76,congestion,5,True,False,0.595,medium,medium,60,Monitor traffic and consider signal adjustment
+545,21.8,normal_traffic,3,False,False,0.715,low,low,20,No immediate action needed
+546,21.84,normal_traffic,3,False,False,0.721,low,low,20,No immediate action needed
+547,21.88,normal_traffic,3,False,False,0.83,low,low,20,No immediate action needed
+548,21.92,normal_traffic,4,False,False,0.733,low,low,20,No immediate action needed
+549,21.96,congestion,5,True,False,0.781,medium,medium,60,Monitor traffic and consider signal adjustment
+550,22.0,congestion,6,True,False,0.707,medium,medium,60,Monitor traffic and consider signal adjustment
+551,22.04,congestion,5,True,False,0.798,medium,medium,60,Monitor traffic and consider signal adjustment
+552,22.08,congestion,6,True,False,0.678,medium,medium,60,Monitor traffic and consider signal adjustment
+553,22.12,congestion,5,True,False,0.674,medium,medium,60,Monitor traffic and consider signal adjustment
+554,22.16,congestion,5,True,False,0.668,medium,medium,60,Monitor traffic and consider signal adjustment
+555,22.2,congestion,5,True,False,0.666,medium,medium,60,Monitor traffic and consider signal adjustment
+556,22.24,normal_traffic,4,False,False,0.543,low,low,20,No immediate action needed
+557,22.28,normal_traffic,3,False,False,0.674,low,low,20,No immediate action needed
+558,22.32,normal_traffic,3,False,False,0.782,low,low,20,No immediate action needed
+559,22.36,normal_traffic,3,False,False,0.756,low,low,20,No immediate action needed
+560,22.4,congestion,5,True,False,0.567,medium,medium,60,Monitor traffic and consider signal adjustment
+561,22.44,congestion,7,True,False,0.689,medium,medium,60,Monitor traffic and consider signal adjustment
+562,22.48,congestion,5,True,False,0.667,medium,medium,60,Monitor traffic and consider signal adjustment
+563,22.52,normal_traffic,4,False,False,0.784,low,low,20,No immediate action needed
+564,22.56,normal_traffic,4,False,False,0.696,low,low,20,No immediate action needed
+565,22.6,normal_traffic,4,False,False,0.634,low,low,20,No immediate action needed
+566,22.64,normal_traffic,4,False,False,0.595,low,low,20,No immediate action needed
+567,22.68,normal_traffic,2,False,False,0.892,low,low,20,No immediate action needed
+568,22.72,normal_traffic,2,False,False,0.878,low,low,20,No immediate action needed
+569,22.76,normal_traffic,3,False,False,0.692,low,low,20,No immediate action needed
+570,22.8,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+571,22.84,normal_traffic,2,False,False,0.898,low,low,20,No immediate action needed
+572,22.88,normal_traffic,2,False,False,0.891,low,low,20,No immediate action needed
+573,22.92,normal_traffic,2,False,False,0.868,low,low,20,No immediate action needed
+574,22.96,normal_traffic,2,False,False,0.8,low,low,20,No immediate action needed
+575,23.0,normal_traffic,3,False,False,0.602,low,low,20,No immediate action needed
+576,23.04,normal_traffic,1,False,False,0.884,low,low,20,No immediate action needed
+577,23.08,normal_traffic,2,False,False,0.468,low,low,20,No immediate action needed
+578,23.12,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+579,23.16,normal_traffic,1,False,False,0.358,low,low,20,No immediate action needed
+580,23.2,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+581,23.24,normal_traffic,3,False,False,0.45,low,low,20,No immediate action needed
+582,23.28,normal_traffic,3,False,False,0.62,low,low,20,No immediate action needed
+583,23.32,normal_traffic,4,False,False,0.474,low,low,20,No immediate action needed
+584,23.36,normal_traffic,3,False,False,0.45,low,low,20,No immediate action needed
+585,23.4,normal_traffic,2,False,False,0.456,low,low,20,No immediate action needed
+586,23.44,normal_traffic,1,False,False,0.436,low,low,20,No immediate action needed
+587,23.48,normal_traffic,1,False,False,0.637,low,low,20,No immediate action needed
+588,23.52,normal_traffic,2,False,False,0.54,low,low,20,No immediate action needed
+589,23.56,normal_traffic,1,False,False,0.766,low,low,20,No immediate action needed
+590,23.6,normal_traffic,1,False,False,0.855,low,low,20,No immediate action needed
+591,23.64,normal_traffic,1,False,False,0.698,low,low,20,No immediate action needed
+592,23.68,normal_traffic,1,False,False,0.776,low,low,20,No immediate action needed
+593,23.72,normal_traffic,1,False,False,0.883,low,low,20,No immediate action needed
+594,23.76,normal_traffic,1,False,False,0.909,low,low,20,No immediate action needed
+595,23.8,normal_traffic,1,False,False,0.906,low,low,20,No immediate action needed
+596,23.84,normal_traffic,1,False,False,0.898,low,low,20,No immediate action needed
+597,23.88,normal_traffic,1,False,False,0.807,low,low,20,No immediate action needed
+598,23.92,normal_traffic,1,False,False,0.884,low,low,20,No immediate action needed
+599,23.96,normal_traffic,1,False,False,0.89,low,low,20,No immediate action needed
+600,24.0,normal_traffic,1,False,False,0.898,low,low,20,No immediate action needed
+601,24.04,normal_traffic,1,False,False,0.879,low,low,20,No immediate action needed
+602,24.08,normal_traffic,3,False,False,0.532,low,low,20,No immediate action needed
+603,24.12,normal_traffic,2,False,False,0.616,low,low,20,No immediate action needed
+604,24.16,normal_traffic,2,False,False,0.609,low,low,20,No immediate action needed
+605,24.2,normal_traffic,2,False,False,0.611,low,low,20,No immediate action needed
+606,24.24,normal_traffic,3,False,False,0.618,low,low,20,No immediate action needed
+607,24.28,normal_traffic,3,False,False,0.499,low,low,20,No immediate action needed
+608,24.32,normal_traffic,2,False,False,0.723,low,low,20,No immediate action needed
+609,24.36,normal_traffic,3,False,False,0.527,low,low,20,No immediate action needed
+610,24.4,normal_traffic,3,False,False,0.675,low,low,20,No immediate action needed
+611,24.44,normal_traffic,2,False,False,0.828,low,low,20,No immediate action needed
+612,24.48,normal_traffic,3,False,False,0.641,low,low,20,No immediate action needed
+613,24.52,normal_traffic,3,False,False,0.709,low,low,20,No immediate action needed
+614,24.56,normal_traffic,2,False,False,0.723,low,low,20,No immediate action needed
+615,24.6,normal_traffic,2,False,False,0.526,low,low,20,No immediate action needed
+616,24.64,normal_traffic,2,False,False,0.618,low,low,20,No immediate action needed
+617,24.68,normal_traffic,2,False,False,0.647,low,low,20,No immediate action needed
+618,24.72,normal_traffic,3,False,False,0.703,low,low,20,No immediate action needed
+619,24.76,normal_traffic,2,False,False,0.865,low,low,20,No immediate action needed
+620,24.8,normal_traffic,2,False,False,0.858,low,low,20,No immediate action needed
+621,24.84,normal_traffic,2,False,False,0.829,low,low,20,No immediate action needed
+622,24.88,normal_traffic,4,False,False,0.661,low,low,20,No immediate action needed
+623,24.92,normal_traffic,3,False,False,0.798,low,low,20,No immediate action needed
+624,24.96,normal_traffic,3,False,False,0.756,low,low,20,No immediate action needed
+625,25.0,normal_traffic,3,False,False,0.708,low,low,20,No immediate action needed
+626,25.04,normal_traffic,2,False,False,0.806,low,low,20,No immediate action needed
+627,25.08,normal_traffic,3,False,False,0.648,low,low,20,No immediate action needed
+628,25.12,normal_traffic,3,False,False,0.675,low,low,20,No immediate action needed
+629,25.16,normal_traffic,2,False,False,0.78,low,low,20,No immediate action needed
+630,25.2,normal_traffic,4,False,False,0.73,low,low,20,No immediate action needed
+631,25.24,normal_traffic,3,False,False,0.699,low,low,20,No immediate action needed
+632,25.28,congestion,5,True,False,0.646,medium,medium,60,Monitor traffic and consider signal adjustment
+633,25.32,normal_traffic,4,False,False,0.678,low,low,20,No immediate action needed
+634,25.36,normal_traffic,3,False,False,0.729,low,low,20,No immediate action needed
+635,25.4,normal_traffic,3,False,False,0.818,low,low,20,No immediate action needed
+636,25.44,normal_traffic,3,False,False,0.769,low,low,20,No immediate action needed
+637,25.48,normal_traffic,2,False,False,0.833,low,low,20,No immediate action needed
+638,25.52,normal_traffic,2,False,False,0.788,low,low,20,No immediate action needed
+639,25.56,normal_traffic,2,False,False,0.701,low,low,20,No immediate action needed
+640,25.6,normal_traffic,3,False,False,0.678,low,low,20,No immediate action needed
+641,25.64,normal_traffic,4,False,False,0.722,low,low,20,No immediate action needed
+642,25.68,normal_traffic,3,False,False,0.784,low,low,20,No immediate action needed
+643,25.72,normal_traffic,3,False,False,0.759,low,low,20,No immediate action needed
+644,25.76,normal_traffic,3,False,False,0.852,low,low,20,No immediate action needed
+645,25.8,normal_traffic,3,False,False,0.853,low,low,20,No immediate action needed
+646,25.84,normal_traffic,4,False,False,0.805,low,low,20,No immediate action needed
+647,25.88,normal_traffic,3,False,False,0.892,low,low,20,No immediate action needed
+648,25.92,normal_traffic,3,False,False,0.884,low,low,20,No immediate action needed
+649,25.96,normal_traffic,3,False,False,0.891,low,low,20,No immediate action needed
+650,26.0,normal_traffic,3,False,False,0.866,low,low,20,No immediate action needed
+651,26.04,normal_traffic,4,False,False,0.747,low,low,20,No immediate action needed
+652,26.08,normal_traffic,4,False,False,0.79,low,low,20,No immediate action needed
+653,26.12,congestion,5,True,False,0.823,medium,medium,60,Monitor traffic and consider signal adjustment
+654,26.16,congestion,5,True,False,0.746,medium,medium,60,Monitor traffic and consider signal adjustment
+655,26.2,normal_traffic,4,False,False,0.777,low,low,20,No immediate action needed
+656,26.24,normal_traffic,4,False,False,0.863,low,low,20,No immediate action needed
+657,26.28,congestion,5,True,False,0.775,medium,medium,60,Monitor traffic and consider signal adjustment
+658,26.32,normal_traffic,4,False,False,0.792,low,low,20,No immediate action needed
+659,26.36,normal_traffic,4,False,False,0.79,low,low,20,No immediate action needed
+660,26.4,congestion,5,True,False,0.76,medium,medium,60,Monitor traffic and consider signal adjustment
+661,26.44,normal_traffic,4,False,False,0.732,low,low,20,No immediate action needed
+662,26.48,normal_traffic,4,False,False,0.744,low,low,20,No immediate action needed
+663,26.52,congestion,5,True,False,0.703,medium,medium,60,Monitor traffic and consider signal adjustment
+664,26.56,congestion,6,True,False,0.655,medium,medium,60,Monitor traffic and consider signal adjustment
+665,26.6,congestion,6,True,False,0.652,medium,medium,60,Monitor traffic and consider signal adjustment
+666,26.64,congestion,6,True,False,0.697,medium,medium,60,Monitor traffic and consider signal adjustment
+667,26.68,normal_traffic,4,False,False,0.69,low,low,20,No immediate action needed
+668,26.72,congestion,6,True,False,0.74,medium,medium,60,Monitor traffic and consider signal adjustment
+669,26.76,normal_traffic,4,False,False,0.851,low,low,20,No immediate action needed
+670,26.8,normal_traffic,4,False,False,0.618,low,low,20,No immediate action needed
+671,26.84,congestion,5,True,False,0.781,medium,medium,60,Monitor traffic and consider signal adjustment
+672,26.88,congestion,5,True,False,0.732,medium,medium,60,Monitor traffic and consider signal adjustment
+673,26.92,normal_traffic,3,False,False,0.816,low,low,20,No immediate action needed
+674,26.96,congestion,5,True,False,0.768,medium,medium,60,Monitor traffic and consider signal adjustment
+675,27.0,congestion,5,True,False,0.684,medium,medium,60,Monitor traffic and consider signal adjustment
+676,27.04,congestion,5,True,False,0.652,medium,medium,60,Monitor traffic and consider signal adjustment
+677,27.08,congestion,5,True,False,0.713,medium,medium,60,Monitor traffic and consider signal adjustment
+678,27.12,congestion,6,True,False,0.634,medium,medium,60,Monitor traffic and consider signal adjustment
+679,27.16,congestion,7,True,False,0.663,medium,medium,60,Monitor traffic and consider signal adjustment
+680,27.2,congestion,6,True,False,0.763,medium,medium,60,Monitor traffic and consider signal adjustment
+681,27.24,congestion,5,True,False,0.828,medium,medium,60,Monitor traffic and consider signal adjustment
+682,27.28,congestion,5,True,False,0.845,medium,medium,60,Monitor traffic and consider signal adjustment
+683,27.32,congestion,5,True,False,0.747,medium,medium,60,Monitor traffic and consider signal adjustment
+684,27.36,normal_traffic,4,False,False,0.838,low,low,20,No immediate action needed
+685,27.4,congestion,5,True,False,0.738,medium,medium,60,Monitor traffic and consider signal adjustment
+686,27.44,congestion,5,True,False,0.749,medium,medium,60,Monitor traffic and consider signal adjustment
+687,27.48,congestion,5,True,False,0.698,medium,medium,60,Monitor traffic and consider signal adjustment
+688,27.52,congestion,5,True,False,0.595,medium,medium,60,Monitor traffic and consider signal adjustment
+689,27.56,normal_traffic,4,False,False,0.75,low,low,20,No immediate action needed
+690,27.6,normal_traffic,4,False,False,0.725,low,low,20,No immediate action needed
+691,27.64,normal_traffic,4,False,False,0.644,low,low,20,No immediate action needed
+692,27.68,normal_traffic,4,False,False,0.563,low,low,20,No immediate action needed
+693,27.72,normal_traffic,4,False,False,0.628,low,low,20,No immediate action needed
+694,27.76,normal_traffic,3,False,False,0.657,low,low,20,No immediate action needed
+695,27.8,normal_traffic,4,False,False,0.696,low,low,20,No immediate action needed
+696,27.84,normal_traffic,3,False,False,0.808,low,low,20,No immediate action needed
+697,27.88,normal_traffic,3,False,False,0.795,low,low,20,No immediate action needed
+698,27.92,normal_traffic,3,False,False,0.747,low,low,20,No immediate action needed
+699,27.96,normal_traffic,3,False,False,0.658,low,low,20,No immediate action needed
+700,28.0,normal_traffic,3,False,False,0.71,low,low,20,No immediate action needed
+701,28.04,normal_traffic,3,False,False,0.738,low,low,20,No immediate action needed
+702,28.08,normal_traffic,2,False,False,0.848,low,low,20,No immediate action needed
+703,28.12,normal_traffic,2,False,False,0.841,low,low,20,No immediate action needed
+704,28.16,normal_traffic,3,False,False,0.765,low,low,20,No immediate action needed
+705,28.2,normal_traffic,4,False,False,0.708,low,low,20,No immediate action needed
+706,28.24,normal_traffic,3,False,False,0.803,low,low,20,No immediate action needed
+707,28.28,normal_traffic,3,False,False,0.772,low,low,20,No immediate action needed
+708,28.32,normal_traffic,3,False,False,0.845,low,low,20,No immediate action needed
+709,28.36,normal_traffic,4,False,False,0.761,low,low,20,No immediate action needed
+710,28.4,normal_traffic,3,False,False,0.739,low,low,20,No immediate action needed
+711,28.44,normal_traffic,2,False,False,0.629,low,low,20,No immediate action needed
+712,28.48,normal_traffic,3,False,False,0.662,low,low,20,No immediate action needed
+713,28.52,normal_traffic,1,False,False,0.814,low,low,20,No immediate action needed
+714,28.56,normal_traffic,1,False,False,0.78,low,low,20,No immediate action needed
+715,28.6,normal_traffic,4,False,False,0.596,low,low,20,No immediate action needed
+716,28.64,normal_traffic,3,False,False,0.586,low,low,20,No immediate action needed
+717,28.68,normal_traffic,2,False,False,0.482,low,low,20,No immediate action needed
+718,28.72,normal_traffic,2,False,False,0.74,low,low,20,No immediate action needed
+719,28.76,normal_traffic,2,False,False,0.632,low,low,20,No immediate action needed
+720,28.8,normal_traffic,2,False,False,0.392,low,low,20,No immediate action needed
+721,28.84,normal_traffic,2,False,False,0.621,low,low,20,No immediate action needed
+722,28.88,normal_traffic,2,False,False,0.701,low,low,20,No immediate action needed
+723,28.92,normal_traffic,2,False,False,0.82,low,low,20,No immediate action needed
+724,28.96,normal_traffic,2,False,False,0.748,low,low,20,No immediate action needed
+725,29.0,normal_traffic,2,False,False,0.849,low,low,20,No immediate action needed
+726,29.04,normal_traffic,3,False,False,0.711,low,low,20,No immediate action needed
+727,29.08,normal_traffic,2,False,False,0.84,low,low,20,No immediate action needed
+728,29.12,normal_traffic,3,False,False,0.547,low,low,20,No immediate action needed
+729,29.16,normal_traffic,2,False,False,0.551,low,low,20,No immediate action needed
+730,29.2,normal_traffic,3,False,False,0.702,low,low,20,No immediate action needed
+731,29.24,normal_traffic,2,False,False,0.707,low,low,20,No immediate action needed
+732,29.28,normal_traffic,3,False,False,0.803,low,low,20,No immediate action needed
+733,29.32,normal_traffic,4,False,False,0.716,low,low,20,No immediate action needed
+734,29.36,congestion,5,True,False,0.712,medium,medium,60,Monitor traffic and consider signal adjustment
+735,29.4,congestion,5,True,False,0.488,medium,medium,60,Monitor traffic and consider signal adjustment
+736,29.44,normal_traffic,4,False,False,0.621,low,low,20,No immediate action needed
+737,29.48,congestion,5,True,False,0.703,medium,medium,60,Monitor traffic and consider signal adjustment
+738,29.52,congestion,5,True,False,0.744,medium,medium,60,Monitor traffic and consider signal adjustment
+739,29.56,normal_traffic,4,False,False,0.82,low,low,20,No immediate action needed
+740,29.6,congestion,5,True,False,0.826,medium,medium,60,Monitor traffic and consider signal adjustment
+741,29.64,normal_traffic,4,False,False,0.858,low,low,20,No immediate action needed
+742,29.68,normal_traffic,4,False,False,0.814,low,low,20,No immediate action needed
+743,29.72,normal_traffic,4,False,False,0.858,low,low,20,No immediate action needed
+744,29.76,normal_traffic,4,False,False,0.62,low,low,20,No immediate action needed
+745,29.8,normal_traffic,4,False,False,0.663,low,low,20,No immediate action needed
+746,29.84,congestion,5,True,False,0.603,medium,medium,60,Monitor traffic and consider signal adjustment
+747,29.88,congestion,5,True,False,0.713,medium,medium,60,Monitor traffic and consider signal adjustment
+748,29.92,normal_traffic,3,False,False,0.862,low,low,20,No immediate action needed
+749,29.96,normal_traffic,3,False,False,0.856,low,low,20,No immediate action needed
+750,30.0,congestion,5,True,False,0.567,medium,medium,60,Monitor traffic and consider signal adjustment
+751,30.04,congestion,5,True,False,0.645,medium,medium,60,Monitor traffic and consider signal adjustment
+752,30.08,congestion,5,True,False,0.664,medium,medium,60,Monitor traffic and consider signal adjustment
+753,30.12,normal_traffic,4,False,False,0.818,low,low,20,No immediate action needed
+754,30.16,normal_traffic,4,False,False,0.824,low,low,20,No immediate action needed
+755,30.2,congestion,5,True,False,0.809,medium,medium,60,Monitor traffic and consider signal adjustment
+756,30.24,normal_traffic,4,False,False,0.883,low,low,20,No immediate action needed
+757,30.28,normal_traffic,4,False,False,0.875,low,low,20,No immediate action needed
+758,30.32,normal_traffic,4,False,False,0.87,low,low,20,No immediate action needed
+759,30.36,congestion,6,True,False,0.755,medium,medium,60,Monitor traffic and consider signal adjustment
+760,30.4,congestion,5,True,False,0.718,medium,medium,60,Monitor traffic and consider signal adjustment
+761,30.44,congestion,5,True,False,0.684,medium,medium,60,Monitor traffic and consider signal adjustment
+762,30.48,congestion,5,True,False,0.722,medium,medium,60,Monitor traffic and consider signal adjustment
+763,30.52,congestion,7,True,False,0.711,medium,medium,60,Monitor traffic and consider signal adjustment
+764,30.56,congestion,5,True,False,0.796,medium,medium,60,Monitor traffic and consider signal adjustment
+765,30.6,congestion,5,True,False,0.796,medium,medium,60,Monitor traffic and consider signal adjustment
+766,30.64,congestion,5,True,False,0.77,medium,medium,60,Monitor traffic and consider signal adjustment
+767,30.68,congestion,6,True,False,0.708,medium,medium,60,Monitor traffic and consider signal adjustment
+768,30.72,congestion,5,True,False,0.655,medium,medium,60,Monitor traffic and consider signal adjustment
+769,30.76,congestion,5,True,False,0.768,medium,medium,60,Monitor traffic and consider signal adjustment
+770,30.8,congestion,5,True,False,0.702,medium,medium,60,Monitor traffic and consider signal adjustment
+771,30.84,normal_traffic,4,False,False,0.829,low,low,20,No immediate action needed
+772,30.88,congestion,5,True,False,0.704,medium,medium,60,Monitor traffic and consider signal adjustment
+773,30.92,congestion,5,True,False,0.784,medium,medium,60,Monitor traffic and consider signal adjustment
+774,30.96,congestion,5,True,False,0.774,medium,medium,60,Monitor traffic and consider signal adjustment
+775,31.0,congestion,5,True,False,0.8,medium,medium,60,Monitor traffic and consider signal adjustment
+776,31.04,congestion,5,True,False,0.79,medium,medium,60,Monitor traffic and consider signal adjustment
+777,31.08,normal_traffic,4,False,False,0.842,low,low,20,No immediate action needed
+778,31.12,congestion,5,True,False,0.805,medium,medium,60,Monitor traffic and consider signal adjustment
+779,31.16,congestion,5,True,False,0.864,medium,medium,60,Monitor traffic and consider signal adjustment
+780,31.2,congestion,5,True,False,0.805,medium,medium,60,Monitor traffic and consider signal adjustment
+781,31.24,congestion,5,True,False,0.719,medium,medium,60,Monitor traffic and consider signal adjustment
+782,31.28,congestion,5,True,False,0.696,medium,medium,60,Monitor traffic and consider signal adjustment
+783,31.32,normal_traffic,4,False,False,0.776,low,low,20,No immediate action needed
+784,31.36,normal_traffic,4,False,False,0.769,low,low,20,No immediate action needed
+785,31.4,normal_traffic,3,False,False,0.844,low,low,20,No immediate action needed
+786,31.44,normal_traffic,3,False,False,0.852,low,low,20,No immediate action needed
+787,31.48,normal_traffic,4,False,False,0.687,low,low,20,No immediate action needed
+788,31.52,congestion,5,True,False,0.548,medium,medium,60,Monitor traffic and consider signal adjustment
+789,31.56,congestion,5,True,False,0.61,medium,medium,60,Monitor traffic and consider signal adjustment
+790,31.6,normal_traffic,3,False,False,0.787,low,low,20,No immediate action needed
+791,31.64,normal_traffic,4,False,False,0.682,low,low,20,No immediate action needed
+792,31.68,normal_traffic,4,False,False,0.665,low,low,20,No immediate action needed
+793,31.72,normal_traffic,4,False,False,0.702,low,low,20,No immediate action needed
+794,31.76,normal_traffic,4,False,False,0.742,low,low,20,No immediate action needed
+795,31.8,normal_traffic,3,False,False,0.71,low,low,20,No immediate action needed
+796,31.84,normal_traffic,3,False,False,0.732,low,low,20,No immediate action needed
+797,31.88,normal_traffic,4,False,False,0.638,low,low,20,No immediate action needed
+798,31.92,normal_traffic,4,False,False,0.68,low,low,20,No immediate action needed
+799,31.96,normal_traffic,4,False,False,0.725,low,low,20,No immediate action needed
+800,32.0,normal_traffic,4,False,False,0.692,low,low,20,No immediate action needed
+801,32.04,congestion,5,True,False,0.671,medium,medium,60,Monitor traffic and consider signal adjustment
+802,32.08,normal_traffic,4,False,False,0.609,low,low,20,No immediate action needed
+803,32.12,normal_traffic,4,False,False,0.65,low,low,20,No immediate action needed
+804,32.16,normal_traffic,3,False,False,0.588,low,low,20,No immediate action needed
+805,32.2,congestion,5,True,False,0.49,medium,medium,60,Monitor traffic and consider signal adjustment
+806,32.24,normal_traffic,3,False,False,0.741,low,low,20,No immediate action needed
+807,32.28,normal_traffic,3,False,False,0.718,low,low,20,No immediate action needed
+808,32.32,normal_traffic,4,False,False,0.602,low,low,20,No immediate action needed
+809,32.36,normal_traffic,3,False,False,0.693,low,low,20,No immediate action needed
+810,32.4,normal_traffic,3,False,False,0.712,low,low,20,No immediate action needed
+811,32.44,normal_traffic,4,False,False,0.623,low,low,20,No immediate action needed
+812,32.48,normal_traffic,4,False,False,0.596,low,low,20,No immediate action needed
+813,32.52,normal_traffic,3,False,False,0.564,low,low,20,No immediate action needed
+814,32.56,normal_traffic,3,False,False,0.549,low,low,20,No immediate action needed
+815,32.6,normal_traffic,4,False,False,0.612,low,low,20,No immediate action needed
+816,32.64,normal_traffic,3,False,False,0.758,low,low,20,No immediate action needed
+817,32.68,normal_traffic,4,False,False,0.633,low,low,20,No immediate action needed
+818,32.72,normal_traffic,3,False,False,0.622,low,low,20,No immediate action needed
+819,32.76,normal_traffic,3,False,False,0.746,low,low,20,No immediate action needed
+820,32.8,normal_traffic,3,False,False,0.731,low,low,20,No immediate action needed
+821,32.84,normal_traffic,3,False,False,0.637,low,low,20,No immediate action needed
+822,32.88,normal_traffic,3,False,False,0.712,low,low,20,No immediate action needed
+823,32.92,normal_traffic,3,False,False,0.681,low,low,20,No immediate action needed
+824,32.96,normal_traffic,3,False,False,0.517,low,low,20,No immediate action needed
+825,33.0,normal_traffic,2,False,False,0.686,low,low,20,No immediate action needed
+826,33.04,normal_traffic,3,False,False,0.563,low,low,20,No immediate action needed
+827,33.08,normal_traffic,3,False,False,0.527,low,low,20,No immediate action needed
+828,33.12,normal_traffic,1,False,False,0.871,low,low,20,No immediate action needed
+829,33.16,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+830,33.2,normal_traffic,1,False,False,0.862,low,low,20,No immediate action needed
+831,33.24,normal_traffic,2,False,False,0.599,low,low,20,No immediate action needed
+832,33.28,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+833,33.32,normal_traffic,1,False,False,0.917,low,low,20,No immediate action needed
+834,33.36,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+835,33.4,normal_traffic,1,False,False,0.896,low,low,20,No immediate action needed
+836,33.44,normal_traffic,2,False,False,0.59,low,low,20,No immediate action needed
+837,33.48,normal_traffic,1,False,False,0.884,low,low,20,No immediate action needed
+838,33.52,normal_traffic,1,False,False,0.902,low,low,20,No immediate action needed
+839,33.56,normal_traffic,2,False,False,0.601,low,low,20,No immediate action needed
+840,33.6,normal_traffic,2,False,False,0.653,low,low,20,No immediate action needed
+841,33.64,normal_traffic,2,False,False,0.717,low,low,20,No immediate action needed
+842,33.68,normal_traffic,2,False,False,0.705,low,low,20,No immediate action needed
+843,33.72,normal_traffic,2,False,False,0.596,low,low,20,No immediate action needed
+844,33.76,normal_traffic,1,False,False,0.919,low,low,20,No immediate action needed
+845,33.8,normal_traffic,1,False,False,0.913,low,low,20,No immediate action needed
+846,33.84,normal_traffic,1,False,False,0.909,low,low,20,No immediate action needed
+847,33.88,normal_traffic,1,False,False,0.913,low,low,20,No immediate action needed
+848,33.92,normal_traffic,1,False,False,0.918,low,low,20,No immediate action needed
+849,33.96,normal_traffic,1,False,False,0.914,low,low,20,No immediate action needed
+850,34.0,normal_traffic,1,False,False,0.908,low,low,20,No immediate action needed
+851,34.04,normal_traffic,1,False,False,0.912,low,low,20,No immediate action needed
+852,34.08,normal_traffic,1,False,False,0.908,low,low,20,No immediate action needed
+853,34.12,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+854,34.16,normal_traffic,1,False,False,0.887,low,low,20,No immediate action needed
+855,34.2,normal_traffic,1,False,False,0.893,low,low,20,No immediate action needed
+856,34.24,normal_traffic,2,False,False,0.641,low,low,20,No immediate action needed
+857,34.28,normal_traffic,1,False,False,0.867,low,low,20,No immediate action needed
+858,34.32,normal_traffic,2,False,False,0.7,low,low,20,No immediate action needed
+859,34.36,normal_traffic,1,False,False,0.831,low,low,20,No immediate action needed
+860,34.4,normal_traffic,2,False,False,0.566,low,low,20,No immediate action needed
+861,34.44,normal_traffic,3,False,False,0.527,low,low,20,No immediate action needed
+862,34.48,normal_traffic,3,False,False,0.616,low,low,20,No immediate action needed
+863,34.52,normal_traffic,2,False,False,0.605,low,low,20,No immediate action needed
+864,34.56,normal_traffic,2,False,False,0.588,low,low,20,No immediate action needed
+865,34.6,normal_traffic,2,False,False,0.457,low,low,20,No immediate action needed
+866,34.64,normal_traffic,2,False,False,0.329,low,low,20,No immediate action needed
+867,34.68,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+868,34.72,normal_traffic,1,False,False,0.315,low,low,20,No immediate action needed
+869,34.76,normal_traffic,1,False,False,0.479,low,low,20,No immediate action needed
+870,34.8,normal_traffic,2,False,False,0.327,low,low,20,No immediate action needed
+871,34.84,normal_traffic,1,False,False,0.259,low,low,20,No immediate action needed
+872,34.88,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+873,34.92,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+874,34.96,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+875,35.0,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+876,35.04,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+877,35.08,normal_traffic,1,False,False,0.271,low,low,20,No immediate action needed
+878,35.12,normal_traffic,2,False,False,0.41,low,low,20,No immediate action needed
+879,35.16,normal_traffic,2,False,False,0.67,low,low,20,No immediate action needed
+880,35.2,normal_traffic,2,False,False,0.66,low,low,20,No immediate action needed
+881,35.24,normal_traffic,2,False,False,0.667,low,low,20,No immediate action needed
+882,35.28,normal_traffic,1,False,False,0.614,low,low,20,No immediate action needed
+883,35.32,normal_traffic,1,False,False,0.599,low,low,20,No immediate action needed
+884,35.36,normal_traffic,1,False,False,0.518,low,low,20,No immediate action needed
+885,35.4,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+886,35.44,normal_traffic,1,False,False,0.252,low,low,20,No immediate action needed
+887,35.48,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+888,35.52,normal_traffic,1,False,False,0.295,low,low,20,No immediate action needed
+889,35.56,normal_traffic,1,False,False,0.66,low,low,20,No immediate action needed
+890,35.6,normal_traffic,2,False,False,0.474,low,low,20,No immediate action needed
+891,35.64,normal_traffic,1,False,False,0.538,low,low,20,No immediate action needed
+892,35.68,normal_traffic,1,False,False,0.384,low,low,20,No immediate action needed
+893,35.72,normal_traffic,1,False,False,0.568,low,low,20,No immediate action needed
+894,35.76,normal_traffic,1,False,False,0.438,low,low,20,No immediate action needed
+895,35.8,normal_traffic,2,False,False,0.33,low,low,20,No immediate action needed
+896,35.84,normal_traffic,1,False,False,0.272,low,low,20,No immediate action needed
+897,35.88,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+898,35.92,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+899,35.96,normal_traffic,1,False,False,0.294,low,low,20,No immediate action needed
+900,36.0,normal_traffic,1,False,False,0.251,low,low,20,No immediate action needed
+901,36.04,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+902,36.08,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+903,36.12,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+904,36.16,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+905,36.2,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+906,36.24,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+907,36.28,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+908,36.32,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+909,36.36,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+910,36.4,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+911,36.44,normal_traffic,2,False,False,0.367,low,low,20,No immediate action needed
+912,36.48,normal_traffic,1,False,False,0.39,low,low,20,No immediate action needed
+913,36.52,normal_traffic,2,False,False,0.591,low,low,20,No immediate action needed
+914,36.56,normal_traffic,1,False,False,0.768,low,low,20,No immediate action needed
+915,36.6,normal_traffic,1,False,False,0.806,low,low,20,No immediate action needed
+916,36.64,normal_traffic,2,False,False,0.553,low,low,20,No immediate action needed
+917,36.68,normal_traffic,2,False,False,0.543,low,low,20,No immediate action needed
+918,36.72,normal_traffic,2,False,False,0.672,low,low,20,No immediate action needed
+919,36.76,normal_traffic,2,False,False,0.526,low,low,20,No immediate action needed
+920,36.8,normal_traffic,1,False,False,0.718,low,low,20,No immediate action needed
+921,36.84,normal_traffic,2,False,False,0.762,low,low,20,No immediate action needed
+922,36.88,normal_traffic,2,False,False,0.747,low,low,20,No immediate action needed
+923,36.92,normal_traffic,2,False,False,0.678,low,low,20,No immediate action needed
+924,36.96,normal_traffic,2,False,False,0.529,low,low,20,No immediate action needed
+925,37.0,normal_traffic,2,False,False,0.647,low,low,20,No immediate action needed
+926,37.04,normal_traffic,2,False,False,0.478,low,low,20,No immediate action needed
+927,37.08,normal_traffic,1,False,False,0.602,low,low,20,No immediate action needed
+928,37.12,normal_traffic,1,False,False,0.655,low,low,20,No immediate action needed
+929,37.16,normal_traffic,3,False,False,0.42,low,low,20,No immediate action needed
+930,37.2,normal_traffic,2,False,False,0.614,low,low,20,No immediate action needed
+931,37.24,normal_traffic,1,False,False,0.517,low,low,20,No immediate action needed
+932,37.28,normal_traffic,1,False,False,0.556,low,low,20,No immediate action needed
+933,37.32,normal_traffic,2,False,False,0.405,low,low,20,No immediate action needed
+934,37.36,normal_traffic,1,False,False,0.774,low,low,20,No immediate action needed
+935,37.4,normal_traffic,1,False,False,0.88,low,low,20,No immediate action needed
+936,37.44,normal_traffic,1,False,False,0.861,low,low,20,No immediate action needed
+937,37.48,normal_traffic,2,False,False,0.584,low,low,20,No immediate action needed
+938,37.52,normal_traffic,2,False,False,0.658,low,low,20,No immediate action needed
+939,37.56,normal_traffic,2,False,False,0.824,low,low,20,No immediate action needed
+940,37.6,normal_traffic,2,False,False,0.867,low,low,20,No immediate action needed
+941,37.64,normal_traffic,2,False,False,0.873,low,low,20,No immediate action needed
+942,37.68,normal_traffic,2,False,False,0.795,low,low,20,No immediate action needed
+943,37.72,normal_traffic,2,False,False,0.858,low,low,20,No immediate action needed
+944,37.76,normal_traffic,2,False,False,0.845,low,low,20,No immediate action needed
+945,37.8,normal_traffic,2,False,False,0.737,low,low,20,No immediate action needed
+946,37.84,normal_traffic,2,False,False,0.754,low,low,20,No immediate action needed
+947,37.88,normal_traffic,3,False,False,0.731,low,low,20,No immediate action needed
+948,37.92,normal_traffic,3,False,False,0.68,low,low,20,No immediate action needed
+949,37.96,normal_traffic,3,False,False,0.668,low,low,20,No immediate action needed
+950,38.0,normal_traffic,2,False,False,0.799,low,low,20,No immediate action needed
+951,38.04,normal_traffic,2,False,False,0.767,low,low,20,No immediate action needed
+952,38.08,normal_traffic,3,False,False,0.516,low,low,20,No immediate action needed
+953,38.12,normal_traffic,3,False,False,0.591,low,low,20,No immediate action needed
+954,38.16,normal_traffic,3,False,False,0.639,low,low,20,No immediate action needed
+955,38.2,normal_traffic,3,False,False,0.772,low,low,20,No immediate action needed
+956,38.24,normal_traffic,3,False,False,0.747,low,low,20,No immediate action needed
+957,38.28,normal_traffic,3,False,False,0.739,low,low,20,No immediate action needed
+958,38.32,congestion,5,True,False,0.587,medium,medium,60,Monitor traffic and consider signal adjustment
+959,38.36,congestion,5,True,False,0.756,medium,medium,60,Monitor traffic and consider signal adjustment
+960,38.4,congestion,5,True,False,0.66,medium,medium,60,Monitor traffic and consider signal adjustment
+961,38.44,congestion,5,True,False,0.702,medium,medium,60,Monitor traffic and consider signal adjustment
+962,38.48,normal_traffic,4,False,False,0.711,low,low,20,No immediate action needed
+963,38.52,normal_traffic,4,False,False,0.654,low,low,20,No immediate action needed
+964,38.56,normal_traffic,3,False,False,0.836,low,low,20,No immediate action needed
+965,38.6,normal_traffic,3,False,False,0.813,low,low,20,No immediate action needed
+966,38.64,normal_traffic,3,False,False,0.762,low,low,20,No immediate action needed
+967,38.68,normal_traffic,3,False,False,0.724,low,low,20,No immediate action needed
+968,38.72,normal_traffic,3,False,False,0.652,low,low,20,No immediate action needed
+969,38.76,normal_traffic,2,False,False,0.728,low,low,20,No immediate action needed
+970,38.8,normal_traffic,2,False,False,0.675,low,low,20,No immediate action needed
+971,38.84,normal_traffic,2,False,False,0.775,low,low,20,No immediate action needed
+972,38.88,normal_traffic,3,False,False,0.552,low,low,20,No immediate action needed
+973,38.92,normal_traffic,3,False,False,0.626,low,low,20,No immediate action needed
+974,38.96,normal_traffic,3,False,False,0.639,low,low,20,No immediate action needed
+975,39.0,normal_traffic,3,False,False,0.643,low,low,20,No immediate action needed
+976,39.04,normal_traffic,3,False,False,0.515,low,low,20,No immediate action needed
+977,39.08,normal_traffic,2,False,False,0.58,low,low,20,No immediate action needed
+978,39.12,normal_traffic,1,False,False,0.887,low,low,20,No immediate action needed
+979,39.16,normal_traffic,2,False,False,0.628,low,low,20,No immediate action needed
+980,39.2,normal_traffic,2,False,False,0.695,low,low,20,No immediate action needed
+981,39.24,normal_traffic,2,False,False,0.759,low,low,20,No immediate action needed
+982,39.28,normal_traffic,2,False,False,0.798,low,low,20,No immediate action needed
+983,39.32,normal_traffic,2,False,False,0.811,low,low,20,No immediate action needed
+984,39.36,normal_traffic,2,False,False,0.827,low,low,20,No immediate action needed
+985,39.4,normal_traffic,2,False,False,0.817,low,low,20,No immediate action needed
+986,39.44,normal_traffic,2,False,False,0.819,low,low,20,No immediate action needed
+987,39.48,normal_traffic,2,False,False,0.838,low,low,20,No immediate action needed
+988,39.52,normal_traffic,2,False,False,0.83,low,low,20,No immediate action needed
+989,39.56,normal_traffic,2,False,False,0.82,low,low,20,No immediate action needed
+990,39.6,normal_traffic,2,False,False,0.814,low,low,20,No immediate action needed
+991,39.64,normal_traffic,2,False,False,0.785,low,low,20,No immediate action needed
+992,39.68,normal_traffic,2,False,False,0.798,low,low,20,No immediate action needed
+993,39.72,normal_traffic,2,False,False,0.796,low,low,20,No immediate action needed
+994,39.76,normal_traffic,2,False,False,0.79,low,low,20,No immediate action needed
+995,39.8,normal_traffic,2,False,False,0.784,low,low,20,No immediate action needed
+996,39.84,normal_traffic,2,False,False,0.796,low,low,20,No immediate action needed
+997,39.88,normal_traffic,2,False,False,0.708,low,low,20,No immediate action needed
+998,39.92,normal_traffic,2,False,False,0.708,low,low,20,No immediate action needed
+999,39.96,normal_traffic,2,False,False,0.664,low,low,20,No immediate action needed
+1000,40.0,normal_traffic,2,False,False,0.616,low,low,20,No immediate action needed
+1001,40.04,normal_traffic,2,False,False,0.579,low,low,20,No immediate action needed
+1002,40.08,normal_traffic,2,False,False,0.599,low,low,20,No immediate action needed
+1003,40.12,normal_traffic,2,False,False,0.588,low,low,20,No immediate action needed
+1004,40.16,normal_traffic,1,False,False,0.901,low,low,20,No immediate action needed
+1005,40.2,normal_traffic,1,False,False,0.893,low,low,20,No immediate action needed
+1006,40.24,normal_traffic,1,False,False,0.896,low,low,20,No immediate action needed
+1007,40.28,normal_traffic,1,False,False,0.893,low,low,20,No immediate action needed
+1008,40.32,normal_traffic,2,False,False,0.708,low,low,20,No immediate action needed
+1009,40.36,normal_traffic,2,False,False,0.713,low,low,20,No immediate action needed
+1010,40.4,normal_traffic,3,False,False,0.496,low,low,20,No immediate action needed
+1011,40.44,normal_traffic,3,False,False,0.621,low,low,20,No immediate action needed
+1012,40.48,normal_traffic,3,False,False,0.623,low,low,20,No immediate action needed
+1013,40.52,normal_traffic,3,False,False,0.584,low,low,20,No immediate action needed
+1014,40.56,normal_traffic,2,False,False,0.611,low,low,20,No immediate action needed
+1015,40.6,normal_traffic,4,False,False,0.451,low,low,20,No immediate action needed
+1016,40.64,normal_traffic,2,False,False,0.422,low,low,20,No immediate action needed
+1017,40.68,normal_traffic,3,False,False,0.503,low,low,20,No immediate action needed
+1018,40.72,normal_traffic,4,False,False,0.542,low,low,20,No immediate action needed
+1019,40.76,normal_traffic,3,False,False,0.524,low,low,20,No immediate action needed
+1020,40.8,normal_traffic,3,False,False,0.568,low,low,20,No immediate action needed
+1021,40.84,normal_traffic,2,False,False,0.642,low,low,20,No immediate action needed
+1022,40.88,normal_traffic,3,False,False,0.424,low,low,20,No immediate action needed
+1023,40.92,normal_traffic,3,False,False,0.563,low,low,20,No immediate action needed
+1024,40.96,normal_traffic,3,False,False,0.702,low,low,20,No immediate action needed
+1025,41.0,normal_traffic,2,False,False,0.831,low,low,20,No immediate action needed
+1026,41.04,normal_traffic,2,False,False,0.832,low,low,20,No immediate action needed
+1027,41.08,normal_traffic,2,False,False,0.826,low,low,20,No immediate action needed
+1028,41.12,normal_traffic,2,False,False,0.853,low,low,20,No immediate action needed
+1029,41.16,normal_traffic,2,False,False,0.823,low,low,20,No immediate action needed
+1030,41.2,normal_traffic,3,False,False,0.675,low,low,20,No immediate action needed
+1031,41.24,normal_traffic,2,False,False,0.815,low,low,20,No immediate action needed
+1032,41.28,normal_traffic,2,False,False,0.864,low,low,20,No immediate action needed
+1033,41.32,normal_traffic,2,False,False,0.845,low,low,20,No immediate action needed
+1034,41.36,normal_traffic,3,False,False,0.711,low,low,20,No immediate action needed
+1035,41.4,normal_traffic,3,False,False,0.786,low,low,20,No immediate action needed
+1036,41.44,normal_traffic,3,False,False,0.793,low,low,20,No immediate action needed
+1037,41.48,normal_traffic,3,False,False,0.813,low,low,20,No immediate action needed
+1038,41.52,normal_traffic,3,False,False,0.773,low,low,20,No immediate action needed
+1039,41.56,normal_traffic,2,False,False,0.912,low,low,20,No immediate action needed
+1040,41.6,normal_traffic,2,False,False,0.882,low,low,20,No immediate action needed
+1041,41.64,normal_traffic,3,False,False,0.698,low,low,20,No immediate action needed
+1042,41.68,normal_traffic,3,False,False,0.798,low,low,20,No immediate action needed
+1043,41.72,normal_traffic,3,False,False,0.832,low,low,20,No immediate action needed
+1044,41.76,normal_traffic,3,False,False,0.794,low,low,20,No immediate action needed
+1045,41.8,normal_traffic,3,False,False,0.694,low,low,20,No immediate action needed
+1046,41.84,normal_traffic,2,False,False,0.907,low,low,20,No immediate action needed
+1047,41.88,normal_traffic,2,False,False,0.906,low,low,20,No immediate action needed
+1048,41.92,normal_traffic,3,False,False,0.734,low,low,20,No immediate action needed
+1049,41.96,normal_traffic,4,False,False,0.7,low,low,20,No immediate action needed
+1050,42.0,normal_traffic,4,False,False,0.784,low,low,20,No immediate action needed
+1051,42.04,normal_traffic,4,False,False,0.795,low,low,20,No immediate action needed
+1052,42.08,normal_traffic,4,False,False,0.769,low,low,20,No immediate action needed
+1053,42.12,normal_traffic,4,False,False,0.747,low,low,20,No immediate action needed
+1054,42.16,normal_traffic,4,False,False,0.769,low,low,20,No immediate action needed
+1055,42.2,normal_traffic,3,False,False,0.784,low,low,20,No immediate action needed
+1056,42.24,normal_traffic,3,False,False,0.861,low,low,20,No immediate action needed
+1057,42.28,normal_traffic,3,False,False,0.866,low,low,20,No immediate action needed
+1058,42.32,normal_traffic,3,False,False,0.857,low,low,20,No immediate action needed
+1059,42.36,normal_traffic,3,False,False,0.788,low,low,20,No immediate action needed
+1060,42.4,normal_traffic,4,False,False,0.624,low,low,20,No immediate action needed
+1061,42.44,normal_traffic,3,False,False,0.732,low,low,20,No immediate action needed
+1062,42.48,normal_traffic,4,False,False,0.559,low,low,20,No immediate action needed
+1063,42.52,normal_traffic,3,False,False,0.648,low,low,20,No immediate action needed
+1064,42.56,normal_traffic,3,False,False,0.599,low,low,20,No immediate action needed
+1065,42.6,normal_traffic,3,False,False,0.512,low,low,20,No immediate action needed
+1066,42.64,normal_traffic,1,False,False,0.899,low,low,20,No immediate action needed
+1067,42.68,normal_traffic,1,False,False,0.888,low,low,20,No immediate action needed
+1068,42.72,normal_traffic,1,False,False,0.883,low,low,20,No immediate action needed
+1069,42.76,normal_traffic,1,False,False,0.888,low,low,20,No immediate action needed
+1070,42.8,normal_traffic,1,False,False,0.899,low,low,20,No immediate action needed
+1071,42.84,normal_traffic,2,False,False,0.782,low,low,20,No immediate action needed
+1072,42.88,normal_traffic,2,False,False,0.777,low,low,20,No immediate action needed
+1073,42.92,normal_traffic,2,False,False,0.855,low,low,20,No immediate action needed
+1074,42.96,normal_traffic,2,False,False,0.878,low,low,20,No immediate action needed
+1075,43.0,normal_traffic,2,False,False,0.879,low,low,20,No immediate action needed
+1076,43.04,normal_traffic,2,False,False,0.842,low,low,20,No immediate action needed
+1077,43.08,normal_traffic,2,False,False,0.779,low,low,20,No immediate action needed
+1078,43.12,normal_traffic,2,False,False,0.821,low,low,20,No immediate action needed
+1079,43.16,normal_traffic,3,False,False,0.744,low,low,20,No immediate action needed
+1080,43.2,normal_traffic,3,False,False,0.692,low,low,20,No immediate action needed
+1081,43.24,normal_traffic,3,False,False,0.73,low,low,20,No immediate action needed
+1082,43.28,normal_traffic,3,False,False,0.67,low,low,20,No immediate action needed
+1083,43.32,normal_traffic,3,False,False,0.639,low,low,20,No immediate action needed
+1084,43.36,normal_traffic,3,False,False,0.589,low,low,20,No immediate action needed
+1085,43.4,normal_traffic,4,False,False,0.553,low,low,20,No immediate action needed
+1086,43.44,normal_traffic,4,False,False,0.671,low,low,20,No immediate action needed
+1087,43.48,congestion,5,True,False,0.668,medium,medium,60,Monitor traffic and consider signal adjustment
+1088,43.52,normal_traffic,4,False,False,0.806,low,low,20,No immediate action needed
+1089,43.56,congestion,7,True,False,0.699,medium,medium,60,Monitor traffic and consider signal adjustment
+1090,43.6,congestion,6,True,False,0.684,medium,medium,60,Monitor traffic and consider signal adjustment
+1091,43.64,congestion,5,True,False,0.651,medium,medium,60,Monitor traffic and consider signal adjustment
+1092,43.68,congestion,5,True,False,0.726,medium,medium,60,Monitor traffic and consider signal adjustment
+1093,43.72,normal_traffic,4,False,False,0.732,low,low,20,No immediate action needed
+1094,43.76,congestion,5,True,False,0.686,medium,medium,60,Monitor traffic and consider signal adjustment
+1095,43.8,congestion,5,True,False,0.652,medium,medium,60,Monitor traffic and consider signal adjustment
+1096,43.84,normal_traffic,3,False,False,0.823,low,low,20,No immediate action needed
+1097,43.88,normal_traffic,4,False,False,0.731,low,low,20,No immediate action needed
+1098,43.92,normal_traffic,4,False,False,0.765,low,low,20,No immediate action needed
+1099,43.96,normal_traffic,4,False,False,0.783,low,low,20,No immediate action needed
+1100,44.0,normal_traffic,4,False,False,0.781,low,low,20,No immediate action needed
+1101,44.04,congestion,5,True,False,0.722,medium,medium,60,Monitor traffic and consider signal adjustment
+1102,44.08,normal_traffic,4,False,False,0.771,low,low,20,No immediate action needed
+1103,44.12,normal_traffic,4,False,False,0.755,low,low,20,No immediate action needed
+1104,44.16,normal_traffic,4,False,False,0.75,low,low,20,No immediate action needed
+1105,44.2,normal_traffic,4,False,False,0.772,low,low,20,No immediate action needed
+1106,44.24,normal_traffic,4,False,False,0.736,low,low,20,No immediate action needed
+1107,44.28,congestion,5,True,False,0.682,medium,medium,60,Monitor traffic and consider signal adjustment
+1108,44.32,congestion,7,True,False,0.561,medium,medium,60,Monitor traffic and consider signal adjustment
+1109,44.36,congestion,5,True,False,0.697,medium,medium,60,Monitor traffic and consider signal adjustment
+1110,44.4,congestion,6,True,False,0.625,medium,medium,60,Monitor traffic and consider signal adjustment
+1111,44.44,congestion,6,True,False,0.594,medium,medium,60,Monitor traffic and consider signal adjustment
+1112,44.48,normal_traffic,4,False,False,0.752,low,low,20,No immediate action needed
+1113,44.52,normal_traffic,4,False,False,0.793,low,low,20,No immediate action needed
+1114,44.56,normal_traffic,4,False,False,0.863,low,low,20,No immediate action needed
+1115,44.6,normal_traffic,4,False,False,0.859,low,low,20,No immediate action needed
+1116,44.64,normal_traffic,4,False,False,0.878,low,low,20,No immediate action needed
+1117,44.68,normal_traffic,4,False,False,0.888,low,low,20,No immediate action needed
+1118,44.72,congestion,5,True,False,0.885,medium,medium,60,Monitor traffic and consider signal adjustment
+1119,44.76,congestion,5,True,False,0.882,medium,medium,60,Monitor traffic and consider signal adjustment
+1120,44.8,normal_traffic,4,False,False,0.9,low,low,20,No immediate action needed
+1121,44.84,normal_traffic,4,False,False,0.901,low,low,20,No immediate action needed
+1122,44.88,congestion,6,True,False,0.792,medium,medium,60,Monitor traffic and consider signal adjustment
+1123,44.92,congestion,5,True,False,0.757,medium,medium,60,Monitor traffic and consider signal adjustment
+1124,44.96,congestion,5,True,False,0.827,medium,medium,60,Monitor traffic and consider signal adjustment
+1125,45.0,normal_traffic,3,False,False,0.898,low,low,20,No immediate action needed
+1126,45.04,congestion,5,True,False,0.753,medium,medium,60,Monitor traffic and consider signal adjustment
+1127,45.08,congestion,5,True,False,0.723,medium,medium,60,Monitor traffic and consider signal adjustment
+1128,45.12,normal_traffic,4,False,False,0.834,low,low,20,No immediate action needed
+1129,45.16,normal_traffic,4,False,False,0.78,low,low,20,No immediate action needed
+1130,45.2,normal_traffic,2,False,False,0.899,low,low,20,No immediate action needed
+1131,45.24,normal_traffic,3,False,False,0.885,low,low,20,No immediate action needed
+1132,45.28,normal_traffic,2,False,False,0.9,low,low,20,No immediate action needed
+1133,45.32,normal_traffic,3,False,False,0.835,low,low,20,No immediate action needed
+1134,45.36,normal_traffic,3,False,False,0.68,low,low,20,No immediate action needed
+1135,45.4,normal_traffic,4,False,False,0.603,low,low,20,No immediate action needed
+1136,45.44,congestion,6,True,False,0.619,medium,medium,60,Monitor traffic and consider signal adjustment
+1137,45.48,congestion,5,True,False,0.561,medium,medium,60,Monitor traffic and consider signal adjustment
+1138,45.52,congestion,7,True,False,0.636,medium,medium,60,Monitor traffic and consider signal adjustment
+1139,45.56,congestion,6,True,False,0.675,medium,medium,60,Monitor traffic and consider signal adjustment
+1140,45.6,congestion,6,True,False,0.63,medium,medium,60,Monitor traffic and consider signal adjustment
+1141,45.64,congestion,6,True,False,0.59,medium,medium,60,Monitor traffic and consider signal adjustment
+1142,45.68,congestion,5,True,False,0.676,medium,medium,60,Monitor traffic and consider signal adjustment
+1143,45.72,congestion,7,True,False,0.601,medium,medium,60,Monitor traffic and consider signal adjustment
+1144,45.76,congestion,7,True,False,0.561,medium,medium,60,Monitor traffic and consider signal adjustment
+1145,45.8,congestion,5,True,False,0.589,medium,medium,60,Monitor traffic and consider signal adjustment
+1146,45.84,normal_traffic,3,False,False,0.712,low,low,20,No immediate action needed
+1147,45.88,normal_traffic,4,False,False,0.592,low,low,20,No immediate action needed
+1148,45.92,normal_traffic,3,False,False,0.756,low,low,20,No immediate action needed
+1149,45.96,normal_traffic,4,False,False,0.671,low,low,20,No immediate action needed
+1150,46.0,normal_traffic,4,False,False,0.684,low,low,20,No immediate action needed
+1151,46.04,congestion,5,True,False,0.67,medium,medium,60,Monitor traffic and consider signal adjustment
+1152,46.08,congestion,5,True,False,0.648,medium,medium,60,Monitor traffic and consider signal adjustment
+1153,46.12,normal_traffic,4,False,False,0.759,low,low,20,No immediate action needed
+1154,46.16,normal_traffic,4,False,False,0.741,low,low,20,No immediate action needed
+1155,46.2,normal_traffic,4,False,False,0.732,low,low,20,No immediate action needed
+1156,46.24,normal_traffic,4,False,False,0.753,low,low,20,No immediate action needed
+1157,46.28,normal_traffic,4,False,False,0.68,low,low,20,No immediate action needed
+1158,46.32,normal_traffic,4,False,False,0.68,low,low,20,No immediate action needed
+1159,46.36,normal_traffic,4,False,False,0.637,low,low,20,No immediate action needed
+1160,46.4,normal_traffic,2,False,False,0.896,low,low,20,No immediate action needed
+1161,46.44,normal_traffic,2,False,False,0.888,low,low,20,No immediate action needed
+1162,46.48,normal_traffic,2,False,False,0.886,low,low,20,No immediate action needed
+1163,46.52,normal_traffic,2,False,False,0.89,low,low,20,No immediate action needed
+1164,46.56,normal_traffic,2,False,False,0.891,low,low,20,No immediate action needed
+1165,46.6,normal_traffic,2,False,False,0.852,low,low,20,No immediate action needed
+1166,46.64,normal_traffic,2,False,False,0.868,low,low,20,No immediate action needed
+1167,46.68,normal_traffic,3,False,False,0.694,low,low,20,No immediate action needed
+1168,46.72,normal_traffic,3,False,False,0.73,low,low,20,No immediate action needed
+1169,46.76,normal_traffic,3,False,False,0.712,low,low,20,No immediate action needed
+1170,46.8,normal_traffic,3,False,False,0.594,low,low,20,No immediate action needed
+1171,46.84,normal_traffic,3,False,False,0.647,low,low,20,No immediate action needed
+1172,46.88,normal_traffic,3,False,False,0.669,low,low,20,No immediate action needed
+1173,46.92,normal_traffic,3,False,False,0.594,low,low,20,No immediate action needed
+1174,46.96,normal_traffic,2,False,False,0.615,low,low,20,No immediate action needed
+1175,47.0,normal_traffic,2,False,False,0.659,low,low,20,No immediate action needed
+1176,47.04,normal_traffic,2,False,False,0.704,low,low,20,No immediate action needed
+1177,47.08,normal_traffic,2,False,False,0.552,low,low,20,No immediate action needed
+1178,47.12,normal_traffic,2,False,False,0.41,low,low,20,No immediate action needed
+1179,47.16,normal_traffic,3,False,False,0.475,low,low,20,No immediate action needed
+1180,47.2,normal_traffic,2,False,False,0.582,low,low,20,No immediate action needed
+1181,47.24,normal_traffic,1,False,False,0.561,low,low,20,No immediate action needed
+1182,47.28,normal_traffic,2,False,False,0.533,low,low,20,No immediate action needed
+1183,47.32,normal_traffic,1,False,False,0.767,low,low,20,No immediate action needed
+1184,47.36,normal_traffic,2,False,False,0.548,low,low,20,No immediate action needed
+1185,47.4,normal_traffic,2,False,False,0.643,low,low,20,No immediate action needed
+1186,47.44,normal_traffic,2,False,False,0.684,low,low,20,No immediate action needed
+1187,47.48,normal_traffic,2,False,False,0.768,low,low,20,No immediate action needed
+1188,47.52,normal_traffic,3,False,False,0.588,low,low,20,No immediate action needed
+1189,47.56,normal_traffic,2,False,False,0.727,low,low,20,No immediate action needed
+1190,47.6,normal_traffic,2,False,False,0.705,low,low,20,No immediate action needed
+1191,47.64,normal_traffic,2,False,False,0.705,low,low,20,No immediate action needed
+1192,47.68,normal_traffic,2,False,False,0.749,low,low,20,No immediate action needed
+1193,47.72,normal_traffic,2,False,False,0.764,low,low,20,No immediate action needed
+1194,47.76,normal_traffic,4,False,False,0.503,low,low,20,No immediate action needed
+1195,47.8,normal_traffic,4,False,False,0.514,low,low,20,No immediate action needed
+1196,47.84,normal_traffic,3,False,False,0.612,low,low,20,No immediate action needed
+1197,47.88,normal_traffic,3,False,False,0.604,low,low,20,No immediate action needed
+1198,47.92,normal_traffic,3,False,False,0.769,low,low,20,No immediate action needed
+1199,47.96,normal_traffic,3,False,False,0.819,low,low,20,No immediate action needed
+1200,48.0,normal_traffic,3,False,False,0.819,low,low,20,No immediate action needed
+1201,48.04,normal_traffic,3,False,False,0.791,low,low,20,No immediate action needed
+1202,48.08,normal_traffic,3,False,False,0.791,low,low,20,No immediate action needed
+1203,48.12,normal_traffic,3,False,False,0.777,low,low,20,No immediate action needed
+1204,48.16,normal_traffic,3,False,False,0.714,low,low,20,No immediate action needed
+1205,48.2,normal_traffic,3,False,False,0.712,low,low,20,No immediate action needed
+1206,48.24,normal_traffic,2,False,False,0.898,low,low,20,No immediate action needed
+1207,48.28,normal_traffic,3,False,False,0.698,low,low,20,No immediate action needed
+1208,48.32,normal_traffic,3,False,False,0.727,low,low,20,No immediate action needed
+1209,48.36,normal_traffic,3,False,False,0.69,low,low,20,No immediate action needed
+1210,48.4,normal_traffic,2,False,False,0.883,low,low,20,No immediate action needed
+1211,48.44,normal_traffic,2,False,False,0.89,low,low,20,No immediate action needed
+1212,48.48,normal_traffic,2,False,False,0.899,low,low,20,No immediate action needed
+1213,48.52,normal_traffic,3,False,False,0.678,low,low,20,No immediate action needed
+1214,48.56,normal_traffic,2,False,False,0.886,low,low,20,No immediate action needed
+1215,48.6,normal_traffic,2,False,False,0.884,low,low,20,No immediate action needed
+1216,48.64,normal_traffic,2,False,False,0.91,low,low,20,No immediate action needed
+1217,48.68,normal_traffic,2,False,False,0.897,low,low,20,No immediate action needed
+1218,48.72,normal_traffic,2,False,False,0.872,low,low,20,No immediate action needed
+1219,48.76,normal_traffic,2,False,False,0.876,low,low,20,No immediate action needed
+1220,48.8,normal_traffic,2,False,False,0.896,low,low,20,No immediate action needed
+1221,48.84,normal_traffic,3,False,False,0.704,low,low,20,No immediate action needed
+1222,48.88,normal_traffic,4,False,False,0.599,low,low,20,No immediate action needed
+1223,48.92,normal_traffic,3,False,False,0.713,low,low,20,No immediate action needed
+1224,48.96,normal_traffic,3,False,False,0.71,low,low,20,No immediate action needed
+1225,49.0,normal_traffic,3,False,False,0.713,low,low,20,No immediate action needed
+1226,49.04,normal_traffic,3,False,False,0.726,low,low,20,No immediate action needed
+1227,49.08,normal_traffic,3,False,False,0.697,low,low,20,No immediate action needed
+1228,49.12,normal_traffic,3,False,False,0.686,low,low,20,No immediate action needed
+1229,49.16,normal_traffic,2,False,False,0.897,low,low,20,No immediate action needed
+1230,49.2,normal_traffic,3,False,False,0.736,low,low,20,No immediate action needed
+1231,49.24,normal_traffic,3,False,False,0.663,low,low,20,No immediate action needed
+1232,49.28,normal_traffic,3,False,False,0.774,low,low,20,No immediate action needed
+1233,49.32,normal_traffic,3,False,False,0.76,low,low,20,No immediate action needed
+1234,49.36,normal_traffic,3,False,False,0.764,low,low,20,No immediate action needed
+1235,49.4,normal_traffic,3,False,False,0.774,low,low,20,No immediate action needed
+1236,49.44,normal_traffic,3,False,False,0.683,low,low,20,No immediate action needed
+1237,49.48,normal_traffic,2,False,False,0.696,low,low,20,No immediate action needed
+1238,49.52,normal_traffic,2,False,False,0.625,low,low,20,No immediate action needed
+1239,49.56,normal_traffic,2,False,False,0.702,low,low,20,No immediate action needed
+1240,49.6,normal_traffic,2,False,False,0.693,low,low,20,No immediate action needed
+1241,49.64,normal_traffic,2,False,False,0.685,low,low,20,No immediate action needed
+1242,49.68,normal_traffic,2,False,False,0.766,low,low,20,No immediate action needed
+1243,49.72,normal_traffic,2,False,False,0.794,low,low,20,No immediate action needed
+1244,49.76,normal_traffic,2,False,False,0.728,low,low,20,No immediate action needed
+1245,49.8,normal_traffic,3,False,False,0.612,low,low,20,No immediate action needed
+1246,49.84,normal_traffic,3,False,False,0.598,low,low,20,No immediate action needed
+1247,49.88,normal_traffic,2,False,False,0.678,low,low,20,No immediate action needed
+1248,49.92,normal_traffic,2,False,False,0.688,low,low,20,No immediate action needed
+1249,49.96,normal_traffic,1,False,False,0.79,low,low,20,No immediate action needed
+1250,50.0,normal_traffic,2,False,False,0.53,low,low,20,No immediate action needed
+1251,50.04,normal_traffic,1,False,False,0.726,low,low,20,No immediate action needed
+1252,50.08,normal_traffic,1,False,False,0.769,low,low,20,No immediate action needed
+1253,50.12,normal_traffic,2,False,False,0.516,low,low,20,No immediate action needed
+1254,50.16,normal_traffic,3,False,False,0.429,low,low,20,No immediate action needed
+1255,50.2,normal_traffic,3,False,False,0.494,low,low,20,No immediate action needed
+1256,50.24,normal_traffic,2,False,False,0.545,low,low,20,No immediate action needed
+1257,50.28,normal_traffic,2,False,False,0.305,low,low,20,No immediate action needed
+1258,50.32,normal_traffic,0,False,False,0.0,low,low,20,No immediate action needed
+1259,50.36,normal_traffic,1,False,False,0.335,low,low,20,No immediate action needed
+1260,50.4,normal_traffic,1,False,False,0.572,low,low,20,No immediate action needed
+1261,50.44,normal_traffic,2,False,False,0.56,low,low,20,No immediate action needed
+1262,50.48,normal_traffic,2,False,False,0.565,low,low,20,No immediate action needed
+1263,50.52,normal_traffic,2,False,False,0.583,low,low,20,No immediate action needed
+1264,50.56,normal_traffic,2,False,False,0.593,low,low,20,No immediate action needed
+1265,50.6,normal_traffic,1,False,False,0.799,low,low,20,No immediate action needed
+1266,50.64,normal_traffic,1,False,False,0.845,low,low,20,No immediate action needed
+1267,50.68,normal_traffic,2,False,False,0.805,low,low,20,No immediate action needed
+1268,50.72,normal_traffic,2,False,False,0.825,low,low,20,No immediate action needed
+1269,50.76,normal_traffic,2,False,False,0.807,low,low,20,No immediate action needed
+1270,50.8,normal_traffic,2,False,False,0.831,low,low,20,No immediate action needed
+1271,50.84,normal_traffic,2,False,False,0.8,low,low,20,No immediate action needed
+1272,50.88,normal_traffic,2,False,False,0.834,low,low,20,No immediate action needed
+1273,50.92,normal_traffic,2,False,False,0.853,low,low,20,No immediate action needed
+1274,50.96,normal_traffic,2,False,False,0.841,low,low,20,No immediate action needed
+1275,51.0,normal_traffic,2,False,False,0.883,low,low,20,No immediate action needed
+1276,51.04,normal_traffic,2,False,False,0.844,low,low,20,No immediate action needed
+1277,51.08,normal_traffic,2,False,False,0.88,low,low,20,No immediate action needed
+1278,51.12,normal_traffic,2,False,False,0.866,low,low,20,No immediate action needed
+1279,51.16,normal_traffic,2,False,False,0.785,low,low,20,No immediate action needed
+1280,51.2,normal_traffic,4,False,False,0.563,low,low,20,No immediate action needed
+1281,51.24,normal_traffic,4,False,False,0.6,low,low,20,No immediate action needed
+1282,51.28,normal_traffic,4,False,False,0.592,low,low,20,No immediate action needed
+1283,51.32,normal_traffic,3,False,False,0.698,low,low,20,No immediate action needed
+1284,51.36,normal_traffic,2,False,False,0.893,low,low,20,No immediate action needed
+1285,51.4,normal_traffic,3,False,False,0.691,low,low,20,No immediate action needed
+1286,51.44,normal_traffic,4,False,False,0.6,low,low,20,No immediate action needed
+1287,51.48,normal_traffic,4,False,False,0.634,low,low,20,No immediate action needed
+1288,51.52,normal_traffic,4,False,False,0.651,low,low,20,No immediate action needed
+1289,51.56,normal_traffic,3,False,False,0.781,low,low,20,No immediate action needed
+1290,51.6,normal_traffic,4,False,False,0.626,low,low,20,No immediate action needed
+1291,51.64,normal_traffic,4,False,False,0.708,low,low,20,No immediate action needed
+1292,51.68,normal_traffic,3,False,False,0.769,low,low,20,No immediate action needed
+1293,51.72,normal_traffic,4,False,False,0.756,low,low,20,No immediate action needed
+1294,51.76,normal_traffic,4,False,False,0.699,low,low,20,No immediate action needed
+1295,51.8,normal_traffic,4,False,False,0.72,low,low,20,No immediate action needed
+1296,51.84,normal_traffic,4,False,False,0.738,low,low,20,No immediate action needed
+1297,51.88,normal_traffic,4,False,False,0.773,low,low,20,No immediate action needed
+1298,51.92,normal_traffic,4,False,False,0.82,low,low,20,No immediate action needed
+1299,51.96,normal_traffic,4,False,False,0.837,low,low,20,No immediate action needed
+1300,52.0,normal_traffic,4,False,False,0.744,low,low,20,No immediate action needed
+1301,52.04,normal_traffic,4,False,False,0.786,low,low,20,No immediate action needed
+1302,52.08,congestion,5,True,False,0.655,medium,medium,60,Monitor traffic and consider signal adjustment
+1303,52.12,congestion,5,True,False,0.599,medium,medium,60,Monitor traffic and consider signal adjustment
+1304,52.16,congestion,5,True,False,0.586,medium,medium,60,Monitor traffic and consider signal adjustment
+1305,52.2,congestion,5,True,False,0.718,medium,medium,60,Monitor traffic and consider signal adjustment
+1306,52.24,congestion,5,True,False,0.593,medium,medium,60,Monitor traffic and consider signal adjustment
+1307,52.28,congestion,5,True,False,0.537,medium,medium,60,Monitor traffic and consider signal adjustment
+1308,52.32,congestion,5,True,False,0.533,medium,medium,60,Monitor traffic and consider signal adjustment
+1309,52.36,normal_traffic,3,False,False,0.589,low,low,20,No immediate action needed
+1310,52.4,normal_traffic,4,False,False,0.589,low,low,20,No immediate action needed
+1311,52.44,normal_traffic,4,False,False,0.606,low,low,20,No immediate action needed
+1312,52.48,normal_traffic,3,False,False,0.692,low,low,20,No immediate action needed
+1313,52.52,normal_traffic,3,False,False,0.685,low,low,20,No immediate action needed
+1314,52.56,normal_traffic,3,False,False,0.718,low,low,20,No immediate action needed
+1315,52.6,normal_traffic,3,False,False,0.72,low,low,20,No immediate action needed
+1316,52.64,normal_traffic,3,False,False,0.674,low,low,20,No immediate action needed
+1317,52.68,normal_traffic,3,False,False,0.703,low,low,20,No immediate action needed
+1318,52.72,normal_traffic,4,False,False,0.635,low,low,20,No immediate action needed
+1319,52.76,normal_traffic,4,False,False,0.745,low,low,20,No immediate action needed
+1320,52.8,normal_traffic,4,False,False,0.738,low,low,20,No immediate action needed
+1321,52.84,normal_traffic,3,False,False,0.824,low,low,20,No immediate action needed
+1322,52.88,normal_traffic,4,False,False,0.707,low,low,20,No immediate action needed
+1323,52.92,normal_traffic,4,False,False,0.76,low,low,20,No immediate action needed
+1324,52.96,normal_traffic,4,False,False,0.761,low,low,20,No immediate action needed
+1325,53.0,normal_traffic,4,False,False,0.8,low,low,20,No immediate action needed
+1326,53.04,normal_traffic,4,False,False,0.807,low,low,20,No immediate action needed
+1327,53.08,normal_traffic,4,False,False,0.762,low,low,20,No immediate action needed
+1328,53.12,normal_traffic,4,False,False,0.7,low,low,20,No immediate action needed
+1329,53.16,normal_traffic,4,False,False,0.666,low,low,20,No immediate action needed
+1330,53.2,normal_traffic,4,False,False,0.698,low,low,20,No immediate action needed
+1331,53.24,normal_traffic,3,False,False,0.823,low,low,20,No immediate action needed
+1332,53.28,normal_traffic,4,False,False,0.645,low,low,20,No immediate action needed
+1333,53.32,normal_traffic,4,False,False,0.638,low,low,20,No immediate action needed
+1334,53.36,normal_traffic,3,False,False,0.686,low,low,20,No immediate action needed
+1335,53.4,normal_traffic,3,False,False,0.727,low,low,20,No immediate action needed
+1336,53.44,normal_traffic,4,False,False,0.65,low,low,20,No immediate action needed
+1337,53.48,normal_traffic,4,False,False,0.671,low,low,20,No immediate action needed
+1338,53.52,normal_traffic,3,False,False,0.719,low,low,20,No immediate action needed
+1339,53.56,normal_traffic,4,False,False,0.687,low,low,20,No immediate action needed
+1340,53.6,normal_traffic,3,False,False,0.812,low,low,20,No immediate action needed
+1341,53.64,normal_traffic,3,False,False,0.811,low,low,20,No immediate action needed
+1342,53.68,normal_traffic,3,False,False,0.811,low,low,20,No immediate action needed
+1343,53.72,normal_traffic,3,False,False,0.79,low,low,20,No immediate action needed
+1344,53.76,normal_traffic,3,False,False,0.82,low,low,20,No immediate action needed
+1345,53.8,normal_traffic,3,False,False,0.854,low,low,20,No immediate action needed
+1346,53.84,normal_traffic,4,False,False,0.814,low,low,20,No immediate action needed
+1347,53.88,normal_traffic,4,False,False,0.763,low,low,20,No immediate action needed
+1348,53.92,normal_traffic,4,False,False,0.555,low,low,20,No immediate action needed
+1349,53.96,normal_traffic,4,False,False,0.665,low,low,20,No immediate action needed
+1350,54.0,normal_traffic,3,False,False,0.828,low,low,20,No immediate action needed
+1351,54.04,normal_traffic,3,False,False,0.816,low,low,20,No immediate action needed
+1352,54.08,normal_traffic,3,False,False,0.85,low,low,20,No immediate action needed
+1353,54.12,normal_traffic,3,False,False,0.728,low,low,20,No immediate action needed
+1354,54.16,normal_traffic,3,False,False,0.711,low,low,20,No immediate action needed
+1355,54.2,normal_traffic,3,False,False,0.799,low,low,20,No immediate action needed
+1356,54.24,normal_traffic,3,False,False,0.813,low,low,20,No immediate action needed
+1357,54.28,normal_traffic,3,False,False,0.737,low,low,20,No immediate action needed
+1358,54.32,normal_traffic,2,False,False,0.739,low,low,20,No immediate action needed
+1359,54.36,normal_traffic,2,False,False,0.821,low,low,20,No immediate action needed
+1360,54.4,normal_traffic,4,False,False,0.539,low,low,20,No immediate action needed
+1361,54.44,normal_traffic,4,False,False,0.61,low,low,20,No immediate action needed
+1362,54.48,normal_traffic,4,False,False,0.583,low,low,20,No immediate action needed
+1363,54.52,normal_traffic,4,False,False,0.619,low,low,20,No immediate action needed
+1364,54.56,normal_traffic,4,False,False,0.66,low,low,20,No immediate action needed
+1365,54.6,normal_traffic,4,False,False,0.697,low,low,20,No immediate action needed
+1366,54.64,normal_traffic,4,False,False,0.727,low,low,20,No immediate action needed
+1367,54.68,normal_traffic,4,False,False,0.672,low,low,20,No immediate action needed
+1368,54.72,normal_traffic,4,False,False,0.678,low,low,20,No immediate action needed
+1369,54.76,normal_traffic,3,False,False,0.846,low,low,20,No immediate action needed
+1370,54.8,normal_traffic,3,False,False,0.857,low,low,20,No immediate action needed
+1371,54.84,normal_traffic,3,False,False,0.858,low,low,20,No immediate action needed
+1372,54.88,normal_traffic,3,False,False,0.853,low,low,20,No immediate action needed
+1373,54.92,normal_traffic,4,False,False,0.704,low,low,20,No immediate action needed
+1374,54.96,normal_traffic,3,False,False,0.838,low,low,20,No immediate action needed
+1375,55.0,normal_traffic,3,False,False,0.792,low,low,20,No immediate action needed
+1376,55.04,normal_traffic,3,False,False,0.681,low,low,20,No immediate action needed
+1377,55.08,normal_traffic,3,False,False,0.811,low,low,20,No immediate action needed
+1378,55.12,normal_traffic,3,False,False,0.85,low,low,20,No immediate action needed
+1379,55.16,normal_traffic,3,False,False,0.851,low,low,20,No immediate action needed
+1380,55.2,normal_traffic,3,False,False,0.845,low,low,20,No immediate action needed
+1381,55.24,normal_traffic,3,False,False,0.857,low,low,20,No immediate action needed
+1382,55.28,normal_traffic,3,False,False,0.873,low,low,20,No immediate action needed
+1383,55.32,normal_traffic,3,False,False,0.848,low,low,20,No immediate action needed
+1384,55.36,normal_traffic,3,False,False,0.867,low,low,20,No immediate action needed
+1385,55.4,normal_traffic,3,False,False,0.855,low,low,20,No immediate action needed
+1386,55.44,normal_traffic,3,False,False,0.838,low,low,20,No immediate action needed
+1387,55.48,normal_traffic,4,False,False,0.725,low,low,20,No immediate action needed
+1388,55.52,normal_traffic,4,False,False,0.79,low,low,20,No immediate action needed
+1389,55.56,normal_traffic,4,False,False,0.815,low,low,20,No immediate action needed
+1390,55.6,normal_traffic,4,False,False,0.809,low,low,20,No immediate action needed
+1391,55.64,normal_traffic,4,False,False,0.795,low,low,20,No immediate action needed
+1392,55.68,congestion,5,True,False,0.724,medium,medium,60,Monitor traffic and consider signal adjustment
+1393,55.72,congestion,5,True,False,0.62,medium,medium,60,Monitor traffic and consider signal adjustment
+1394,55.76,congestion,5,True,False,0.66,medium,medium,60,Monitor traffic and consider signal adjustment
+1395,55.8,normal_traffic,4,False,False,0.654,low,low,20,No immediate action needed
+1396,55.84,congestion,5,True,False,0.602,medium,medium,60,Monitor traffic and consider signal adjustment
+1397,55.88,congestion,5,True,False,0.596,medium,medium,60,Monitor traffic and consider signal adjustment
+1398,55.92,congestion,5,True,False,0.617,medium,medium,60,Monitor traffic and consider signal adjustment
+1399,55.96,normal_traffic,4,False,False,0.6,low,low,20,No immediate action needed
+1400,56.0,congestion,5,True,False,0.519,medium,medium,60,Monitor traffic and consider signal adjustment
+1401,56.04,normal_traffic,3,False,False,0.649,low,low,20,No immediate action needed
+1402,56.08,normal_traffic,3,False,False,0.679,low,low,20,No immediate action needed
+1403,56.12,normal_traffic,2,False,False,0.887,low,low,20,No immediate action needed
+1404,56.16,normal_traffic,2,False,False,0.881,low,low,20,No immediate action needed
+1405,56.2,normal_traffic,3,False,False,0.685,low,low,20,No immediate action needed
+1406,56.24,normal_traffic,3,False,False,0.669,low,low,20,No immediate action needed
+1407,56.28,normal_traffic,3,False,False,0.733,low,low,20,No immediate action needed
+1408,56.32,normal_traffic,3,False,False,0.635,low,low,20,No immediate action needed
+1409,56.36,normal_traffic,2,False,False,0.868,low,low,20,No immediate action needed
+1410,56.4,normal_traffic,2,False,False,0.708,low,low,20,No immediate action needed
+1411,56.44,normal_traffic,3,False,False,0.586,low,low,20,No immediate action needed
+1412,56.48,normal_traffic,2,False,False,0.696,low,low,20,No immediate action needed
+1413,56.52,normal_traffic,4,False,False,0.593,low,low,20,No immediate action needed
+1414,56.56,normal_traffic,3,False,False,0.641,low,low,20,No immediate action needed
+1415,56.6,normal_traffic,3,False,False,0.537,low,low,20,No immediate action needed
+1416,56.64,normal_traffic,2,False,False,0.308,low,low,20,No immediate action needed
+1417,56.68,normal_traffic,4,False,False,0.509,low,low,20,No immediate action needed
+1418,56.72,normal_traffic,3,False,False,0.545,low,low,20,No immediate action needed
+1419,56.76,normal_traffic,2,False,False,0.624,low,low,20,No immediate action needed
+1420,56.8,normal_traffic,3,False,False,0.541,low,low,20,No immediate action needed
+1421,56.84,normal_traffic,2,False,False,0.633,low,low,20,No immediate action needed
+1422,56.88,normal_traffic,3,False,False,0.663,low,low,20,No immediate action needed
+1423,56.92,normal_traffic,3,False,False,0.772,low,low,20,No immediate action needed
+1424,56.96,normal_traffic,3,False,False,0.56,low,low,20,No immediate action needed
+1425,57.0,normal_traffic,3,False,False,0.465,low,low,20,No immediate action needed
+1426,57.04,normal_traffic,4,False,False,0.586,low,low,20,No immediate action needed
+1427,57.08,normal_traffic,3,False,False,0.686,low,low,20,No immediate action needed
+1428,57.12,normal_traffic,3,False,False,0.744,low,low,20,No immediate action needed
+1429,57.16,normal_traffic,3,False,False,0.823,low,low,20,No immediate action needed
+1430,57.2,normal_traffic,4,False,False,0.724,low,low,20,No immediate action needed
+1431,57.24,normal_traffic,4,False,False,0.765,low,low,20,No immediate action needed
+1432,57.28,congestion,5,True,False,0.626,medium,medium,60,Monitor traffic and consider signal adjustment
+1433,57.32,congestion,6,True,False,0.511,medium,medium,60,Monitor traffic and consider signal adjustment
+1434,57.36,normal_traffic,2,False,False,0.826,low,low,20,No immediate action needed
+1435,57.4,normal_traffic,3,False,False,0.763,low,low,20,No immediate action needed
+1436,57.44,normal_traffic,4,False,False,0.722,low,low,20,No immediate action needed
+1437,57.48,congestion,5,True,False,0.709,medium,medium,60,Monitor traffic and consider signal adjustment
+1438,57.52,normal_traffic,2,False,False,0.864,low,low,20,No immediate action needed
+1439,57.56,normal_traffic,2,False,False,0.861,low,low,20,No immediate action needed
+1440,57.6,normal_traffic,4,False,False,0.611,low,low,20,No immediate action needed
+1441,57.64,normal_traffic,4,False,False,0.68,low,low,20,No immediate action needed
+1442,57.68,normal_traffic,4,False,False,0.743,low,low,20,No immediate action needed
+1443,57.72,congestion,5,True,False,0.585,medium,medium,60,Monitor traffic and consider signal adjustment
+1444,57.76,normal_traffic,3,False,False,0.847,low,low,20,No immediate action needed
+1445,57.8,congestion,5,True,False,0.824,medium,medium,60,Monitor traffic and consider signal adjustment
+1446,57.84,normal_traffic,4,False,False,0.886,low,low,20,No immediate action needed
+1447,57.88,congestion,5,True,False,0.693,medium,medium,60,Monitor traffic and consider signal adjustment
+1448,57.92,congestion,5,True,False,0.766,medium,medium,60,Monitor traffic and consider signal adjustment
+1449,57.96,normal_traffic,4,False,False,0.868,low,low,20,No immediate action needed
+1450,58.0,congestion,5,True,False,0.78,medium,medium,60,Monitor traffic and consider signal adjustment
+1451,58.04,normal_traffic,4,False,False,0.774,low,low,20,No immediate action needed
+1452,58.08,normal_traffic,4,False,False,0.734,low,low,20,No immediate action needed
+1453,58.12,normal_traffic,3,False,False,0.62,low,low,20,No immediate action needed
+1454,58.16,normal_traffic,4,False,False,0.617,low,low,20,No immediate action needed
+1455,58.2,normal_traffic,4,False,False,0.553,low,low,20,No immediate action needed
+1456,58.24,normal_traffic,4,False,False,0.675,low,low,20,No immediate action needed
+1457,58.28,normal_traffic,4,False,False,0.649,low,low,20,No immediate action needed
+1458,58.32,normal_traffic,4,False,False,0.626,low,low,20,No immediate action needed
+1459,58.36,normal_traffic,4,False,False,0.705,low,low,20,No immediate action needed
+1460,58.4,normal_traffic,3,False,False,0.75,low,low,20,No immediate action needed
+1461,58.44,normal_traffic,4,False,False,0.583,low,low,20,No immediate action needed
+1462,58.48,normal_traffic,3,False,False,0.54,low,low,20,No immediate action needed
+1463,58.52,normal_traffic,3,False,False,0.787,low,low,20,No immediate action needed
+1464,58.56,normal_traffic,3,False,False,0.791,low,low,20,No immediate action needed
+1465,58.6,normal_traffic,4,False,False,0.683,low,low,20,No immediate action needed
+1466,58.64,normal_traffic,3,False,False,0.675,low,low,20,No immediate action needed
+1467,58.68,normal_traffic,3,False,False,0.825,low,low,20,No immediate action needed
+1468,58.72,normal_traffic,3,False,False,0.801,low,low,20,No immediate action needed
+1469,58.76,normal_traffic,3,False,False,0.776,low,low,20,No immediate action needed
+1470,58.8,normal_traffic,3,False,False,0.759,low,low,20,No immediate action needed
+1471,58.84,normal_traffic,3,False,False,0.71,low,low,20,No immediate action needed
+1472,58.88,normal_traffic,3,False,False,0.775,low,low,20,No immediate action needed
+1473,58.92,normal_traffic,3,False,False,0.677,low,low,20,No immediate action needed
+1474,58.96,normal_traffic,2,False,False,0.868,low,low,20,No immediate action needed
+1475,59.0,normal_traffic,2,False,False,0.817,low,low,20,No immediate action needed
+1476,59.04,normal_traffic,2,False,False,0.777,low,low,20,No immediate action needed
+1477,59.08,normal_traffic,1,False,False,0.854,low,low,20,No immediate action needed
+1478,59.12,normal_traffic,2,False,False,0.643,low,low,20,No immediate action needed
+1479,59.16,normal_traffic,1,False,False,0.842,low,low,20,No immediate action needed
+1480,59.2,normal_traffic,1,False,False,0.809,low,low,20,No immediate action needed
+1481,59.24,normal_traffic,2,False,False,0.557,low,low,20,No immediate action needed
+1482,59.28,normal_traffic,1,False,False,0.833,low,low,20,No immediate action needed
+1483,59.32,normal_traffic,1,False,False,0.855,low,low,20,No immediate action needed
+1484,59.36,normal_traffic,2,False,False,0.635,low,low,20,No immediate action needed
+1485,59.4,normal_traffic,1,False,False,0.873,low,low,20,No immediate action needed
+1486,59.44,normal_traffic,1,False,False,0.893,low,low,20,No immediate action needed
+1487,59.48,normal_traffic,1,False,False,0.89,low,low,20,No immediate action needed
+1488,59.52,normal_traffic,2,False,False,0.608,low,low,20,No immediate action needed
+1489,59.56,normal_traffic,3,False,False,0.665,low,low,20,No immediate action needed
+1490,59.6,normal_traffic,3,False,False,0.607,low,low,20,No immediate action needed
+1491,59.64,normal_traffic,3,False,False,0.555,low,low,20,No immediate action needed
+1492,59.68,normal_traffic,1,False,False,0.894,low,low,20,No immediate action needed
+1493,59.72,normal_traffic,1,False,False,0.905,low,low,20,No immediate action needed
+1494,59.76,normal_traffic,1,False,False,0.907,low,low,20,No immediate action needed
+1495,59.8,normal_traffic,1,False,False,0.903,low,low,20,No immediate action needed
+1496,59.84,normal_traffic,3,False,False,0.61,low,low,20,No immediate action needed
+1497,59.88,normal_traffic,3,False,False,0.684,low,low,20,No immediate action needed
+1498,59.92,normal_traffic,4,False,False,0.647,low,low,20,No immediate action needed
+1499,59.96,normal_traffic,4,False,False,0.693,low,low,20,No immediate action needed
+1500,60.0,normal_traffic,4,False,False,0.69,low,low,20,No immediate action needed
+1501,60.04,normal_traffic,4,False,False,0.615,low,low,20,No immediate action needed

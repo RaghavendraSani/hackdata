@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrafficSense — Operator Dashboard</title>
+<style>
+  :root {
+    --purple-dark: #1a0a2e;
+    --purple-mid: #2d1554;
+    --purple-main: #6b21a8;
+    --purple-bright: #a855f7;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --green: #22c55e;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --text: #e2d9f3;
+    --text-dim: #9d8fc0;
+    --card: rgba(45, 21, 84, 0.6);
+    --border: rgba(168, 85, 247, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--purple-dark);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(107,33,168,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.08) 0%, transparent 50%);
+  }
+
+  /* ── HEADER ────────────────────────────────── */
+  header {
+    background: rgba(26, 10, 46, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--purple-main), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text h1 { font-size: 18px; font-weight: 700; color: var(--purple-bright); letter-spacing: 2px; }
+  .logo-text p { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .ws-status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+  .ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  .ws-dot.offline { background: var(--red); animation: none; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .time-display { font-size: 13px; color: var(--cyan); font-family: monospace; }
+
+  /* ── MAIN LAYOUT ────────────────────────────── */
+  .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+  /* ── STATS BAR ──────────────────────────────── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-num { font-size: 28px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 10px; color: var(--text-dim); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .stat-total .stat-num { color: var(--purple-bright); }
+  .stat-pending .stat-num { color: var(--yellow); }
+  .stat-executed .stat-num { color: var(--green); }
+  .stat-high .stat-num { color: var(--red); }
+  .stat-medium .stat-num { color: var(--yellow); }
+  .stat-low .stat-num { color: var(--cyan); }
+
+  /* ── TWO COLUMN LAYOUT ───────────────────────── */
+  .main-grid { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
+
+  /* ── INCIDENT FEED ───────────────────────────── */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  .panel-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(107,33,168,0.15);
+  }
+  .panel-title { font-size: 13px; font-weight: 600; color: var(--purple-bright); text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px; }
+  .panel-badge { background: var(--purple-main); color: white; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+
+  .incidents-list { max-height: 620px; overflow-y: auto; }
+  .incidents-list::-webkit-scrollbar { width: 4px; }
+  .incidents-list::-webkit-scrollbar-track { background: transparent; }
+  .incidents-list::-webkit-scrollbar-thumb { background: var(--purple-main); border-radius: 4px; }
+
+  .incident-card {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(168,85,247,0.1);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    cursor: pointer;
+    transition: background 0.2s;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn { from{ opacity:0; transform:translateY(-10px) } to{ opacity:1; transform:translateY(0) } }
+  .incident-card:hover { background: rgba(107,33,168,0.2); }
+  .incident-card.selected { background: rgba(107,33,168,0.35); border-left: 3px solid var(--purple-bright); }
+
+  .incident-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .icon-ACCIDENT { background: rgba(239,68,68,0.2); }
+  .icon-CONGESTION { background: rgba(245,158,11,0.2); }
+  .icon-BREAKDOWN { background: rgba(6,182,212,0.2); }
+  .icon-SIGNAL_FAILURE { background: rgba(168,85,247,0.2); }
+  .icon-WRONG_WAY { background: rgba(236,72,153,0.2); }
+
+  .incident-body {}
+  .incident-type { font-size: 13px; font-weight: 600; color: var(--text); }
+  .incident-location { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .incident-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+  .badge {
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .badge-HIGH { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .badge-MEDIUM { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-LOW { background: rgba(6,182,212,0.2); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3); }
+  .badge-PENDING { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .badge-EXECUTED { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .badge-REJECTED { background: rgba(239,68,68,0.15); color: #f87171; }
+  .badge-source { background: rgba(168,85,247,0.15); color: var(--purple-bright); }
+
+  .incident-time { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+
+  /* ── CONFIDENCE BAR ──────────────────────────── */
+  .conf-bar-wrap { margin-top: 5px; display: flex; align-items: center; gap: 6px; }
+  .conf-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .conf-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--purple-main), var(--cyan)); transition: width 0.5s; }
+  .conf-text { font-size: 10px; color: var(--text-dim); }
+
+  /* ── DETAIL PANEL ────────────────────────────── */
+  .detail-panel { display: flex; flex-direction: column; gap: 16px; }
+
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  .detail-empty {
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .detail-empty .de-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+
+  .detail-section { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .detail-section:last-child { border-bottom: none; }
+  .detail-section-title { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+  .detail-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .detail-row:last-child { margin-bottom: 0; }
+  .detail-key { font-size: 12px; color: var(--text-dim); }
+  .detail-val { font-size: 12px; font-weight: 600; color: var(--text); }
+
+  .score-bar { width: 80px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; display: inline-block; }
+  .score-fill { height: 100%; border-radius: 3px; }
+  .fill-green { background: var(--green); }
+  .fill-yellow { background: var(--yellow); }
+  .fill-red { background: var(--red); }
+  .fill-cyan { background: var(--cyan); }
+
+  .actions-list { display: flex; flex-direction: column; gap: 6px; }
+  .action-item {
+    background: rgba(107,33,168,0.15);
+    border: 1px solid rgba(107,33,168,0.25);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text);
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .btn-group { display: flex; gap: 10px; padding: 16px 18px; }
+  .btn {
+    flex: 1; padding: 11px;
+    border: none; border-radius: 10px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .btn-approve {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    box-shadow: 0 4px 15px rgba(22,163,74,0.3);
+  }
+  .btn-approve:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.4); }
+  .btn-reject {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    box-shadow: 0 4px 15px rgba(220,38,38,0.3);
+  }
+  .btn-reject:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(220,38,38,0.4); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  /* ── ACTIVITY LOG ────────────────────────────── */
+  .log-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .log-list { max-height: 160px; overflow-y: auto; padding: 10px 14px; font-family: monospace; }
+  .log-list::-webkit-scrollbar { width: 3px; }
+  .log-list::-webkit-scrollbar-thumb { background: var(--purple-main); }
+  .log-entry { font-size: 11px; color: var(--text-dim); padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .log-entry .log-time { color: var(--cyan); }
+  .log-entry .log-new { color: var(--yellow); }
+  .log-entry .log-ok { color: var(--green); }
+  .log-entry .log-err { color: var(--red); }
+
+  /* ── NOTIFICATIONS ───────────────────────────── */
+  #notif-container { position: fixed; top: 70px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+  .notif {
+    background: rgba(26,10,46,0.95);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--purple-bright);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 280px;
+    backdrop-filter: blur(12px);
+    animation: notifIn 0.4s ease;
+    font-size: 13px;
+  }
+  .notif.high { border-left-color: var(--red); }
+  .notif.ok { border-left-color: var(--green); }
+  @keyframes notifIn { from{ opacity:0; transform:translateX(20px) } to{ opacity:1; transform:translateX(0) } }
+
+  /* ── EMPTY STATE ───────────────────────────────── */
+  .empty-feed { padding: 48px 20px; text-align: center; color: var(--text-dim); }
+  .empty-icon { font-size: 36px; opacity: 0.4; margin-bottom: 12px; }
+  .spinner { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--purple-bright); animation: spin 1s infinite; }
+  @keyframes spin { 0%,100%{transform:scale(1)} 50%{transform:scale(0.5)} }
+
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚦</div>
+    <div class="logo-text">
+      <h1>TRAFFICSENSE</h1>
+      <p>SEMI-AUTONOMOUS INCIDENT MANAGEMENT SYSTEM</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="ws-status">
+      <div class="ws-dot" id="ws-dot"></div>
+      <span id="ws-label">Connecting...</span>
+    </div>
+    <div class="time-display" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div id="notif-container"></div>
+
+<div class="container">
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-card stat-total"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total Incidents</div></div>
+    <div class="stat-card stat-pending"><div class="stat-num" id="stat-pending">0</div><div class="stat-label">Pending Approval</div></div>
+    <div class="stat-card stat-executed"><div class="stat-num" id="stat-executed">0</div><div class="stat-label">Executed</div></div>
+    <div class="stat-card stat-high"><div class="stat-num" id="stat-high">0</div><div class="stat-label">High Priority</div></div>
+    <div class="stat-card stat-medium"><div class="stat-num" id="stat-medium">0</div><div class="stat-label">Medium Priority</div></div>
+    <div class="stat-card stat-low"><div class="stat-num" id="stat-low">0</div><div class="stat-label">Low Priority</div></div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+
+    <!-- Left: Live Incident Feed -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>🔴</span> LIVE INCIDENT FEED
+            <span class="panel-badge" id="feed-count">0</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-dim)">Click an incident to review</div>
+        </div>
+        <div class="incidents-list" id="incidents-list">
+          <div class="empty-feed">
+            <div class="empty-icon">📡</div>
+            <div>Waiting for incidents <span class="spinner"></span></div>
+            <div style="margin-top:8px;font-size:11px">System is monitoring — incidents will appear automatically</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="log-panel" style="margin-top:16px">
+        <div class="panel-header">
+          <div class="panel-title">📋 SYSTEM ACTIVITY LOG</div>
+        </div>
+        <div class="log-list" id="log-list">
+          <div class="log-entry"><span class="log-time">[SYSTEM]</span> TrafficSense initialized. Awaiting incidents...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Detail + Approval Panel -->
+    <div class="detail-panel">
+      <div class="detail-card" id="detail-panel">
+        <div class="detail-empty">
+          <div class="de-icon">🖱️</div>
+          <strong>Select an incident</strong>
+          <p style="margin-top:6px">Click any incident from the live feed to review details and take action.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  ACCIDENT: '🚗💥', CONGESTION: '🚦', BREAKDOWN: '🔧',
+  SIGNAL_FAILURE: '🚨', WRONG_WAY: '⛔'
+};
+
+let incidents = {};
+let selectedId = null;
+let ws;
+
+// ── Clock ──────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('en-IN', {hour12: false});
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── WebSocket ──────────────────────────────────
+function connectWS() {
+  const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${protocol}://${location.host}/ws`);
+
+  ws.onopen = () => {
+    document.getElementById('ws-dot').className = 'ws-dot';
+    document.getElementById('ws-label').textContent = 'Live Connected';
+    addLog('SYSTEM', 'WebSocket connected — real-time updates active', 'ok');
+  };
+
+  ws.onmessage = (e) => {
+    const data = JSON.parse(e.data);
+    if (data.type === 'NEW_INCIDENT') {
+      handleNewIncident(data.incident);
+    } else if (data.type === 'STATUS_UPDATE') {
+      handleStatusUpdate(data);
+    }
+  };
+
+  ws.onclose = () => {
+    document.getElementById('ws-dot').className = 'ws-dot offline';
+    document.getElementById('ws-label').textContent = 'Reconnecting...';
+    setTimeout(connectWS, 3000);
+  };
+}
+
+// ── Handle New Incident ────────────────────────
+function handleNewIncident(incident) {
+  incidents[incident.id] = incident;
+  renderIncidents();
+  updateStats();
+
+  const isHigh = incident.priority_level === 'HIGH';
+  showNotif(
+    `${ICONS[incident.type] || '⚠️'} ${incident.type} — ${incident.location}`,
+    `Priority: ${incident.priority_level} | Confidence: ${Math.round(incident.confidence * 100)}%`,
+    isHigh ? 'high' : ''
+  );
+  addLog('NEW', `Incident #${incident.id}: ${incident.type} at ${incident.location} [${incident.priority_level}]`, 'new');
+}
+
+// ── Handle Status Update ───────────────────────
+function handleStatusUpdate(data) {
+  if (incidents[data.incident_id]) {
+    incidents[data.incident_id].status = data.status;
+    renderIncidents();
+    if (selectedId === data.incident_id) renderDetail(data.incident_id);
+  }
+  showNotif(data.message, '', data.status === 'EXECUTED' ? 'ok' : '');
+  addLog(data.status, data.message, data.status === 'EXECUTED' ? 'ok' : 'err');
+  updateStats();
+}
+
+// ── Render Incident Feed ───────────────────────
+function renderIncidents() {
+  const list = document.getElementById('incidents-list');
+  const sorted = Object.values(incidents).sort((a, b) => b.id - a.id);
+
+  if (sorted.length === 0) return;
+
+  document.getElementById('feed-count').textContent = sorted.length;
+
+  list.innerHTML = sorted.map(inc => `
+    <div class="incident-card ${selectedId === inc.id ? 'selected' : ''}" onclick="selectIncident(${inc.id})">
+      <div class="incident-icon icon-${inc.type}">${ICONS[inc.type] || '⚠️'}</div>
+      <div class="incident-body">
+        <div class="incident-type">${inc.type.replace(/_/g,' ')}</div>
+        <div class="incident-location">📍 ${inc.location}</div>
+        <div class="incident-meta">
+          <span class="badge badge-${inc.priority_level}">${inc.priority_level}</span>
+          <span class="badge badge-${inc.status}">${inc.status}</span>
+          <span class="badge badge-source">${inc.source}</span>
+          ${inc.emergency_presence ? '<span class="badge" style="background:rgba(239,68,68,0.2);color:#f87171">🚑 EMERGENCY</span>' : ''}
+        </div>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar"><div class="conf-fill" style="width:${inc.confidence*100}%"></div></div>
+          <span class="conf-text">${Math.round(inc.confidence*100)}% conf</span>
+        </div>
+      </div>
+      <div class="incident-time">${inc.timestamp}</div>
+    </div>
+  `).join('');
+}
+
+// ── Select Incident ────────────────────────────
+function selectIncident(id) {
+  selectedId = id;
+  renderIncidents();
+  renderDetail(id);
+}
+
+// ── Render Detail Panel ────────────────────────
+function renderDetail(id) {
+  const inc = incidents[id];
+  if (!inc) return;
+
+  const actions = inc.actions || [];
+  const isPending = inc.status === 'PENDING';
+
+  const priorityColor = { HIGH: 'var(--red)', MEDIUM: 'var(--yellow)', LOW: 'var(--cyan)' }[inc.priority_level];
+
+  function scoreBar(val, color='fill-cyan') {
+    return `<div class="score-bar"><div class="score-fill ${color}" style="width:${val*100}%"></div></div>`;
+  }
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="panel-header">
+      <div class="panel-title">${ICONS[inc.type] || '⚠️'} INCIDENT #${inc.id}</div>
+      <span class="badge badge-${inc.priority_level}">${inc.priority_level} PRIORITY</span>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Incident Info</div>
+      <div class="detail-row"><span class="detail-key">Type</span><span class="detail-val">${inc.type.replace(/_/g,' ')}</span></div>
+      <div class="detail-row"><span class="detail-key">Location</span><span class="detail-val" style="text-align:right;max-width:200px;font-size:11px">${inc.location}</span></div>
+      <div class="detail-row"><span class="detail-key">Status</span><span class="badge badge-${inc.status}">${inc.status}</span></div>
+      <div class="detail-row"><span class="detail-key">Source</span><span class="detail-val">${inc.source}</span></div>
+      <div class="detail-row"><span class="detail-key">Time</span><span class="detail-val">${inc.timestamp}</span></div>
+      ${inc.emergency_presence ? '<div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#f87171;margin-top:8px">🚑 EMERGENCY VEHICLE DETECTED</div>' : ''}
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Confidence Scoring</div>
+      <div class="detail-row">
+        <span class="detail-key">Vision Score (60%)</span>
+        <div style="display:flex;align-items:center;gap:6px">${scoreBar(inc.vision_score,'fill-cyan')}<span class="detail-val">${Math.round(inc.vision_score*100)}%</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">GPS Score (40%)</span>
+        <div style="display:flex;align-items:center;gap:6px">${scoreBar(inc.gps_score,'fill-green')}<span class="detail-val">${Math.round(inc.gps_score*100)}%</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Final Confidence</span>
+        <div style="display:flex;align-items:center;gap:6px">${scoreBar(inc.confidence,'fill-cyan')}<strong style="color:var(--cyan)">${Math.round(inc.confidence*100)}%</strong></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Priority Analysis</div>
+      <div class="detail-row">
+        <span class="detail-key">Severity</span>
+        <div style="display:flex;align-items:center;gap:6px">${scoreBar(inc.severity,'fill-red')}<span class="detail-val">${Math.round(inc.severity*100)}%</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Traffic Density</span>
+        <div style="display:flex;align-items:center;gap:6px">${scoreBar(inc.density,'fill-yellow')}<span class="detail-val">${Math.round(inc.density*100)}%</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Priority Score</span>
+        <strong style="color:${priorityColor};font-size:16px">${Math.round(inc.priority_score*100)}/100</strong>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">🤖 AI Recommended Actions</div>
+      <div class="actions-list">
+        ${actions.length ? actions.map(a => `<div class="action-item">${a}</div>`).join('') : '<div style="color:var(--text-dim);font-size:12px">Loading recommendations...</div>'}
+      </div>
+    </div>
+
+    <div class="detail-section" style="background:rgba(0,0,0,0.15);font-size:11px;color:var(--text-dim)">
+      <strong style="color:var(--purple-bright)">Human-in-the-Loop</strong><br>
+      Review the AI recommendation above and approve or reject this incident response.
+    </div>
+
+    ${isPending ? `
+    <div class="btn-group">
+      <button class="btn btn-approve" onclick="approveIncident(${inc.id})">✅ APPROVE & EXECUTE</button>
+      <button class="btn btn-reject" onclick="rejectIncident(${inc.id})">❌ REJECT</button>
+    </div>` : `
+    <div style="padding:16px 18px;text-align:center">
+      <span class="badge badge-${inc.status}" style="font-size:13px;padding:8px 20px">${inc.status}</span>
+    </div>`}
+  `;
+}
+
+// ── Approve / Reject ───────────────────────────
+async function approveIncident(id) {
+  const btns = document.querySelectorAll('.btn');
+  btns.forEach(b => b.disabled = true);
+  addLog('ACTION', `Approving incident #${id}...`, '');
+  const res = await fetch(`/approve/${id}`, {method:'POST'});
+  const data = await res.json();
+  incidents[id].status = 'EXECUTED';
+  renderIncidents();
+  renderDetail(id);
+  updateStats();
+}
+
+async function rejectIncident(id) {
+  const btns = document.querySelectorAll('.btn');
+  btns.forEach(b => b.disabled = true);
+  addLog('ACTION', `Rejecting incident #${id}...`, '');
+  const res = await fetch(`/reject/${id}`, {method:'POST'});
+  incidents[id].status = 'REJECTED';
+  renderIncidents();
+  renderDetail(id);
+  updateStats();
+}
+
+// ── Stats ──────────────────────────────────────
+async function updateStats() {
+  try {
+    const res = await fetch('/stats');
+    const s = await res.json();
+    document.getElementById('stat-total').textContent = s.total;
+    document.getElementById('stat-pending').textContent = s.pending;
+    document.getElementById('stat-executed').textContent = s.executed;
+    document.getElementById('stat-high').textContent = s.high_priority;
+    document.getElementById('stat-medium').textContent = s.medium_priority;
+    document.getElementById('stat-low').textContent = s.low_priority;
+  } catch(e) {}
+}
+
+// ── Notification Toast ─────────────────────────
+function showNotif(title, body, type='') {
+  const c = document.getElementById('notif-container');
+  const n = document.createElement('div');
+  n.className = `notif ${type}`;
+  n.innerHTML = `<strong>${title}</strong>${body ? `<div style="font-size:11px;color:var(--text-dim);margin-top:3px">${body}</div>` : ''}`;
+  c.prepend(n);
+  setTimeout(() => n.remove(), 5000);
+}
+
+// ── Activity Log ───────────────────────────────
+function addLog(type, msg, cls) {
+  const l = document.getElementById('log-list');
+  const now = new Date().toLocaleTimeString('en-IN', {hour12:false});
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = `<span class="log-time">[${now}]</span> <span class="log-${cls}">[${type}]</span> ${msg}`;
+  l.prepend(entry);
+  // Keep only last 50 logs
+  while (l.children.length > 50) l.removeChild(l.lastChild);
+}
+
+// ── Load existing incidents on page load ───────
+async function loadInitial() {
+  try {
+    const res = await fetch('/incidents');
+    const data = await res.json();
+    data.reverse().forEach(inc => { incidents[inc.id] = inc; });
+    if (data.length > 0) {
+      renderIncidents();
+      updateStats();
+    }
+  } catch(e) {}
+}
+
+// ── Start ──────────────────────────────────────
+connectWS();
+loadInitial();
+setInterval(updateStats, 10000);
+</script>
+</body>
+</html>

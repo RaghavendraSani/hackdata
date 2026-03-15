@@ -1,0 +1,17 @@
+{
+  "name": "trafficsense-frontend",
+  "version": "1.0.0",
+  "description": "TrafficSense — Semi-Autonomous AI Traffic Incident Management Frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "form-data": "^4.0.5",
+    "multer": "^2.1.1"
+  }
+}

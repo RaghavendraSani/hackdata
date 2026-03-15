@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficSense — Emergency Corridor Access</title>
+  <meta name="description" content="Restricted access gate for the Emergency Corridor module">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="gate-page">
+
+    <!-- Left: Brand Panel -->
+    <div class="gate-brand-panel">
+      <div class="gate-logo">
+        <div class="gate-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.8"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" fill="none"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" fill="none"/></svg>
+        </div>
+        <span class="gate-logo-text">TRAFFICSENSE</span>
+      </div>
+      <h1 class="gate-brand-title">Emergency Corridor Access</h1>
+      <p class="gate-brand-subtitle">Restricted Zone — Authorised Personnel Only</p>
+
+      <div class="gate-warning-card">
+        <div class="gate-warning-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="gate-warning-text">This section is protected. Only certified traffic operators with a valid corridor passkey may access this module. Unauthorised access attempts are logged and reported.</p>
+      </div>
+
+      <div class="gate-clearance-levels">
+        <div class="gate-clearance-item">
+          <span class="gate-clearance-lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+          <span class="gate-clearance-name">LEVEL-1 | Standard Corridor Access</span>
+          <span class="gate-clearance-badge">LEVEL-1</span>
+        </div>
+        <div class="gate-clearance-item">
+          <span class="gate-clearance-lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+          <span class="gate-clearance-name">LEVEL-2 | Elevated Signal Override</span>
+          <span class="gate-clearance-badge">LEVEL-2</span>
+        </div>
+        <div class="gate-clearance-item">
+          <span class="gate-clearance-lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+          <span class="gate-clearance-name">LEVEL-3 | Maximum Emergency Override</span>
+          <span class="gate-clearance-badge">LEVEL-3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form Panel -->
+    <div class="gate-form-panel">
+      <div class="gate-form-container">
+        <div class="gate-form-header">
+          <div class="gate-form-header-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h2 class="gate-form-title">Operator Authentication</h2>
+        </div>
+        <p class="gate-form-subtitle">Enter your Employee ID and corridor passkey to continue</p>
+
+        <% if (error) { %>
+        <div class="gate-error-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+          <%= error %>
+        </div>
+        <% } %>
+
+        <form action="/emergency-corridor/verify" method="POST">
+          <div class="form-group">
+            <label for="employeeId">Employee ID</label>
+            <input type="text" id="employeeId" name="employeeId" placeholder="e.g. EMP-4821" required autocomplete="off">
+            <span class="form-hint">Your assigned employee identification number</span>
+          </div>
+          <div class="form-group">
+            <label for="passkey">Corridor Passkey</label>
+            <div class="gate-input-wrapper">
+              <input type="password" id="passkey" name="passkey" placeholder="Enter your passkey" required autocomplete="off">
+              <button type="button" class="gate-toggle-visibility" id="toggle-passkey" title="Show/hide passkey">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-hint">Your unique passkey issued by the Traffic Command Centre</span>
+          </div>
+          <button type="submit" class="gate-submit-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Verify &amp; Enter
+          </button>
+        </form>
+
+        <div class="gate-footer">
+          <p>Session expires after 60 minutes of inactivity</p>
+          <p class="gate-footer-note">
+            <a href="/dashboard">&#8592; Back to Dashboard</a>
+            &nbsp;&middot;&nbsp;
+            Lost your passkey? Contact your supervisor or the Traffic Command Centre.
+          </p>
+        </div>
+
+        <div class="gate-demo-section">
+          <button type="button" class="gate-demo-toggle" id="demo-toggle">
+            Demo Credentials (Hackathon)
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="gate-demo-content" id="demo-content">
+            <div class="gate-demo-row"><span>EMP-4821 / CORRIDOR-ALPHA-7</span><span>LEVEL-2</span></div>
+            <div class="gate-demo-row"><span>EMP-1001 / CORRIDOR-BRAVO-3</span><span>LEVEL-1</span></div>
+            <div class="gate-demo-row"><span>EMP-2233 / CORRIDOR-GAMMA-9</span><span>LEVEL-3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('toggle-passkey').addEventListener('click', function() {
+      var input = document.getElementById('passkey');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('demo-toggle').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('demo-content').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficSense Delhi — Live Incident Viewing</title>
+  <meta name="description" content="Real-time live incident monitoring and response dashboard for Delhi traffic">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <!-- ═══ Navbar ═══ -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="nav-dropdown-wrapper">
+          <button class="nav-menu-btn" id="nav-menu-btn" title="Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="0"><circle cx="5" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="19" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg>
+          </button>
+          <div class="nav-dropdown" id="nav-dropdown">
+            <div class="nav-dropdown-header">Navigation</div>
+            <div class="nav-dropdown-grid">
+              <a href="/dashboard" class="nav-card"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-card-label">Dashboard</span></a>
+              <a href="/live-incidents" class="nav-card active"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-card-label">Live Incidents</span></a>
+              <a href="/incident/INC-001" class="nav-card"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="12" y1="9" x2="12.01" y2="9"/></svg><span class="nav-card-label">Incident Detail</span></a>
+              <a href="/smart-rerouting" class="nav-card"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-card-label">Smart Rerouting</span></a>
+              <a href="/emergency-corridor" class="nav-card"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-card-label">Emergency Corridor</span></a>
+              <a href="/ai-analysis" class="nav-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg><span class="nav-card-label">AI Analysis</span></a>
+              <a href="/tokens" class="nav-card"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nav-card-label">Tokens</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/dashboard" class="navbar-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Dashboard
+        </a>
+        <div class="navbar-brand" style="margin-left:8px;">
+          <div class="navbar-brand-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.8"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" fill="none"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" fill="none"/></svg>
+          </div>
+          <span class="navbar-brand-text">TRAFFICSENSE DELHI</span>
+        </div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          LIVE
+        </div>
+      </div>
+      <div class="navbar-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:16px;height:16px;stroke:var(--text-muted)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span id="live-clock" style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-secondary)">--:--:--</span>
+      </div>
+      <div class="navbar-right">
+        <span class="nav-divider"></span>
+        <div class="nav-user" id="user-profile-btn">
+          <div class="nav-avatar"><%= employee.initials %></div>
+          <div class="nav-user-info">
+            <span class="nav-user-name"><%= employee.name %></span>
+            <span class="nav-user-role"><%= employee.role %></span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="color:var(--text-muted);margin-left:2px"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ Page Header ═══ -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1 class="page-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:28px;height:28px;stroke:#dc2626">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          Live Incident Viewing
+        </h1>
+        <p class="page-subtitle">Real-time monitoring of all active incidents across Greater Delhi</p>
+      </div>
+      <div class="page-header-right">
+        <div class="header-stat-pill pill-danger">
+          <span class="pill-value" id="stat-active"><%= incidents.filter(i => i.status !== 'resolved').length %></span>
+          <span class="pill-label">Active Incidents</span>
+        </div>
+        <div class="header-stat-pill">
+          <span class="pill-value" id="stat-critical-count"><%= incidents.filter(i => i.severity === 'critical').length %></span>
+          <span class="pill-label">Critical</span>
+        </div>
+        <div class="header-stat-pill">
+          <span class="pill-value" id="stat-vehicles"><%= incidents.reduce((sum, i) => sum + (i.affectedVehicles || 0), 0).toLocaleString() %></span>
+          <span class="pill-label">Vehicles Affected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Main Content ═══ -->
+    <div class="page-content">
+
+      <!-- Left: Live Feed -->
+      <aside class="content-panel" style="width:400px;min-width:400px;">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <h2 class="panel-title">
+              Live Feed
+              <span class="sidebar-count" id="feed-count"><%= incidents.length %></span>
+            </h2>
+            <div class="live-feed-indicator">
+              <span class="live-dot"></span>
+              <span style="font-size:11px;font-weight:700;color:var(--critical);letter-spacing:0.5px;">LIVE</span>
+            </div>
+          </div>
+          <div class="sidebar-search" style="margin-top:10px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" placeholder="Search incidents...">
+          </div>
+          <div class="sidebar-filters" style="margin-top:8px;">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="critical">Critical</button>
+            <button class="filter-tab" data-filter="high">High</button>
+            <button class="filter-tab" data-filter="medium">Medium</button>
+            <button class="filter-tab" data-filter="low">Low</button>
+          </div>
+        </div>
+        <div class="panel-scroll" id="incidents-feed">
+          <% incidents.forEach(function(incident) { %>
+          <div class="live-incident-card severity-<%= incident.severity %>"
+               data-severity="<%= incident.severity %>"
+               data-title="<%= incident.title.toLowerCase() %>"
+               data-location="<%= incident.location.toLowerCase() %>"
+               data-lat="<%= incident.lat %>" data-lng="<%= incident.lng %>"
+               data-id="<%= incident.id %>">
+            <div class="card-top-row">
+              <span class="badge badge-type"><%= incident.type.replace(/_/g, ' ') %></span>
+              <span class="badge badge-<%= incident.status %>"><%= incident.status %></span>
+            </div>
+            <div class="card-title"><%= incident.title %></div>
+            <div class="card-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <%= incident.location %>
+            </div>
+            <div class="live-card-details">
+              <div class="live-card-detail">
+                <span class="live-detail-label">Confidence</span>
+                <span class="live-detail-value"><span class="conf-val" id="conf-<%= incident.id %>"><%= incident.confidenceScore %></span>%</span>
+              </div>
+              <div class="live-card-detail">
+                <span class="live-detail-label">Vehicles</span>
+                <span class="live-detail-value"><%= incident.affectedVehicles %></span>
+              </div>
+              <div class="live-card-detail">
+                <span class="live-detail-label">Delay</span>
+                <span class="live-detail-value"><%= incident.estimatedDelay %></span>
+              </div>
+            </div>
+            <div class="live-card-actions">
+              <a href="/incident/<%= incident.id %>" class="btn-sm btn-outline">View Details</a>
+              <button class="btn-sm btn-primary btn-focus-map" data-lat="<%= incident.lat %>" data-lng="<%= incident.lng %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:14px;height:14px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Focus
+              </button>
+            </div>
+          </div>
+          <% }); %>
+        </div>
+
+        <!-- NEW: Dispatch Panel (hidden by default) -->
+        <div class="panel-scroll" id="dispatch-panel" style="display:none; padding: 20px;">
+          <button id="btn-back-feed" style="background:none;border:none;color:#4f46e5;font-size:13px;font-weight:600;display:flex;align-items:center;cursor:pointer;margin-bottom:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:4px;"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Back to Live Feed
+          </button>
+          
+          <div id="dispatch-loading" style="text-align:center; padding: 40px 0; color:#64748b;">
+            <svg class="spinner" viewBox="0 0 50 50" style="width:40px;height:40px;margin-bottom:16px;animation:spin 1s linear infinite;"><circle cx="25" cy="25" r="20" fill="none" stroke="#cbd5e1" stroke-width="4"></circle><circle cx="25" cy="25" r="20" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="31.4 100" stroke-linecap="round"></circle></svg>
+            <p>Calculating live road distances via OpenRouteService Matrix API...</p>
+          </div>
+
+          <div id="dispatch-results" style="display:none;">
+            <!-- Police Group -->
+            <div id="dispatch-police" style="margin-bottom:20px;"></div>
+            <!-- Fire Group -->
+            <div id="dispatch-fire" style="margin-bottom:20px;"></div>
+            <!-- Medical Group -->
+            <div id="dispatch-medical" style="margin-bottom:20px;"></div>
+          </div>
+
+
+      </aside>
+
+      <!-- Right: Full Map -->
+      <div class="map-area" style="position:relative;">
+        <div id="map"></div>
+        
+        <!-- Custom Traffic Toggle Button overlays map -->
+        <div style="position:absolute; top:20px; right:20px; z-index:1000; background:white; padding:10px 16px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); display:flex; align-items:center; gap:12px; font-size:13px; font-weight:600; color:#0f172a; border:1px solid #e2e8f0;">
+          Live Traffic (TomTom)
+          <label class="switch" style="position:relative; display:inline-block; width:44px; height:24px;">
+            <input type="checkbox" id="traffic-toggle" style="opacity:0; width:0; height:0;">
+            <span class="slider round" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#cbd5e1; transition:.3s; border-radius:34px;"></span>
+          </label>
+        </div>
+        <style>
+          .slider:before { position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background-color:white; transition:.3s; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,0.2); }
+          input:checked + .slider { background-color: #2563eb; }
+          input:focus + .slider { box-shadow: 0 0 1px #2563eb; }
+          input:checked + .slider:before { transform: translateX(20px); }
+          
+          .marker-icon { border-radius:50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3); border:2px solid white; display:flex; align-items:center; justify-content:center; }
+          .marker-police { background: #3b82f6; }
+          .marker-fire { background: #ef4444; }
+          .marker-hospital { background: #10b981;}
+          .marker-clinic { background: #f59e0b; }
+          .marker-incident-pin { background: #ef4444; color:white; border-radius:50%; animation:bounce .5s; display:flex; align-items:center; justify-content:center; border:2px solid white; box-shadow: 0 0 0 4px rgba(239,68,68,0.3); }
+
+          .service-card { background:white; border:1px solid #e2e8f0; border-radius:8px; padding:16px; margin-bottom:12px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+          .service-title { font-size:14px; font-weight:600; color:#0f172a; margin-bottom:4px; }
+          .service-address { font-size:12px; color:#64748b; margin-bottom:12px; }
+          .btn-navigate { display:inline-flex; align-items:center; justify-content:center; background:#2563eb; color:white; border:none; padding:8px 16px; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none; width:100%; transition:background .2s; }
+          .btn-navigate:hover { background:#1d4ed8; }
+        </style>
+
+        <div class="map-legend">
+          <h4>Severity</h4>
+          <div class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span><span class="legend-label">Critical</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span><span class="legend-label">High</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ca8a04;"></span><span class="legend-label">Medium</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span><span class="legend-label">Low</span></div>
+          <h4 style="margin-top:10px;">Status</h4>
+          <div class="legend-item"><span class="legend-dot" style="background:#d97706;border:2px solid #fde68a;"></span><span class="legend-label">Pending</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#059669;border:2px solid #a7f3d0;"></span><span class="legend-label">Approved / Resolved</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- New Incident Toast -->
+  <div id="new-incident-toast" style="display:none;position:fixed;bottom:28px;right:28px;background:#fff;border:1px solid var(--critical-border);border-radius:12px;padding:16px 20px;z-index:9999;max-width:320px;box-shadow:var(--shadow-xl);border-left:4px solid var(--critical);">
+    <div style="font-size:11px;color:var(--critical);font-weight:700;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+      <span class="live-dot"></span>
+      NEW INCIDENT DETECTED
+    </div>
+    <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Gas leak reported on NH-44</div>
+    <div style="font-size:12px;color:var(--text-muted);">Near Hebbal Flyover Exit · AI Confidence: 76%</div>
+    <div style="font-size:12px;color:var(--high);margin-top:8px;font-weight:600;">Severity: High</div>
+  </div>
+
+  <script>
+    // Nav dropdown
+    (function(){var b=document.getElementById('nav-menu-btn'),d=document.getElementById('nav-dropdown');if(b&&d){b.addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('open');});document.addEventListener('click',function(){d.classList.remove('open');});d.addEventListener('click',function(e){e.stopPropagation();});}})();
+
+    // ── Clock ──
+    function updateClock(){var n=new Date();document.getElementById('live-clock').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');}
+    setInterval(updateClock,1000);updateClock();
+
+    // ── Map Setup (Delhi Bounds) ──
+    var delhiBounds = L.latLngBounds([28.40, 76.84], [28.88, 77.55]);
+    var map = L.map('map', { 
+      zoomControl: true, 
+      attributionControl: false,
+      maxBounds: delhiBounds,
+      maxBoundsViscosity: 1.0,
+      minZoom: 10 
+    }).setView([28.6139, 77.2090], 11);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+
+    // TomTom traffic Toggle
+    var TOMTOM_KEY = 'oTs8dnXqkDKwlAKwTMqZFWPjEWrmD6Og';
+    var trafficLayer = L.tileLayer('https://api.tomtom.com/traffic/map/4/tile/flow/relative/{z}/{x}/{y}.png?key='+TOMTOM_KEY, { opacity: 0.8, maxZoom: 22 });
+    
+    document.getElementById('traffic-toggle').addEventListener('change', function(e) {
+      if(e.target.checked) { trafficLayer.addTo(map); } else { map.removeLayer(trafficLayer); }
+    });
+
+    // ── Overpass API Emergency Responders ──
+    var poiData = [];
+    var ORS_KEY = 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjhiMmY0NDE3MmUzZDQ1ZThiODBlODlhMjBhZTI1NDY5IiwiaCI6Im11cm11cjY0In0=';
+
+    var getIconHtml = function(type) {
+      if(type==='fire_station') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"></path></svg>';
+      if(type==='hospital' || type==='emergency') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>';
+      if(type==='clinic') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+    };
+
+    var getIconClass = function(type) {
+      if(type==='fire_station') return 'marker-fire';
+      if(type==='hospital' || type==='emergency') return 'marker-hospital';
+      if(type==='clinic') return 'marker-clinic';
+      return 'marker-police';
+    };
+
+    fetch('https://overpass-api.de/api/interpreter', {
+      method: 'POST',
+      body: `[out:json][timeout:25];(node["amenity"="police"](28.40,76.84,28.88,77.55);node["amenity"="fire_station"](28.40,76.84,28.88,77.55);node["amenity"="hospital"](28.40,76.84,28.88,77.55);node["amenity"="clinic"](28.40,76.84,28.88,77.55);node["emergency"="ambulance_station"](28.40,76.84,28.88,77.55););out body;`
+    })
+    .then(r => r.json())
+    .then(data => {
+      poiData = data.elements.map(el => ({
+        id: el.id, lat: el.lat, lon: el.lon,
+        type: el.tags.amenity || el.tags.emergency,
+        name: el.tags.name || 'Unnamed Facility',
+        phone: el.tags.phone || el.tags['contact:phone'] || 'N/A',
+        address: el.tags['addr:full'] || el.tags['addr:street'] || 'Delhi, India'
+      }));
+
+      poiData.forEach(p => {
+        // Data is kept in poiData but not plotted physically on map to reduce clutter
+        // It provides distance-calculations for the dispatch panel behind the scenes.
+      });
+    });
+
+    // Plot mock active incidents
+    var incidents = <%- JSON.stringify(incidents) %>;
+    var sevColors = {critical:'#dc2626', high:'#ea580c', medium:'#ca8a04', low:'#16a34a'};
+    var markers = {};
+
+    incidents.forEach(function(inc){
+      if(!inc.lat || !inc.lng) return;
+      var c = sevColors[inc.severity] || '#4f46e5';
+      var marker = L.circleMarker([inc.lat, inc.lng], {
+        radius: inc.severity === 'critical' ? 12 : (inc.severity === 'high' ? 10 : 8),
+        fillColor: c, color: c, weight: 2, opacity: 0.9, fillOpacity: 0.5
+      }).addTo(map);
+      marker.bindPopup(
+        '<div style="min-width:200px;">' +
+        '<div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;font-weight:600;margin-bottom:4px;">'+inc.type.replace(/_/g,' ')+'</div>' +
+        '<div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:6px;">'+inc.title+'</div>' +
+        '<div style="font-size:12px;color:#64748b;margin-bottom:8px;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> '+inc.location+'</div>' +
+        '<div style="display:flex;gap:16px;padding:8px 0;border-top:1px solid #e2e8f0;margin-top:4px;">' +
+          '<div><div style="font-size:14px;font-weight:700;color:#0f172a;">'+inc.affectedVehicles+'</div><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;">Vehicles</div></div>' +
+          '<div><div style="font-size:14px;font-weight:700;color:#0f172a;">'+inc.estimatedDelay+'</div><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;">Delay</div></div>' +
+          '<div><div style="font-size:14px;font-weight:700;color:'+c+';">'+inc.confidenceScore+'%</div><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;">AI Conf</div></div>' +
+        '</div>' +
+        '<a href="/incident/'+inc.id+'" style="display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#4f46e5;border:1px solid #e0e7ff;padding:5px 14px;border-radius:6px;text-decoration:none;">View Details →</a>' +
+        '</div>'
+      );
+      markers[inc.id] = marker;
+    });
+
+    // ── OpenRouteService Dispatch Logic ──
+    const getDistance = (lat1, lon1, lat2, lon2) => {
+      const R = 6371; const dLat = (lat2 - lat1) * Math.PI / 180; const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+    };
+
+    var currentIncidentPin = null;
+
+    map.on('click', function(e) {
+      if(poiData.length === 0) return alert("Waiting for Overpass data to finish syncing...");
+
+      if(currentIncidentPin) map.removeLayer(currentIncidentPin);
+      var iLat = e.latlng.lat; var iLon = e.latlng.lng;
+      
+      var pinIcn = L.divIcon({ className: 'marker-icon marker-incident-pin', html: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>', iconSize:[30,30], iconAnchor:[15,15] });
+      currentIncidentPin = L.marker([iLat, iLon], {icon: pinIcn}).addTo(map);
+
+      document.getElementById('incidents-feed').style.display = 'none';
+      var panel = document.getElementById('dispatch-panel');
+      panel.style.display = 'block';
+      document.getElementById('dispatch-loading').style.display = 'block';
+      document.getElementById('dispatch-results').style.display = 'none';
+
+      // Presort nearest 3 of each category using Haversine
+      var police = poiData.filter(p => p.type === 'police');
+      var fire = poiData.filter(p => p.type === 'fire_station');
+      var medical = poiData.filter(p => p.type === 'hospital' || p.type === 'clinic' || p.type === 'ambulance_station');
+
+      const sortDist = (arr) => arr.map(p => ({ ...p, hDist: getDistance(iLat, iLon, p.lat, p.lon) })).sort((a,b) => a.hDist - b.hDist).slice(0, 3);
+      var topP = sortDist(police); var topF = sortDist(fire); var topM = sortDist(medical);
+      var allTop = [...topP, ...topF, ...topM];
+
+      // ORS Matrix POST
+      var locations = [[iLon, iLat], ...allTop.map(p => [p.lon, p.lat])];
+      var destinations = allTop.map((_, idx) => idx + 1);
+
+      fetch('https://api.openrouteservice.org/v2/matrix/driving-car', {
+        method: 'POST',
+        headers: { 'Authorization': ORS_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locations: locations, sources: [0], destinations: destinations, metrics: ["distance", "duration"] })
+      })
+      .then(res => res.json())
+      .then(matrixData => {
+        document.getElementById('dispatch-loading').style.display = 'none';
+        document.getElementById('dispatch-results').style.display = 'block';
+        
+        const buildSection = (arr, startIndex, title, color, svgStr) => {
+          if(arr.length === 0) return '';
+          let html = `<div style="font-size:12px;font-weight:700;text-transform:uppercase;color:${color};margin-bottom:12px;display:flex;align-items:center;gap:6px;">${svgStr} ${title}</div>`;
+          arr.forEach((p, i) => {
+            let globalIdx = startIndex + i;
+            let rdDist = (matrixData.distances[0][globalIdx] / 1000).toFixed(2);
+            let eta = Math.ceil(matrixData.durations[0][globalIdx] / 60);
+            let mapsLink = `https://www.google.com/maps/dir/?api=1&origin=${iLat},${iLon}&destination=${p.lat},${p.lon}`;
+            
+            html += `
+              <div class="service-card">
+                <div class="service-title">${p.name}</div>
+                <div class="service-address">${p.address}</div>
+                <div style="display:flex; gap:12px; margin-bottom:16px;">
+                  <span style="background:#f0fdf4; color:#166534; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:4px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11v-4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"></path></svg> 
+                    ${eta} min
+                  </span>
+                  <span style="color:#64748b; font-size:12px; display:flex; align-items:center; gap:4px;">🛣️ ${rdDist} km</span>
+                </div>
+                <a href="${mapsLink}" target="_blank" class="btn-navigate">Navigate Route</a>
+              </div>`;
+          });
+          return html;
+        };
+
+        document.getElementById('dispatch-police').innerHTML = buildSection(topP, 0, 'Nearest Police Station', '#3b82f6', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>');
+        document.getElementById('dispatch-fire').innerHTML = buildSection(topF, topP.length, 'Nearest Fire Rescue', '#ef4444', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"></path></svg>');
+        document.getElementById('dispatch-medical').innerHTML = buildSection(topM, topP.length + topF.length, 'Nearest Medical / Trauma', '#10b981', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>');
+      }).catch(err => {
+        document.getElementById('dispatch-loading').innerHTML = '<p style="color:#ef4444;">Failed to calculate routing.</p>';
+      });
+    });
+
+    document.getElementById('btn-back-feed').addEventListener('click', function() {
+      if(currentIncidentPin) map.removeLayer(currentIncidentPin);
+      document.getElementById('dispatch-panel').style.display = 'none';
+      document.getElementById('incidents-feed').style.display = 'block';
+    });
+
+    // ── Search ──
+    document.getElementById('search-input').addEventListener('input', function(){
+      var q = this.value.toLowerCase();
+      document.querySelectorAll('.live-incident-card').forEach(function(card){
+        var t = card.getAttribute('data-title') || '';
+        var l = card.getAttribute('data-location') || '';
+        card.style.display = (t.includes(q) || l.includes(q)) ? '' : 'none';
+      });
+    });
+
+    // ── Filter ──
+    document.querySelectorAll('.sidebar-filters .filter-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        document.querySelectorAll('.sidebar-filters .filter-tab').forEach(function(t){t.classList.remove('active');});
+        this.classList.add('active');
+        var filter = this.getAttribute('data-filter');
+        document.querySelectorAll('.live-incident-card').forEach(function(card){
+          card.style.display = (filter === 'all' || card.getAttribute('data-severity') === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // ── Focus on map ──
+    document.querySelectorAll('.btn-focus-map').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var lat = parseFloat(this.getAttribute('data-lat'));
+        var lng = parseFloat(this.getAttribute('data-lng'));
+        map.setView([lat, lng], 16);
+        // Find and open popup
+        var card = this.closest('.live-incident-card');
+        var id = card.getAttribute('data-id');
+        if(markers[id]) markers[id].openPopup();
+      });
+    });
+
+    // ── Click card to focus ──
+    document.querySelectorAll('.live-incident-card').forEach(function(card){
+      card.addEventListener('click', function(e){
+        if(e.target.closest('a') || e.target.closest('button')) return;
+        var lat = parseFloat(this.getAttribute('data-lat'));
+        var lng = parseFloat(this.getAttribute('data-lng'));
+        var id = this.getAttribute('data-id');
+        map.setView([lat, lng], 15);
+        if(markers[id]) markers[id].openPopup();
+      });
+    });
+
+    // ── Confidence flicker ──
+    setInterval(function(){
+      incidents.forEach(function(inc){
+        if(inc.status === 'resolved') return;
+        var el = document.getElementById('conf-' + inc.id);
+        if(!el) return;
+        var cur = parseInt(el.textContent);
+        var delta = Math.floor(Math.random()*3)-1;
+        el.textContent = Math.min(99, Math.max(60, cur + delta));
+      });
+    }, 3000);
+
+    // ── New incident appears after 20 seconds ──
+    setTimeout(function(){
+      var toast = document.getElementById('new-incident-toast');
+      toast.style.display = 'block';
+      toast.style.animation = 'fadeIn 0.4s ease';
+
+      // Add card to feed
+      var feed = document.getElementById('incidents-feed');
+      var newCard = document.createElement('div');
+      newCard.className = 'live-incident-card severity-high';
+      newCard.setAttribute('data-severity','high');
+      newCard.setAttribute('data-title','gas leak reported on nh-44');
+      newCard.setAttribute('data-location','near hebbal flyover exit');
+      newCard.style.animation = 'fadeIn 0.5s ease';
+      newCard.innerHTML =
+        '<div class="card-top-row"><span class="badge badge-type">gas leak</span><span class="badge badge-pending">pending</span></div>' +
+        '<div class="card-title">Gas leak reported on NH-44</div>' +
+        '<div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Near Hebbal Flyover Exit</div>' +
+        '<div class="live-card-details">' +
+          '<div class="live-card-detail"><span class="live-detail-label">Confidence</span><span class="live-detail-value">76%</span></div>' +
+          '<div class="live-card-detail"><span class="live-detail-label">Vehicles</span><span class="live-detail-value">~180</span></div>' +
+          '<div class="live-card-detail"><span class="live-detail-label">Delay</span><span class="live-detail-value">15 min</span></div>' +
+        '</div>';
+      feed.insertBefore(newCard, feed.firstChild);
+
+      // Add marker
+      L.circleMarker([28.6256, 77.3000], {radius:10, fillColor:'#ea580c', color:'#ea580c', weight:2, opacity:0.9, fillOpacity:0.5})
+        .bindPopup('<strong>Gas leak reported on NH-24</strong><br>Near Ghazipur Border')
+        .addTo(map);
+
+      setTimeout(function(){ toast.style.display = 'none'; }, 6000);
+    }, 20000);
+  </script>
+
+  <!-- ═══ Employee Profile Panel ═══ -->
+  <div class="profile-overlay" id="profile-overlay"></div>
+  <div class="profile-panel" id="profile-panel">
+    <button class="profile-close" id="profile-close" title="Close"><svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="profile-header"><div class="profile-avatar"><%= employee.initials %></div><div class="profile-header-info"><span class="profile-name"><%= employee.name %></span><span class="profile-role"><%= employee.role %></span><span class="profile-dept"><%= employee.department %></span></div></div>
+    <div class="profile-body">
+      <div class="profile-details">
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">ID</span><span class="profile-detail-value"><%= employee.id %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="profile-detail-label">Email</span><span class="profile-detail-value"><%= employee.email %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span class="profile-detail-label">Phone</span><span class="profile-detail-value"><%= employee.phone %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="profile-detail-label">Shift</span><span class="profile-detail-value"><%= employee.shift %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">Joined</span><span class="profile-detail-value"><%= employee.joinDate %></span></div>
+      </div>
+      <% var scoreClass = employee.credibilityScore >= 90 ? 'score-excellent' : employee.credibilityScore >= 75 ? 'score-good' : employee.credibilityScore >= 50 ? 'score-average' : 'score-low'; %>
+      <% var scoreLabel = employee.credibilityScore >= 90 ? 'Excellent' : employee.credibilityScore >= 75 ? 'Good' : employee.credibilityScore >= 50 ? 'Average' : 'Needs Improvement'; %>
+      <% var circumference = 2 * Math.PI * 54; %>
+      <% var dashoffset = circumference - (employee.credibilityScore / 100) * circumference; %>
+      <div class="credibility-section <%= scoreClass %>">
+        <div class="credibility-title">Credibility Score</div>
+        <div class="credibility-ring-wrapper"><svg viewBox="0 0 120 120"><circle class="credibility-ring-bg" cx="60" cy="60" r="54"/><circle class="credibility-ring-fill" cx="60" cy="60" r="54" stroke-dasharray="<%= circumference %>" stroke-dashoffset="<%= dashoffset %>" style="animation: ringFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;"/></svg><div class="credibility-score-value"><%= employee.credibilityScore %></div></div>
+        <span class="credibility-label"><%= scoreLabel %></span>
+      </div>
+      <div class="profile-stats"><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.totalActionsThisMonth %></div><div class="profile-stat-label">Actions / Month</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.approvalRate %>%</div><div class="profile-stat-label">Approval Rate</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.avgResponseTime %></div><div class="profile-stat-label">Avg Response</div></div></div>
+      <div class="profile-history"><div class="profile-history-title">Recent Incident Activity</div><div class="profile-history-list"><% employee.incidentHistory.forEach(function(h) { %><a href="/incident/<%= h.id %>" class="profile-history-item"><span class="history-dot history-dot-<%= h.action %>"></span><div class="history-content"><div class="history-item-title"><%= h.title %></div><div class="history-item-meta"><span class="history-action-badge history-action-<%= h.action %>"><%= h.action %></span><span class="history-time"><%= h.id %> · <%= new Date(h.timestamp).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></span></div></div></a><% }); %></div></div>
+    </div>
+    <div class="profile-footer"><a href="/login" class="profile-logout-btn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></div>
+  </div>
+  <script>
+    (function(){var btn=document.getElementById('user-profile-btn'),overlay=document.getElementById('profile-overlay'),panel=document.getElementById('profile-panel'),closeBtn=document.getElementById('profile-close');function openPanel(){overlay.classList.add('active');panel.classList.add('active');}function closePanel(){overlay.classList.remove('active');panel.classList.remove('active');}if(btn)btn.addEventListener('click',function(e){e.stopPropagation();openPanel();});if(overlay)overlay.addEventListener('click',closePanel);if(closeBtn)closeBtn.addEventListener('click',function(e){e.stopPropagation();closePanel();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel();});})();
+  </script>
+</body>
+</html>

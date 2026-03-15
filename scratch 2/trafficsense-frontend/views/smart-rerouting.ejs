@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficSense — Smart Rerouting</title>
+  <meta name="description" content="AI-powered smart rerouting engine for real-time traffic diversion">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="page-layout">
+
+    <!-- ═══ Navbar ═══ -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="nav-dropdown-wrapper">
+          <button class="nav-menu-btn" id="nav-menu-btn" title="Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="0"><circle cx="5" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="19" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg>
+          </button>
+          <div class="nav-dropdown" id="nav-dropdown">
+            <div class="nav-dropdown-header">Navigation</div>
+            <div class="nav-dropdown-grid">
+              <a href="/dashboard" class="nav-card"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-card-label">Dashboard</span></a>
+              <a href="/live-incidents" class="nav-card"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-card-label">Live Incidents</span></a>
+              <a href="/incident/INC-001" class="nav-card"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="12" y1="9" x2="12.01" y2="9"/></svg><span class="nav-card-label">Incident Detail</span></a>
+              <a href="/smart-rerouting" class="nav-card active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-card-label">Smart Rerouting</span></a>
+              <a href="/emergency-corridor" class="nav-card"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-card-label">Emergency Corridor</span></a>
+
+              <a href="/tokens" class="nav-card"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nav-card-label">Tokens</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/dashboard" class="navbar-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Dashboard
+        </a>
+        <div class="navbar-brand" style="margin-left:8px;">
+          <div class="navbar-brand-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.8"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" fill="none"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" fill="none"/></svg>
+          </div>
+          <span class="navbar-brand-text">TRAFFICSENSE</span>
+        </div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          LIVE
+        </div>
+      </div>
+      <div class="navbar-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:16px;height:16px;stroke:var(--text-muted)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span id="live-clock" style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-secondary)">--:--:--</span>
+      </div>
+      <div class="navbar-right">
+        <span class="nav-divider"></span>
+        <div class="nav-user" id="user-profile-btn">
+          <div class="nav-avatar"><%= employee.initials %></div>
+          <div class="nav-user-info">
+            <span class="nav-user-name"><%= employee.name %></span>
+            <span class="nav-user-role"><%= employee.role %></span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="color:var(--text-muted);margin-left:2px"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ Page Header ═══ -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1 class="page-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:28px;height:28px;stroke:var(--primary)">
+            <path d="M9 18l6-6-6-6"/>
+            <path d="M3 12h18" stroke-dasharray="3 3"/>
+          </svg>
+          Smart Rerouting Engine
+        </h1>
+        <p class="page-subtitle">AI-powered traffic diversion with real-time congestion analysis</p>
+      </div>
+      <div class="page-header-right">
+        <div class="header-stat-pill">
+          <span class="pill-value" id="vehicles-rerouted">2,847</span>
+          <span class="pill-label">Vehicles Rerouted</span>
+        </div>
+        <div class="header-stat-pill">
+          <span class="pill-value" id="avg-time-saved">12 min</span>
+          <span class="pill-label">Avg Time Saved</span>
+        </div>
+        <div class="header-stat-pill pill-accent">
+          <span class="pill-value" id="route-efficiency">94%</span>
+          <span class="pill-label">Route Efficiency</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Main Content ═══ -->
+    <div class="page-content">
+
+      <!-- Left: Reroute Plans Panel -->
+      <aside class="content-panel" style="width:420px;min-width:420px;">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <h2 class="panel-title">
+              Active Reroute Plans
+              <span class="sidebar-count" id="plan-count">4</span>
+            </h2>
+            <button class="btn-sm btn-primary" id="btn-new-reroute">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              New
+            </button>
+          </div>
+        </div>
+        <div class="panel-scroll" id="reroute-list">
+
+          <!-- Reroute Card 1 -->
+          <div class="reroute-card active-route" data-route="route1" id="reroute-card-1">
+            <div class="reroute-card-header">
+              <span class="badge badge-critical">critical</span>
+              <span class="reroute-status status-active">
+                <span class="status-dot-green"></span> Active
+              </span>
+            </div>
+            <div class="reroute-card-title">Outer Ring Road → Sarjapur Diversion</div>
+            <div class="reroute-card-description">Multi-vehicle collision at Marathahalli — traffic diverted via Sarjapur Road and Bellandur</div>
+            <div class="reroute-metrics">
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">847</span>
+                <span class="reroute-metric-label">Vehicles</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">18 min</span>
+                <span class="reroute-metric-label">Saved</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">96%</span>
+                <span class="reroute-metric-label">Efficiency</span>
+              </div>
+            </div>
+            <div class="reroute-bar-wrap">
+              <div class="reroute-bar-label">Route load</div>
+              <div class="reroute-bar"><div class="reroute-bar-fill" style="width:72%"></div></div>
+              <span class="reroute-bar-pct">72%</span>
+            </div>
+            <div class="reroute-actions">
+              <button class="btn-sm btn-success btn-toggle-route" data-active="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                Active
+              </button>
+              <button class="btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+
+          <!-- Reroute Card 2 -->
+          <div class="reroute-card active-route" data-route="route2" id="reroute-card-2">
+            <div class="reroute-card-header">
+              <span class="badge badge-high">high</span>
+              <span class="reroute-status status-active">
+                <span class="status-dot-green"></span> Active
+              </span>
+            </div>
+            <div class="reroute-card-title">Silk Board → Bannerghatta Road Diversion</div>
+            <div class="reroute-card-description">Signal failure at Silk Board junction — traffic rerouted via BTM and JP Nagar</div>
+            <div class="reroute-metrics">
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">1,203</span>
+                <span class="reroute-metric-label">Vehicles</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">14 min</span>
+                <span class="reroute-metric-label">Saved</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">91%</span>
+                <span class="reroute-metric-label">Efficiency</span>
+              </div>
+            </div>
+            <div class="reroute-bar-wrap">
+              <div class="reroute-bar-label">Route load</div>
+              <div class="reroute-bar"><div class="reroute-bar-fill fill-warning" style="width:85%"></div></div>
+              <span class="reroute-bar-pct">85%</span>
+            </div>
+            <div class="reroute-actions">
+              <button class="btn-sm btn-success btn-toggle-route" data-active="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                Active
+              </button>
+              <button class="btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+
+          <!-- Reroute Card 3 -->
+          <div class="reroute-card" data-route="route3" id="reroute-card-3">
+            <div class="reroute-card-header">
+              <span class="badge badge-high">high</span>
+              <span class="reroute-status status-pending">
+                <span class="status-dot-yellow"></span> Pending
+              </span>
+            </div>
+            <div class="reroute-card-title">Commercial St → Shivajinagar Bypass</div>
+            <div class="reroute-card-description">Building fire near Commercial St — AI suggests bypass via Cubbon Park Road</div>
+            <div class="reroute-metrics">
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">~450</span>
+                <span class="reroute-metric-label">Vehicles</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">~8 min</span>
+                <span class="reroute-metric-label">Estimated</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">87%</span>
+                <span class="reroute-metric-label">Predicted</span>
+              </div>
+            </div>
+            <div class="reroute-actions">
+              <button class="btn-sm btn-primary btn-toggle-route" data-active="false">Activate</button>
+              <button class="btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+
+          <!-- Reroute Card 4 -->
+          <div class="reroute-card" data-route="route4" id="reroute-card-4">
+            <div class="reroute-card-header">
+              <span class="badge badge-medium">medium</span>
+              <span class="reroute-status status-standby">
+                <span class="status-dot-gray"></span> Standby
+              </span>
+            </div>
+            <div class="reroute-card-title">MG Road → Ulsoor Alternate Route</div>
+            <div class="reroute-card-description">Metro construction causing lane closure — standby diversion via Ulsoor Road</div>
+            <div class="reroute-metrics">
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">~220</span>
+                <span class="reroute-metric-label">Vehicles</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">~5 min</span>
+                <span class="reroute-metric-label">Estimated</span>
+              </div>
+              <div class="reroute-metric">
+                <span class="reroute-metric-val">82%</span>
+                <span class="reroute-metric-label">Predicted</span>
+              </div>
+            </div>
+            <div class="reroute-actions">
+              <button class="btn-sm btn-primary btn-toggle-route" data-active="false">Activate</button>
+              <button class="btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Right: Map -->
+      <div class="map-area">
+        <div id="map"></div>
+        <div class="map-legend">
+          <h4>Route Types</h4>
+          <div class="legend-item"><span class="legend-line" style="background:#dc2626;"></span><span class="legend-label">Blocked Route</span></div>
+          <div class="legend-item"><span class="legend-line" style="background:#16a34a;"></span><span class="legend-label">Active Diversion</span></div>
+          <div class="legend-item"><span class="legend-line" style="background:#ca8a04;"></span><span class="legend-label">Pending Route</span></div>
+          <div class="legend-item"><span class="legend-line" style="background:#94a3b8;"></span><span class="legend-label">Standby Route</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Nav dropdown
+    (function(){var b=document.getElementById('nav-menu-btn'),d=document.getElementById('nav-dropdown');if(b&&d){b.addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('open');});document.addEventListener('click',function(){d.classList.remove('open');});d.addEventListener('click',function(e){e.stopPropagation();});}})();
+
+    // ── Clock ──
+    function updateClock(){var n=new Date();document.getElementById('live-clock').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');}
+    setInterval(updateClock,1000);updateClock();
+
+    // ── Map ──
+    var map = L.map('map', { zoomControl: true, attributionControl: false }).setView([28.6139, 77.2090], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+
+    // Route 1: ORR Marathahalli — blocked + diversion
+    var blocked1 = L.polyline([[28.6290, 77.2410],[28.6250, 77.2450],[28.6200, 77.2480]], {color:'#dc2626', weight:5, dashArray:'10,8', opacity:0.8}).addTo(map);
+    var diversion1 = L.polyline([[28.6290, 77.2410],[28.6350, 77.2480],[28.6400, 77.2550],[28.6350, 77.2600],[28.6200, 77.2480]], {color:'#16a34a', weight:4, opacity:0.8}).addTo(map);
+
+    // Route 2: Silk Board — blocked + diversion
+    var blocked2 = L.polyline([[28.5670, 77.2070],[28.5600, 77.2150],[28.5550, 77.2200]], {color:'#dc2626', weight:5, dashArray:'10,8', opacity:0.8}).addTo(map);
+    var diversion2 = L.polyline([[28.5670, 77.2070],[28.5750, 77.2150],[28.5800, 77.2250],[28.5700, 77.2300],[28.5550, 77.2200]], {color:'#16a34a', weight:4, opacity:0.8}).addTo(map);
+
+    // Route 3: Commercial St — pending
+    var pending3 = L.polyline([[28.6320, 77.2190],[28.6350, 77.2100],[28.6400, 77.2000]], {color:'#ca8a04', weight:3, dashArray:'6,6', opacity:0.7}).addTo(map);
+
+    // Route 4: MG Road — standby
+    var standby4 = L.polyline([[28.6276, 77.2152],[28.6200, 77.2100],[28.6150, 77.2000]], {color:'#94a3b8', weight:3, dashArray:'4,8', opacity:0.5}).addTo(map);
+
+    // Incident markers
+    var incidentPoints = [
+      {lat:12.9468, lng:77.6966, title:'Multi-vehicle collision', severity:'critical'},
+      {lat:12.9176, lng:77.6234, title:'Signal failure', severity:'high'},
+      {lat:12.9822, lng:77.6083, title:'Building fire', severity:'high'},
+      {lat:12.9729, lng:77.6180, title:'Lane closure', severity:'medium'}
+    ];
+    var sevColors = {critical:'#dc2626', high:'#ea580c', medium:'#ca8a04', low:'#16a34a'};
+    incidentPoints.forEach(function(p){
+      L.circleMarker([p.lat, p.lng], {radius:8, fillColor:sevColors[p.severity], color:sevColors[p.severity], weight:2, opacity:0.9, fillOpacity:0.5})
+        .bindPopup('<strong>'+p.title+'</strong><br><span style="color:'+sevColors[p.severity]+';font-weight:600;text-transform:uppercase;font-size:11px;">'+p.severity+'</span>')
+        .addTo(map);
+    });
+
+    // ── Toggle route activation ──
+    document.querySelectorAll('.btn-toggle-route').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var isActive = this.getAttribute('data-active') === 'true';
+        if(isActive){
+          this.setAttribute('data-active','false');
+          this.className = 'btn-sm btn-primary btn-toggle-route';
+          this.innerHTML = 'Activate';
+          this.closest('.reroute-card').classList.remove('active-route');
+          this.closest('.reroute-card').querySelector('.reroute-status').innerHTML = '<span class="status-dot-gray"></span> Inactive';
+        } else {
+          this.setAttribute('data-active','true');
+          this.className = 'btn-sm btn-success btn-toggle-route';
+          this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg> Active';
+          this.closest('.reroute-card').classList.add('active-route');
+          this.closest('.reroute-card').querySelector('.reroute-status').innerHTML = '<span class="status-dot-green"></span> Active';
+        }
+      });
+    });
+
+    // ── Simulated live stats ──
+    setInterval(function(){
+      var el = document.getElementById('vehicles-rerouted');
+      var v = parseInt(el.textContent.replace(/,/g,''));
+      v += Math.floor(Math.random()*5)+1;
+      el.textContent = v.toLocaleString();
+    }, 4000);
+
+    setInterval(function(){
+      var el = document.getElementById('route-efficiency');
+      var v = parseInt(el.textContent);
+      v = Math.max(88, Math.min(99, v + (Math.floor(Math.random()*3)-1)));
+      el.textContent = v + '%';
+    }, 5000);
+  </script>
+
+  <!-- ═══ Employee Profile Panel ═══ -->
+  <div class="profile-overlay" id="profile-overlay"></div>
+  <div class="profile-panel" id="profile-panel">
+    <button class="profile-close" id="profile-close" title="Close"><svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="profile-header"><div class="profile-avatar"><%= employee.initials %></div><div class="profile-header-info"><span class="profile-name"><%= employee.name %></span><span class="profile-role"><%= employee.role %></span><span class="profile-dept"><%= employee.department %></span></div></div>
+    <div class="profile-body">
+      <div class="profile-details">
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">ID</span><span class="profile-detail-value"><%= employee.id %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="profile-detail-label">Email</span><span class="profile-detail-value"><%= employee.email %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span class="profile-detail-label">Phone</span><span class="profile-detail-value"><%= employee.phone %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="profile-detail-label">Shift</span><span class="profile-detail-value"><%= employee.shift %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">Joined</span><span class="profile-detail-value"><%= employee.joinDate %></span></div>
+      </div>
+      <% var scoreClass = employee.credibilityScore >= 90 ? 'score-excellent' : employee.credibilityScore >= 75 ? 'score-good' : employee.credibilityScore >= 50 ? 'score-average' : 'score-low'; %>
+      <% var scoreLabel = employee.credibilityScore >= 90 ? 'Excellent' : employee.credibilityScore >= 75 ? 'Good' : employee.credibilityScore >= 50 ? 'Average' : 'Needs Improvement'; %>
+      <% var circumference = 2 * Math.PI * 54; %>
+      <% var dashoffset = circumference - (employee.credibilityScore / 100) * circumference; %>
+      <div class="credibility-section <%= scoreClass %>">
+        <div class="credibility-title">Credibility Score</div>
+        <div class="credibility-ring-wrapper"><svg viewBox="0 0 120 120"><circle class="credibility-ring-bg" cx="60" cy="60" r="54"/><circle class="credibility-ring-fill" cx="60" cy="60" r="54" stroke-dasharray="<%= circumference %>" stroke-dashoffset="<%= dashoffset %>" style="animation: ringFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;"/></svg><div class="credibility-score-value"><%= employee.credibilityScore %></div></div>
+        <span class="credibility-label"><%= scoreLabel %></span>
+      </div>
+      <div class="profile-stats"><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.totalActionsThisMonth %></div><div class="profile-stat-label">Actions / Month</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.approvalRate %>%</div><div class="profile-stat-label">Approval Rate</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.avgResponseTime %></div><div class="profile-stat-label">Avg Response</div></div></div>
+      <div class="profile-history"><div class="profile-history-title">Recent Incident Activity</div><div class="profile-history-list"><% employee.incidentHistory.forEach(function(h) { %><a href="/incident/<%= h.id %>" class="profile-history-item"><span class="history-dot history-dot-<%= h.action %>"></span><div class="history-content"><div class="history-item-title"><%= h.title %></div><div class="history-item-meta"><span class="history-action-badge history-action-<%= h.action %>"><%= h.action %></span><span class="history-time"><%= h.id %> · <%= new Date(h.timestamp).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></span></div></div></a><% }); %></div></div>
+    </div>
+    <div class="profile-footer"><a href="/login" class="profile-logout-btn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></div>
+  </div>
+  <script>
+    (function(){var btn=document.getElementById('user-profile-btn'),overlay=document.getElementById('profile-overlay'),panel=document.getElementById('profile-panel'),closeBtn=document.getElementById('profile-close');function openPanel(){overlay.classList.add('active');panel.classList.add('active');}function closePanel(){overlay.classList.remove('active');panel.classList.remove('active');}if(btn)btn.addEventListener('click',function(e){e.stopPropagation();openPanel();});if(overlay)overlay.addEventListener('click',closePanel);if(closeBtn)closeBtn.addEventListener('click',function(e){e.stopPropagation();closePanel();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel();});})();
+  </script>
+</body>
+</html>

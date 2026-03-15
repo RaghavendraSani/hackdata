@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficSense — <%= incident.id %></title>
+  <meta name="description" content="Incident detail and operator decision panel for <%= incident.title %>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="detail-page">
+
+    <!-- ═══ Navbar ═══ -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="nav-dropdown-wrapper">
+          <button class="nav-menu-btn" id="nav-menu-btn" title="Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="0"><circle cx="5" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="19" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg>
+          </button>
+          <div class="nav-dropdown" id="nav-dropdown">
+            <div class="nav-dropdown-header">Navigation</div>
+            <div class="nav-dropdown-grid">
+              <a href="/dashboard" class="nav-card"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-card-label">Dashboard</span></a>
+              <a href="/live-incidents" class="nav-card"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-card-label">Live Incidents</span></a>
+              <a href="/incident/INC-001" class="nav-card active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="12" y1="9" x2="12.01" y2="9"/></svg><span class="nav-card-label">Incident Detail</span></a>
+              <a href="/smart-rerouting" class="nav-card"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-card-label">Smart Rerouting</span></a>
+              <a href="/emergency-corridor" class="nav-card"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="nav-card-label">Emergency Corridor</span></a>
+
+              <a href="/tokens" class="nav-card"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nav-card-label">Tokens</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/dashboard" class="navbar-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Dashboard
+        </a>
+        <div class="navbar-brand" style="margin-left:8px;">
+          <div class="navbar-brand-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.8"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" fill="none"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" fill="none"/></svg>
+          </div>
+          <span class="navbar-brand-text">TRAFFICSENSE</span>
+        </div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          LIVE
+        </div>
+      </div>
+
+      <div class="navbar-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span id="live-clock">--:--:--</span>
+      </div>
+
+      <div class="navbar-right">
+        <span class="incident-id-badge"><%= incident.id %></span>
+        <span class="nav-divider"></span>
+        <div class="nav-user" id="user-profile-btn">
+          <div class="nav-avatar"><%= employee.initials %></div>
+          <div class="nav-user-info">
+            <span class="nav-user-name"><%= employee.name %></span>
+            <span class="nav-user-role"><%= employee.role %></span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="color:var(--text-muted);margin-left:2px"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ Content ═══ -->
+    <div class="detail-content">
+
+      <!-- Left Column -->
+      <div class="detail-left">
+
+        <!-- Header -->
+        <div class="detail-header severity-<%= incident.severity %>">
+          <div class="detail-badges-row">
+            <span class="badge badge-type"><%= incident.type.replace(/_/g, ' ') %></span>
+            <span class="badge badge-<%= incident.severity %>"><%= incident.severity %></span>
+            <span class="badge badge-<%= incident.status %>"><%= incident.status %></span>
+          </div>
+          <h1 class="detail-title"><%= incident.title %></h1>
+          <p class="detail-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <%= incident.location %>
+          </p>
+          <p class="detail-time">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Detected: <%= new Date(incident.timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %>
+          </p>
+        </div>
+
+        <!-- Description -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            Incident Description
+          </h2>
+          <p><%= incident.description %></p>
+        </div>
+
+        <!-- AI Confidence -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 6v6"/><path d="M12 16h.01"/></svg>
+            AI Confidence Analysis
+          </h2>
+          <div class="confidence-display">
+            <span class="confidence-big-number"><%= incident.confidenceScore %><span>%</span></span>
+            <div class="confidence-bar-wrap">
+              <div class="confidence-label-row">
+                <span>Score</span>
+                <span><%= incident.confidenceScore >= 90 ? 'High confidence' : (incident.confidenceScore >= 70 ? 'Moderate confidence' : 'Low confidence') %></span>
+              </div>
+              <div class="confidence-bar-lg">
+                <div class="confidence-bar-fill-lg <%= incident.confidenceScore >= 90 ? 'fill-great' : (incident.confidenceScore >= 70 ? 'fill-good' : 'fill-poor') %>"
+                     style="--target-width: <%= incident.confidenceScore %>%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-reasoning-box">
+            <p><%= incident.aiReasoning %></p>
+          </div>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Detection Sources
+          </h2>
+          <div class="sources-grid">
+            <% incident.dataSources.forEach(function(source) { %>
+              <span class="source-tag">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                <%= source %>
+              </span>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- Impact Metrics -->
+        <div class="detail-section">
+          <h2 class="detail-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            Impact Assessment
+          </h2>
+          <div class="impact-grid">
+            <div class="impact-card">
+              <div class="impact-value"><%= incident.affectedVehicles %></div>
+              <div class="impact-label">Vehicles Affected</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-value"><%= incident.congestionRadius %></div>
+              <div class="impact-label">Congestion Radius</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-value"><%= incident.estimatedDelay %></div>
+              <div class="impact-label">Estimated Delay</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Action -->
+        <div class="detail-section action-section">
+          <h2 class="detail-section-title">
+            <span class="action-dot"></span>
+            AI Recommended Action
+          </h2>
+          <p><%= incident.recommendedAction %></p>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Operator Panel -->
+      <div class="detail-right">
+
+        <div class="panel-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Operator Decision
+        </div>
+
+        <!-- Status Banner -->
+        <% if (incident.status === 'pending') { %>
+          <div class="status-banner banner-pending">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Awaiting your review
+          </div>
+        <% } else if (incident.status === 'approved') { %>
+          <div class="status-banner banner-approved">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Action Executed
+          </div>
+        <% } else if (incident.status === 'rejected') { %>
+          <div class="status-banner banner-rejected">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+            Rejected
+          </div>
+        <% } else if (incident.status === 'resolved') { %>
+          <div class="status-banner banner-resolved">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Resolved
+          </div>
+        <% } %>
+
+        <!-- Actions (only if pending) -->
+        <% if (incident.status === 'pending') { %>
+          <div class="note-section">
+            <label for="operator-note">Operator Note (Optional)</label>
+            <textarea id="operator-note" rows="4" placeholder="Add your observations, e.g. Confirmed via CCTV Camera 14..."></textarea>
+          </div>
+
+          <div class="authority-selection-section">
+            <label class="authority-selection-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Select Concerned Authority
+            </label>
+            <p class="authority-selection-hint">Choose one or more authorities to report this incident to</p>
+            <div class="authority-cards-grid">
+              <div class="authority-card" data-authority="police" onclick="toggleAuthority(this)">
+                <div class="authority-card-icon">🚔</div>
+                <div class="authority-card-label">Police Station</div>
+                <div class="authority-card-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+              </div>
+              <div class="authority-card" data-authority="hospital" onclick="toggleAuthority(this)">
+                <div class="authority-card-icon">🏥</div>
+                <div class="authority-card-label">Hospital</div>
+                <div class="authority-card-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+              </div>
+              <div class="authority-card" data-authority="fire_station" onclick="toggleAuthority(this)">
+                <div class="authority-card-icon">🔥</div>
+                <div class="authority-card-label">Fire Station</div>
+                <div class="authority-card-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-group">
+            <button class="btn-approve btn-approve-disabled" id="btn-approve" onclick="handleDecision('approve')" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Approve &amp; Execute
+            </button>
+            <p class="authority-required-hint" id="authority-required-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              Select at least one authority above
+            </p>
+            <button class="btn-reject" onclick="handleDecision('reject')">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+              Reject
+            </button>
+          </div>
+
+          <p class="disclaimer-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            All decisions are logged for accountability
+          </p>
+        <% } %>
+
+        <!-- Quick Info -->
+        <div class="quick-info">
+          <div class="quick-info-title">Incident Summary</div>
+          <div class="quick-info-row">
+            <span class="qi-label">Incident ID</span>
+            <span class="qi-value" style="font-family:'JetBrains Mono',monospace;"><%= incident.id %></span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label">Type</span>
+            <span class="qi-value" style="text-transform:capitalize;"><%= incident.type.replace(/_/g, ' ') %></span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label">Severity</span>
+            <span class="badge badge-<%= incident.severity %>" style="font-size:10px;"><%= incident.severity %></span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label">AI Confidence</span>
+            <span class="qi-value"><%= incident.confidenceScore %>%</span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label">Status</span>
+            <span class="badge badge-<%= incident.status %>" style="font-size:10px;"><%= incident.status %></span>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+          <div class="timeline-title">Activity Timeline</div>
+          <div class="timeline">
+            <% if (incident.status === 'approved') { %>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-event">Action approved & executed</div>
+                <div class="timeline-time">Just now</div>
+              </div>
+            <% } %>
+            <% if (incident.status === 'rejected') { %>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-event">Incident rejected by operator</div>
+                <div class="timeline-time">Just now</div>
+              </div>
+            <% } %>
+            <div class="timeline-item">
+              <div class="timeline-dot <%= (incident.status !== 'pending') ? 'dot-muted' : '' %>"></div>
+              <div class="timeline-event">AI recommendation generated</div>
+              <div class="timeline-time"><%= new Date(new Date(incident.timestamp).getTime() + 30000).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot dot-muted"></div>
+              <div class="timeline-event">Priority assessment completed</div>
+              <div class="timeline-time"><%= new Date(new Date(incident.timestamp).getTime() + 15000).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot dot-muted"></div>
+              <div class="timeline-event">Incident detected by AI</div>
+              <div class="timeline-time"><%= new Date(incident.timestamp).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-modal">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="success-heading">Action Executed</h2>
+      <p class="success-message" id="success-message">The AI-recommended response has been executed successfully across all connected systems.</p>
+      <a href="/dashboard" class="btn-back-dash">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Nav dropdown
+    (function(){var b=document.getElementById('nav-menu-btn'),d=document.getElementById('nav-dropdown');if(b&&d){b.addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('open');});document.addEventListener('click',function(){d.classList.remove('open');});d.addEventListener('click',function(e){e.stopPropagation();});}})();
+
+    // Clock
+    function updateClock() {
+      var now = new Date();
+      document.getElementById('live-clock').textContent =
+        String(now.getHours()).padStart(2,'0') + ':' +
+        String(now.getMinutes()).padStart(2,'0') + ':' +
+        String(now.getSeconds()).padStart(2,'0');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Decision handler
+    const incidentId = '<%= incident.id %>';
+
+    // Authority selection logic
+    function toggleAuthority(card) {
+      card.classList.toggle('selected');
+      updateApproveButtonState();
+    }
+
+    function getSelectedAuthorities() {
+      const selected = document.querySelectorAll('.authority-card.selected');
+      return Array.from(selected).map(c => c.getAttribute('data-authority'));
+    }
+
+    function updateApproveButtonState() {
+      const btn = document.getElementById('btn-approve');
+      const hint = document.getElementById('authority-required-hint');
+      const selected = getSelectedAuthorities();
+      if (selected.length > 0) {
+        btn.disabled = false;
+        btn.classList.remove('btn-approve-disabled');
+        if (hint) hint.style.display = 'none';
+      } else {
+        btn.disabled = true;
+        btn.classList.add('btn-approve-disabled');
+        if (hint) hint.style.display = 'flex';
+      }
+    }
+
+    async function handleDecision(action) {
+      const noteEl = document.getElementById('operator-note');
+      const note = noteEl ? noteEl.value : '';
+
+      // Validate authority selection for approve
+      if (action === 'approve') {
+        const selectedAuthorities = getSelectedAuthorities();
+        if (selectedAuthorities.length === 0) {
+          return;
+        }
+      }
+
+      const btn = document.getElementById('btn-approve');
+      if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
+
+      const bodyPayload = { operatorNote: note };
+      if (action === 'approve') {
+        bodyPayload.selectedAuthorities = getSelectedAuthorities();
+      }
+
+      try {
+        const res = await fetch(`/api/incidents/${incidentId}/${action}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyPayload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          if (action === 'approve') {
+            showTokenModal(data.token, data.responders, data.incidentLocation);
+          } else {
+            window.location.href = '/dashboard';
+          }
+        }
+      } catch (err) {
+        alert('Error processing request. Please try again.');
+        if (btn) { btn.disabled = false; btn.classList.remove('btn-approve-disabled'); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg> Approve &amp; Execute'; }
+      }
+    }
+
+    function showTokenModal(token, responders, location) {
+      const typeIcons = {
+        'Fire Station':   '🔥',
+        'Police Station': '🚔',
+        'Hospital':       '🏥'
+      };
+
+      const responderHTML = responders.map(r => `
+        <div class="token-responder-card">
+          <div class="token-responder-icon">${typeIcons[r.type] || '📍'}</div>
+          <div class="token-responder-info">
+            <div class="token-responder-type">${r.type}</div>
+            <div class="token-responder-name">${r.name}</div>
+            <div class="token-responder-address">${r.address}</div>
+          </div>
+          <div class="token-responder-status">ALERTED</div>
+        </div>
+      `).join('');
+
+      const modal = document.createElement('div');
+      modal.id = 'token-modal-overlay';
+      modal.innerHTML = `
+        <div class="token-modal">
+          <div class="token-modal-header">
+            <div class="token-success-icon">✓</div>
+            <h2>Action Executed</h2>
+            <p>Response token generated & dispatched</p>
+          </div>
+          <div class="token-id-display">
+            <span class="token-id-label">TOKEN ID</span>
+            <span class="token-id-value">${token.tokenId}</span>
+            <span class="token-id-time">${new Date(token.generatedAt).toLocaleString('en-IN')}</span>
+          </div>
+          <div class="token-location">
+            <span>📍 Incident:</span> ${location}
+          </div>
+          <div class="token-responders-section">
+            <h3>Nearest Responders Alerted</h3>
+            <div class="token-responders-list">
+              ${responderHTML}
+            </div>
+          </div>
+          <div class="token-modal-footer">
+            <a href="/dashboard" class="token-back-btn">Back to Dashboard</a>
+            <a href="/tokens" class="token-view-btn">View All Tokens</a>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+  </script>
+
+  <!-- ═══ Employee Profile Panel ═══ -->
+  <div class="profile-overlay" id="profile-overlay"></div>
+  <div class="profile-panel" id="profile-panel">
+    <button class="profile-close" id="profile-close" title="Close"><svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="profile-header"><div class="profile-avatar"><%= employee.initials %></div><div class="profile-header-info"><span class="profile-name"><%= employee.name %></span><span class="profile-role"><%= employee.role %></span><span class="profile-dept"><%= employee.department %></span></div></div>
+    <div class="profile-body">
+      <div class="profile-details">
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">ID</span><span class="profile-detail-value"><%= employee.id %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="profile-detail-label">Email</span><span class="profile-detail-value"><%= employee.email %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span class="profile-detail-label">Phone</span><span class="profile-detail-value"><%= employee.phone %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="profile-detail-label">Shift</span><span class="profile-detail-value"><%= employee.shift %></span></div>
+        <div class="profile-detail-row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="profile-detail-label">Joined</span><span class="profile-detail-value"><%= employee.joinDate %></span></div>
+      </div>
+      <% var scoreClass = employee.credibilityScore >= 90 ? 'score-excellent' : employee.credibilityScore >= 75 ? 'score-good' : employee.credibilityScore >= 50 ? 'score-average' : 'score-low'; %>
+      <% var scoreLabel = employee.credibilityScore >= 90 ? 'Excellent' : employee.credibilityScore >= 75 ? 'Good' : employee.credibilityScore >= 50 ? 'Average' : 'Needs Improvement'; %>
+      <% var circumference = 2 * Math.PI * 54; %>
+      <% var dashoffset = circumference - (employee.credibilityScore / 100) * circumference; %>
+      <div class="credibility-section <%= scoreClass %>">
+        <div class="credibility-title">Credibility Score</div>
+        <div class="credibility-ring-wrapper"><svg viewBox="0 0 120 120"><circle class="credibility-ring-bg" cx="60" cy="60" r="54"/><circle class="credibility-ring-fill" cx="60" cy="60" r="54" stroke-dasharray="<%= circumference %>" stroke-dashoffset="<%= dashoffset %>" style="animation: ringFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;"/></svg><div class="credibility-score-value"><%= employee.credibilityScore %></div></div>
+        <span class="credibility-label"><%= scoreLabel %></span>
+      </div>
+      <div class="profile-stats"><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.totalActionsThisMonth %></div><div class="profile-stat-label">Actions / Month</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.approvalRate %>%</div><div class="profile-stat-label">Approval Rate</div></div><div class="profile-stat-item"><div class="profile-stat-number"><%= employee.avgResponseTime %></div><div class="profile-stat-label">Avg Response</div></div></div>
+      <div class="profile-history"><div class="profile-history-title">Recent Incident Activity</div><div class="profile-history-list"><% employee.incidentHistory.forEach(function(h) { %><a href="/incident/<%= h.id %>" class="profile-history-item"><span class="history-dot history-dot-<%= h.action %>"></span><div class="history-content"><div class="history-item-title"><%= h.title %></div><div class="history-item-meta"><span class="history-action-badge history-action-<%= h.action %>"><%= h.action %></span><span class="history-time"><%= h.id %> · <%= new Date(h.timestamp).toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) %></span></div></div></a><% }); %></div></div>
+    </div>
+    <div class="profile-footer"><a href="/login" class="profile-logout-btn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></div>
+  </div>
+  <script>
+    (function(){var btn=document.getElementById('user-profile-btn'),overlay=document.getElementById('profile-overlay'),panel=document.getElementById('profile-panel'),closeBtn=document.getElementById('profile-close');function openPanel(){overlay.classList.add('active');panel.classList.add('active');}function closePanel(){overlay.classList.remove('active');panel.classList.remove('active');}if(btn)btn.addEventListener('click',function(e){e.stopPropagation();openPanel();});if(overlay)overlay.addEventListener('click',closePanel);if(closeBtn)closeBtn.addEventListener('click',function(e){e.stopPropagation();closePanel();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel();});})();
+  </script>
+</body>
+</html>

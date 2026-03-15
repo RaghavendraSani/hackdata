@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - TrafficSense Delhi</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Add extra explicit layout styles for the side-by-side video sections */
+    .analysis-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: stretch;
+    }
+    
+    .video-card {
+      flex: 1;
+      min-width: 320px;
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .video-header {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .video-wrapper {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .action-panel {
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    #progress-container {
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto 0;
+      background: var(--bg-body);
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+      display: none;
+    }
+    
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #4f46e5);
+      transition: width 0.1s linear;
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #3b82f6, #4f46e5);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-run:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-run:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .stats-tray {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-value {
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-layout">
+
+    <!-- ═══ Navbar ═══ -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="nav-dropdown-wrapper">
+          <button class="nav-menu-btn" id="nav-menu-btn" title="Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="0"><circle cx="5" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="19" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg>
+          </button>
+          <div class="nav-dropdown" id="nav-dropdown">
+            <div class="nav-dropdown-header">Navigation</div>
+            <div class="nav-dropdown-grid">
+              <a href="/dashboard" class="nav-card"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-card-label">Dashboard</span></a>
+              <a href="/live-incidents" class="nav-card"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-card-label">Live Incidents</span></a>
+              <a href="/ai-analysis" class="nav-card active"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg><span class="nav-card-label">AI Analysis</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/dashboard" class="navbar-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Dashboard
+        </a>
+      </div>
+      <div class="navbar-right">
+        <button class="user-profile-btn" id="user-profile-btn">
+          <div class="user-avatar"><%= employee.name.charAt(0) %></div>
+          <span class="user-name"><%= employee.name %></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="profile-overlay" id="profile-overlay"></div>
+    <div class="profile-panel" id="profile-panel">
+      <div class="profile-header">
+        <div class="profile-avatar-large"><%= employee.name.charAt(0) %></div>
+        <div class="profile-name-large"><%= employee.name %></div>
+        <div class="profile-role-badge"><%= employee.role.replace('_',' ') %></div>
+        <button class="profile-close" id="profile-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="profile-body">
+        <div class="profile-detail-item"><div class="profile-detail-label">Employee ID</div><div class="profile-detail-value"><%= employee.id %></div></div>
+        <div class="profile-detail-item"><div class="profile-detail-label">Department</div><div class="profile-detail-value">Traffic Management</div></div>
+      </div>
+      <div class="profile-footer"><a href="/login" class="profile-logout-btn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></div>
+    </div>
+    
+    <!-- ═══ Page Header ═══ -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1 class="page-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:28px;height:28px;stroke:#4f46e5">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          AI Video Analysis
+        </h1>
+        <p class="page-subtitle">YOLOv8 Traffic Incident Detection Model Simulation</p>
+      </div>
+      <div class="page-header-right">
+        <div class="header-stat-pill pill-danger" style="background:var(--critical-light);border-color:var(--critical-light);color:var(--critical);">
+          <span class="live-dot" style="margin:0;margin-right:8px;"></span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.5px;">LIVE MODEL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Main Content ═══ -->
+    <div class="page-content" style="padding: 24px; overflow-y: auto; display: block;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+
+          <!-- Action Button Central Hub -->
+          <div class="action-panel">
+            <button id="run-btn" class="btn-run">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Run AI Detection
+            </button>
+            <div id="loading-text" style="display:none;font-size:14px;font-weight:600;color:var(--text-secondary);margin-top:16px;">Running YOLOv8 detection...</div>
+            <div id="progress-container">
+              <div id="progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Video Panels Side by Side -->
+          <div class="analysis-container">
+            
+            <!-- Source Input -->
+            <div class="video-card">
+              <div class="video-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" width="18" height="18"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                Source Traffic Feed
+              </div>
+              <div class="video-wrapper">
+                <video src="/dataset/traffic_test.mp4" controls style="width:100%; height:100%; object-fit:contain;"></video>
+              </div>
+              <div class="stats-tray">
+                <div class="stat-pill">Format: <span class="stat-value">MP4</span></div>
+                <div class="stat-pill">Resolution: <span class="stat-value">720p</span></div>
+              </div>
+            </div>
+
+            <!-- AI Output -->
+            <div class="video-card">
+              <div class="video-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" width="18" height="18"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                AI Detection Output
+              </div>
+              
+              <!-- Hidden state before processing -->
+              <div id="output-placeholder" class="video-wrapper" style="border:2px dashed #334155;background:transparent;">
+                <div style="text-align:center;color:#64748b;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40" style="margin-bottom:12px;opacity:0.6;"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>
+                  <p style="font-size:14px;font-weight:500;">Awaiting Analysis</p>
+                </div>
+              </div>
+
+              <!-- Shown after processing -->
+              <div id="output-result" style="display:none;flex-direction:column;width:100%;">
+                <div class="video-wrapper" style="border:2px solid #10b981;">
+                  <video id="output-video" src="/outputs/videos/output_result.mp4" controls style="width:100%; height:100%; object-fit:contain;"></video>
+                </div>
+                
+                <div class="stats-tray" style="flex-wrap:wrap;justify-content:space-between;border-color:#10b981;">
+                  <div class="stat-pill" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857;">Vehicles Detected: <span class="stat-value" style="color:#059669;">24</span></div>
+                  <div class="stat-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;">Incidents Flagged: <span class="stat-value" style="color:#dc2626;">3</span></div>
+                  <div class="stat-pill" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;">AI Confidence: <span class="stat-value" style="color:#2563eb;">94%</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Clock ──
+    function updateClock(){var n=new Date();document.getElementById('live-clock').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');}
+    setInterval(updateClock,1000);updateClock();
+
+    // ── AI Simulation Logic ──
+    const runBtn = document.getElementById('run-btn');
+    const loadingText = document.getElementById('loading-text');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const outputPlaceholder = document.getElementById('output-placeholder');
+    const outputResult = document.getElementById('output-result');
+    const outputVideo = document.getElementById('output-video');
+
+    runBtn.addEventListener('click', () => {
+      // Set loading state
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<svg class="spinner" viewBox="0 0 50 50" style="width:20px;height:20px;animation:spin 1s linear infinite;"><circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="4"></circle><circle cx="25" cy="25" r="20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-dasharray="31.4 100" stroke-linecap="round"></circle></svg> Processing...';
+      
+      loadingText.style.display = 'block';
+      progressContainer.style.display = 'block';
+      
+      outputPlaceholder.style.display = 'flex';
+      outputResult.style.display = 'none';
+
+      let progress = 0;
+      const duration = 4000; // 4 seconds total
+      const intervalDelay = 50; 
+      const step = (100 / (duration / intervalDelay));
+
+      const interval = setInterval(() => {
+        progress += step;
+        progressBar.style.width = Math.min(progress, 100) + '%';
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+          
+          // Show Results
+          runBtn.disabled = false;
+          runBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Analysis Complete';
+          loadingText.style.display = 'none';
+          progressContainer.style.display = 'none';
+          
+          outputPlaceholder.style.display = 'none';
+          outputResult.style.display = 'flex';
+          
+          // Autoplay the output video
+          outputVideo.play().catch(e => console.log('Autoplay prevented by browser'));
+        }
+      }, intervalDelay);
+    });
+
+  </script>
+</body>
+</html>

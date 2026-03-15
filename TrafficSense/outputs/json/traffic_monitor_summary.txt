@@ -1,0 +1,10 @@
+TrafficSense Summary Report
+==========================
+Video file: traffic_test.mp4
+Total frames processed: 1501
+FPS: 25.0
+Max vehicles in a frame: 7
+Average vehicles per frame: 2.81
+Frames with congestion: 424
+Frames with stopped vehicle: 7
+Highest priority score: 75
